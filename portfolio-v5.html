@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rama Krishna Ketha — Portfolio</title>
+<meta name="description" content="Rama Krishna Ketha — VLSI Physical Design Engineer &amp; Top 1% AI Evaluator. Open-source EDA tooling, LLM evaluation, and RTL-to-GDSII expertise.">
+<meta property="og:title" content="Rama Krishna Ketha — VLSI &amp; AI Engineer">
+<meta property="og:description" content="Physical Design Engineer and Top 1% AI Evaluator building open-source EDA tools.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{
+  --bg:#030303;
+  --bg2:#0a0a0f;
+  --card:rgba(255,255,255,0.03);
+  --border:rgba(255,255,255,0.07);
+  --violet:#7c3aed;
+  --violet-l:#a78bfa;
+  --teal:#2dd4bf;
+  --teal-l:#5eead4;
+  --pink:#e879f9;
+  --text:#f1f0f5;
+  --muted:rgba(255,255,255,0.42);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-weight:300;
+  overflow-x:hidden;
+}
+
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(124,58,237,0.5);border-radius:99px}
+
+/* ── CURSOR ── */
+#cur{
+  position:fixed;width:9px;height:9px;
+  background:var(--violet);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s,background .2s;
+  mix-blend-mode:screen;
+}
+#cur-ring{
+  position:fixed;width:30px;height:30px;
+  border:1px solid rgba(124,58,237,.45);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:left .09s ease,top .09s ease,width .2s,height .2s;
+}
+body:has(a:hover) #cur,
+body:has(button:hover) #cur{ width:18px;height:18px;background:var(--teal) }
+body:has(a:hover) #cur-ring,
+body:has(button:hover) #cur-ring{ width:44px;height:44px }
+#cur,#cur-ring{display:none}
+@media (hover:hover) and (pointer:fine){ #cur,#cur-ring{display:block} }
+
+/* ── CANVAS ── */
+#starfield{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ── KEYFRAMES ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes spinRev{from{transform:rotate(0)}to{transform:rotate(-360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marqueeR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes gradShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes pulseRing{0%{transform:translate(-50%,-50%) scale(1);opacity:.6}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+@keyframes orbitA{from{transform:rotate(0deg) translateX(130px) rotate(0deg)}to{transform:rotate(360deg) translateX(130px) rotate(-360deg)}}
+@keyframes orbitB{from{transform:rotate(120deg) translateX(100px) rotate(-120deg)}to{transform:rotate(480deg) translateX(100px) rotate(-480deg)}}
+@keyframes orbitC{from{transform:rotate(240deg) translateX(80px) rotate(-240deg)}to{transform:rotate(600deg) translateX(80px) rotate(-600deg)}}
+
+.grad-text{
+  background:linear-gradient(135deg,var(--violet-l),var(--teal),var(--pink),var(--violet-l));
+  background-size:300% 300%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:gradShift 5s ease infinite;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 52px;
+}
+.nav-logo{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--violet),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:.85rem;font-weight:600;color:#fff;
+  box-shadow:0 0 18px rgba(124,58,237,.4);
+}
+.nav-center{
+  display:flex;align-items:center;gap:2px;
+  background:rgba(255,255,255,0.035);
+  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border:1px solid var(--border);border-radius:100px;
+  padding:5px 7px;
+}
+.nav-btn{
+  background:transparent;border:none;border-radius:100px;
+  padding:8px 22px;color:var(--muted);
+  cursor:pointer;font-family:var(--sans);font-size:.84rem;font-weight:400;
+  transition:background .2s,color .2s;white-space:nowrap;
+}
+.nav-btn.on,.nav-btn:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.nav-right{width:38px}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:120px 32px 80px;
+  position:relative;z-index:1;
+  text-align:center;
+  background:radial-gradient(ellipse 80% 60% at 50% 110%,rgba(90,20,180,.35) 0%,transparent 70%);
+}
+
+.available-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--border);border-radius:100px;
+  padding:5px 18px 5px 5px;margin-bottom:52px;
+  animation:fadeUp .5s ease both;
+}
+.avail-tag{
+  background:var(--violet);color:#fff;
+  padding:4px 14px;border-radius:100px;
+  font-size:.68rem;font-weight:700;letter-spacing:.6px;
+}
+.avail-text{font-size:.74rem;color:var(--muted)}
+
+.hero-h1{
+  font-family:var(--serif);
+  font-size:clamp(3.2rem,8.5vw,8.5rem);
+  line-height:.88;font-weight:400;
+  max-width:1060px;
+  animation:fadeUp .7s .1s ease both;
+  letter-spacing:-.02em;
+}
+.hero-h1 em{font-style:italic;color:var(--pink)}
+.hero-h1 .dim{color:rgba(255,255,255,.35);font-style:italic}
+
+.hero-meta{
+  margin-top:40px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  animation:fadeUp .7s .22s ease both;
+}
+.hero-name-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.hero-name-row strong{font-size:1.1rem;font-weight:600}
+.live-dot{
+  position:relative;width:12px;height:12px;flex-shrink:0;
+}
+.live-dot::before{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:var(--teal);
+}
+.live-dot::after{
+  content:'';position:absolute;
+  top:50%;left:50%;
+  width:12px;height:12px;border-radius:50%;
+  background:rgba(45,212,191,.4);
+  animation:pulseRing 1.8s ease-out infinite;
+}
+.hero-role{
+  color:var(--muted);font-size:.9rem;letter-spacing:.4px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;
+}
+.role-sep{color:rgba(255,255,255,.18)}
+
+/* TYPEWRITER */
+.type-wrap{
+  margin-top:8px;
+  font-family:var(--mono);font-size:.82rem;
+  color:var(--teal);letter-spacing:.5px;
+  min-height:22px;
+}
+.type-cursor{animation:cursorBlink 1s step-end infinite}
+
+.hero-ctas{
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  margin-top:56px;
+  animation:fadeUp .7s .35s ease both;
+}
+.btn-solid{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--violet);color:#fff;border:none;
+  border-radius:100px;padding:15px 34px;
+  font-family:var(--sans);font-size:.92rem;font-weight:500;
+  cursor:pointer;text-decoration:none;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-solid:hover{background:#6d28d9;transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.4)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.045);color:var(--muted);
+  border:1px solid var(--border);border-radius:100px;
+  padding:15px 34px;
+  font-family:var(--sans);font-size:.92rem;font-weight:400;
+  cursor:pointer;text-decoration:none;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.08);color:var(--text);border-color:rgba(255,255,255,.15)}
+
+/* spin badge */
+.spin-badge{
+  position:absolute;right:8%;bottom:20%;
+  width:72px;height:72px;
+  border:1px dashed rgba(255,255,255,.14);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  animation:spin 14s linear infinite;
+}
+.spin-badge span{color:var(--violet-l);font-size:1.3rem}
+
+/* ── SECTION WRAPPER ── */
+.sec{position:relative;z-index:1;padding:110px 52px;max-width:1160px;margin:0 auto}
+.sec-eyebrow{
+  font-family:var(--mono);font-size:.62rem;
+  letter-spacing:3.5px;color:var(--muted);text-transform:uppercase;
+  margin-bottom:18px;
+}
+.sec-title{
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,4.5vw,4rem);
+  font-weight:400;line-height:1.08;
+  letter-spacing:-.02em;margin-bottom:60px;
+}
+.sec-title em{font-style:italic;color:var(--pink)}
+.sec-divider{
+  width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+}
+
+/* ── BENTO ── */
+.bento{
+  position:relative;z-index:1;
+  padding:0 52px 80px;max-width:1160px;margin:0 auto;
+  display:flex;flex-direction:column;gap:16px;
+}
+.bento-row{display:grid;gap:16px}
+.bento-row.cols-2{grid-template-columns:1.85fr 1fr}
+.bento-row.cols-3{grid-template-columns:1.2fr .9fr 1fr}
+
+.b-card{
+  background:var(--card);
+  border:1px solid var(--border);border-radius:20px;
+  padding:28px 32px;
+  position:relative;overflow:hidden;
+  transition:border-color .3s,background .3s;
+}
+.b-card:hover{border-color:rgba(124,58,237,.3);background:rgba(124,58,237,.04)}
+.b-card::after{
+  content:'';position:absolute;
+  inset:0;border-radius:20px;
+  background:linear-gradient(135deg,rgba(124,58,237,.06),rgba(45,212,191,.04));
+  opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.b-card:hover::after{opacity:1}
+.b-label{
+  font-family:var(--mono);font-size:.58rem;
+  letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-bottom:14px;
+}
+
+/* avatar */
+.avatar-ring{
+  width:88px;height:88px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:2rem;font-weight:600;color:#fff;
+  box-shadow:0 0 32px rgba(124,58,237,.45);
+  margin-bottom:20px;flex-shrink:0;
+}
+
+/* marquee */
+.mq-wrap{
+  overflow:hidden;
+  mask-image:linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);
+}
+.mq-row{display:flex;gap:8px;width:max-content;margin-bottom:8px}
+.mq-row.fwd{animation:marquee 32s linear infinite}
+.mq-row.rev{animation:marqueeR 42s linear infinite}
+.mq-tag{
+  padding:5px 14px;white-space:nowrap;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);border-radius:100px;
+  font-size:.73rem;color:rgba(255,255,255,.78);
+  transition:border-color .2s;
+}
+
+/* stat mini */
+.stat-mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat-mini{
+  background:rgba(255,255,255,.04);border-radius:12px;
+  padding:12px;text-align:center;
+}
+.stat-mini-n{
+  font-family:var(--serif);font-size:1.5rem;
+  color:var(--violet-l);line-height:1;margin-bottom:4px;
+}
+.stat-mini-l{font-family:var(--mono);font-size:.58rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+
+/* ── ABOUT ── */
+.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-prose{color:var(--muted);line-height:1.9;font-size:1.02rem}
+.about-prose p+p{margin-top:18px}
+.about-prose strong{color:var(--text);font-weight:500}
+.about-prose a{color:var(--teal);text-decoration:none}
+.about-prose a:hover{text-decoration:underline}
+.about-icons{display:flex;gap:12px;margin-top:32px}
+.a-icon{
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;text-decoration:none;color:var(--muted);
+  transition:.2s;
+}
+.a-icon:hover{color:var(--text);border-color:var(--violet);background:rgba(124,58,237,.15)}
+
+/* orbit */
+.orbit-scene{
+  position:relative;height:420px;
+  display:flex;align-items:center;justify-content:center;
+}
+.orbit-center{
+  width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.25),transparent 70%);
+  border:1px solid rgba(124,58,237,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;
+  box-shadow:0 0 32px rgba(124,58,237,.2);
+  animation:float 4s ease-in-out infinite;
+}
+.orbit-track{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(124,58,237,.12);
+}
+.orbit-track:nth-child(1){width:280px;height:280px}
+.orbit-track:nth-child(2){width:210px;height:210px}
+.orbit-track:nth-child(3){width:165px;height:165px}
+.orbit-dot{
+  position:absolute;width:9px;height:9px;
+  border-radius:50%;top:50%;left:50%;
+  margin:-4.5px 0 0 -4.5px;
+}
+.orbit-dot.a{background:var(--violet-l);box-shadow:0 0 10px var(--violet-l);animation:orbitA 7s linear infinite}
+.orbit-dot.b{background:var(--teal);box-shadow:0 0 10px var(--teal);animation:orbitB 5s linear infinite}
+.orbit-dot.c{background:var(--pink);box-shadow:0 0 10px var(--pink);animation:orbitC 9s linear infinite}
+.tech-float-grid{
+  position:absolute;top:0;left:0;right:0;bottom:0;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:14px;padding:10px;place-items:center;
+}
+.tf{
+  width:52px;height:52px;border-radius:12px;
+  background:rgba(255,255,255,.025);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;animation:float 3.5s ease-in-out infinite;
+  transition:.3s;
+}
+.tf:hover{background:rgba(124,58,237,.15);border-color:rgba(124,58,237,.4);transform:scale(1.1)}
+
+/* ── EXPERIENCE ── */
+.exp-bg{
+  background:rgba(255,255,255,.012);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+}
+.tl{position:relative;padding-left:32px}
+.tl::before{
+  content:'';position:absolute;left:0;top:8px;bottom:0;
+  width:1px;
+  background:linear-gradient(to bottom,var(--violet),rgba(124,58,237,0));
+}
+.tl-item{position:relative;margin-bottom:52px}
+.tl-item:last-child{margin-bottom:0}
+.tl-pulse{
+  position:absolute;left:-36px;top:7px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--violet);
+  box-shadow:0 0 14px var(--violet);
+}
+.tl-pulse.t{background:var(--teal);box-shadow:0 0 14px var(--teal)}
+.tl-pulse.p{background:var(--pink);box-shadow:0 0 14px var(--pink)}
+.tl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.tl-co{font-family:var(--mono);font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet);margin-bottom:4px;display:inline-flex;align-items:center;gap:8px}
+.role-logo{width:22px;height:22px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.08);padding:2px;flex-shrink:0}
+.hero-banner{display:block;width:min(100%,1180px);aspect-ratio:4/1;height:auto;object-fit:contain;object-position:center;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);margin:0 0 40px}
+.tl-co.t{color:var(--teal)}
+.tl-co.p{color:var(--pink)}
+.tl-role{font-family:var(--serif);font-size:1.5rem;font-weight:500;line-height:1.2;margin-bottom:14px}
+.tl-date{font-family:var(--mono);font-size:.68rem;color:var(--muted);flex-shrink:0}
+.tl-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.tl-list li{
+  font-size:.92rem;color:var(--muted);line-height:1.7;
+  padding-left:18px;position:relative;
+}
+.tl-list li::before{content:'✦';position:absolute;left:0;color:var(--violet);font-size:.6rem;top:5px}
+
+/* ── PROJECTS ── */
+.proj-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);grid-template-areas:"list preview";gap:48px;align-items:start}
+.proj-preview{
+  grid-area:preview;position:sticky;top:112px;
+  border-radius:20px;overflow:hidden;
+  aspect-ratio:16/10;
+  background:linear-gradient(135deg,#3b0764,#4c1d95);
+  transition:background .4s,transform .28s ease,opacity .22s ease;
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;
+}
+.proj-preview.is-transitioning{opacity:.3;transform:scale(.975)}
+@media (prefers-reduced-motion:reduce){.proj-preview,.p-card{transition:none}}
+.proj-preview-label{
+  position:absolute;top:0;left:0;right:0;
+  padding:16px 22px;
+  background:linear-gradient(rgba(0,0,0,.55),transparent);
+  z-index:5;display:flex;justify-content:space-between;align-items:center;
+}
+.proj-preview-name{color:#fff;font-size:1rem;font-weight:600}
+.proj-list{grid-area:list;display:flex;flex-direction:column;gap:12px}
+.p-card{
+  background:var(--card);border:1px solid var(--border);
+  border-left:3px solid transparent;border-radius:14px;padding:20px 22px;
+  cursor:pointer;transition:border-color .25s,background .25s,transform .25s,box-shadow .25s;
+}
+.p-card:hover{border-color:rgba(124,58,237,.35);border-left-color:var(--violet);background:rgba(124,58,237,.05);transform:translateX(6px)}
+.p-card.on{border-color:rgba(124,58,237,.45);border-left-color:var(--violet);background:rgba(124,58,237,.07);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.p-card.on.tl-c{border-left-color:var(--teal);border-color:rgba(45,212,191,.35)}
+.p-tag{font-family:var(--mono);font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal);margin-bottom:6px}
+.p-name{font-family:var(--serif);font-size:1.2rem;font-weight:500;margin-bottom:6px}
+.p-desc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:10px}
+.p-stack{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.p-stag{font-family:var(--mono);font-size:.62rem;padding:2px 8px;border:1px solid var(--border);border-radius:4px;color:var(--muted)}
+.p-links{display:flex;gap:12px}
+.p-link{font-family:var(--mono);font-size:.68rem;color:var(--violet-l);text-decoration:none;letter-spacing:.3px;transition:color .2s}
+.p-link:hover{color:#fff}
+
+/* ── CERTS ── */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.c-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:18px 20px;
+  display:flex;align-items:flex-start;gap:14px;
+  transition:.25s;
+}
+.c-card:hover{border-color:rgba(232,121,249,.3);background:rgba(232,121,249,.04);transform:translateY(-2px)}
+.c-ico{
+  width:36px;height:36px;border-radius:9px;flex-shrink:0;
+  background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+}
+.c-org{font-family:var(--mono);font-size:.6rem;letter-spacing:1.2px;text-transform:uppercase;color:var(--pink);margin-bottom:3px}
+.c-name{font-size:.82rem;font-weight:500;color:rgba(255,255,255,.82);line-height:1.4;margin-bottom:3px}
+.c-yr{font-family:var(--mono);font-size:.65rem;color:var(--muted)}
+
+/* ── EDUCATION ── */
+.edu-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.edu-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:28px;transition:.25s;
+}
+.edu-card:hover{border-color:rgba(124,58,237,.3)}
+.edu-deg{font-family:var(--serif);font-size:1.3rem;font-weight:500;margin-bottom:8px}
+.edu-school{font-size:.88rem;color:var(--muted);margin-bottom:14px;line-height:1.4}
+.edu-yr{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:.65rem;color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  padding:4px 12px;border-radius:100px;
+}
+
+/* ── CONNECT ── */
+.connect-outer{
+  position:relative;z-index:1;
+  padding:0 52px 80px;max-width:1160px;margin:0 auto;
+}
+.connect-box{
+  border-radius:24px;border:1px solid var(--border);
+  padding:80px 52px;text-align:center;
+  position:relative;overflow:hidden;
+  background:rgba(124,58,237,.04);
+}
+.connect-box::before{
+  content:'';position:absolute;
+  top:-40%;left:-10%;width:55%;height:160%;
+  background:radial-gradient(rgba(124,58,237,.18) 0%,transparent 65%);
+  pointer-events:none;
+}
+.connect-box::after{
+  content:'';position:absolute;
+  top:-30%;right:-8%;width:50%;height:150%;
+  background:radial-gradient(rgba(45,212,191,.1) 0%,transparent 65%);
+  pointer-events:none;
+}
+.connect-eyebrow{
+  font-family:var(--mono);font-size:.6rem;
+  letter-spacing:5px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:28px;
+}
+.connect-heading{
+  font-family:var(--serif);
+  font-size:clamp(2.8rem,6vw,5.5rem);
+  font-weight:400;line-height:.95;
+  letter-spacing:-.03em;margin-bottom:0;
+}
+.connect-div{
+  width:360px;max-width:90%;height:1px;margin:36px auto;
+  background:linear-gradient(90deg,transparent,rgba(124,58,237,.5),rgba(45,212,191,.4),transparent);
+}
+.connect-sub{
+  color:var(--muted);font-size:.96rem;line-height:1.8;
+  max-width:420px;margin:0 auto 40px;
+}
+.connect-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.c-link{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:12px;padding:13px 18px;
+  text-decoration:none;color:var(--text);
+  font-size:.86rem;transition:.25s;
+  min-width:200px;
+}
+.c-link:hover{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.08);transform:translateY(-2px)}
+.c-link-ico{
+  width:32px;height:32px;border-radius:8px;flex-shrink:0;
+  background:rgba(124,58,237,.12);border:1px solid rgba(124,58,237,.2);
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.c-link-lbl{font-family:var(--mono);font-size:.58rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.c-link-val{font-size:.82rem;font-weight:500}
+
+/* spin cta badge */
+.spin-cta{position:relative;width:96px;height:96px;flex-shrink:0}
+.spin-cta svg{animation:spin 14s linear infinite;position:absolute;top:0;left:0}
+.spin-cta-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(135deg,#1a0a3a,#0d0520);
+  border:1.5px solid rgba(124,58,237,.55);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 18px rgba(124,58,237,.3);
+  font-size:1.1rem;
+}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:44px 52px 36px;
+  max-width:1160px;margin:0 auto;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-logo-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.footer-logo{
+  width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:.75rem;font-weight:600;color:#fff;
+}
+.footer-brand-name{font-family:var(--serif);font-size:1.05rem}
+.footer-desc{color:var(--muted);font-size:.82rem;line-height:1.75;max-width:230px}
+.f-col-title{font-family:var(--mono);font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.f-link{display:block;color:var(--muted);font-size:.84rem;margin-bottom:9px;text-decoration:none;transition:color .2s}
+.f-link:hover{color:var(--text)}
+.footer-bottom{
+  border-top:1px solid var(--border);padding-top:22px;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.footer-copy{color:var(--muted);font-size:.76rem}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease}
+.revealed{opacity:1;transform:translateY(0)}
+
+/* ── MOBILE ── */
+@media(max-width:860px){
+  nav{padding:14px 20px}
+  .nav-logo{width:32px;height:32px;font-size:.75rem}
+  .nav-center{gap:0}
+  .nav-btn{padding:7px 13px;font-size:.76rem}
+  .nav-right{display:none}
+
+  #hero{padding:100px 24px 80px}
+  .hero-banner{margin-bottom:28px}
+  .spin-badge{display:none}
+
+  .bento{padding:0 20px 60px}
+  .bento-row.cols-2,.bento-row.cols-3{grid-template-columns:1fr}
+
+  .sec{padding:80px 24px}
+  .sec-title{margin-bottom:44px}
+
+  .about-layout{grid-template-columns:1fr;gap:48px}
+  .orbit-scene{height:320px}
+  .tech-float-grid{grid-template-columns:repeat(4,1fr);gap:10px}
+  .tf{width:44px;height:44px;font-size:1.1rem}
+
+  .proj-layout{grid-template-columns:1fr;grid-template-areas:"preview" "list";gap:24px}
+  .proj-preview{position:relative;top:auto}
+
+  .edu-cards{grid-template-columns:1fr}
+
+  .connect-outer{padding:0 20px 60px}
+  .connect-box{padding:52px 28px}
+  .c-link{min-width:calc(50% - 5px)}
+
+  footer{padding:40px 24px 32px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:clamp(2.4rem,11vw,3.4rem)}
+  .nav-btn{padding:6px 10px;font-size:.72rem}
+  .c-link{min-width:100%}
+  .footer-grid{grid-template-columns:1fr}
+}
+
+/* ── A11Y ── */
+.skip-link{position:absolute;left:-9999px;top:0}
+.skip-link:focus{left:12px;top:12px;z-index:200;background:#000;color:#fff;padding:8px 14px}
+:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+</style>
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+<a href="#about" class="skip-link">Skip to content</a>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- STARFIELD + COMETS -->
+<canvas id="starfield"></canvas>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RK</div>
+  <div class="nav-center">
+    <button class="nav-btn on" data-sec="hero">Home</button>
+    <button class="nav-btn" data-sec="about">About</button>
+    <button class="nav-btn" data-sec="projects">Work</button>
+    <button class="nav-btn" data-sec="connect">Connect</button>
+  </div>
+  <div class="nav-right"></div>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero">
+  <img class="hero-banner" src="img/banner.jpg" alt="Rama Krishna Ketha — LinkedIn banner" loading="eager">
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <div class="available-pill">
+    <span class="avail-tag">Open to Work</span>
+    <span class="avail-text">Available for full-time &amp; freelance ›</span>
+  </div>
+
+  <h1 class="hero-h1">
+    Designing <em>chips,</em><br>
+    <span class="dim">decoding intelligence.</span>
+  </h1>
+
+  <div class="hero-meta">
+    <div class="hero-name-row">
+      <span style="color:var(--muted);font-size:1rem">Hello, I'm</span>
+      <strong>Rama Krishna Ketha</strong>
+      <div class="live-dot"></div>
+    </div>
+    <p class="hero-role">
+      VLSI Physical Design
+      <span class="role-sep">·</span>
+      Top 1% AI Evaluator
+      <span class="role-sep">·</span>
+      Open Source Builder
+    </p>
+    <div class="type-wrap">
+      <span id="typetext"></span><span class="type-cursor">|</span>
+    </div>
+  </div>
+
+  <div class="hero-ctas">
+    <a href="#connect" class="btn-solid">Let's Connect <span style="opacity:.7">→</span></a>
+    <a href="https://vlsi-hub.vercel.app" target="_blank" class="btn-ghost">↗ VLSI Hub Live</a>
+    <a href="https://github.com/RAMA-L7" target="_blank" class="btn-ghost">GitHub</a>
+  </div>
+
+  <div class="spin-badge"><span>✦</span></div>
+</section>
+
+<!-- ═══════════════ BENTO ═══════════════ -->
+<div class="bento reveal">
+
+  <!-- Row 1 -->
+  <div class="bento-row cols-2">
+
+    <!-- Avatar + intro -->
+    <div class="b-card" style="display:flex;align-items:center;gap:32px;min-height:200px">
+      <div style="flex-shrink:0">
+        <div class="avatar-ring">RK</div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:12px">
+          <span style="display:inline-flex;align-items:center;gap:5px;font-size:.68rem;color:#4ade80;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);border-radius:100px;padding:3px 10px">
+            <span style="width:5px;height:5px;border-radius:50%;background:#4ade80;animation:blink 1.5s ease-in-out infinite"></span>
+            Open to Work
+          </span>
+        </div>
+      </div>
+      <div>
+        <div class="b-label">WHO I AM</div>
+        <h3 style="font-family:var(--serif);font-size:1.55rem;font-weight:500;line-height:1.25;margin-bottom:12px">
+          VLSI Engineer &amp; <span class="grad-text">AI Evaluator</span>
+        </h3>
+        <p style="font-size:.88rem;color:var(--muted);line-height:1.7">
+          Building chips by day, evaluating AI by night — and shipping open source EDA tools that engineers actually use.
+        </p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="b-card" style="display:flex;flex-direction:column;justify-content:center;gap:16px">
+      <div class="b-label">QUICK STATS</div>
+      <div class="stat-mini-grid">
+        <div class="stat-mini">
+          <div class="stat-mini-n">Top 1%</div>
+          <div class="stat-mini-l">AI Evaluator</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-n">49+</div>
+          <div class="stat-mini-l">SDC Checks</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-n">5</div>
+          <div class="stat-mini-l">OSS Projects</div>
+        </div>
+        <div class="stat-mini">
+          <div class="stat-mini-n">13+</div>
+          <div class="stat-mini-l">Certifications</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: marquee -->
+  <div class="b-card" style="padding:24px 0">
+    <div class="b-label" style="padding:0 32px 14px">TECH STACK</div>
+    <div class="mq-wrap">
+      <div class="mq-row fwd">
+        <span class="mq-tag">Physical Design</span><span class="mq-tag">Static Timing Analysis</span><span class="mq-tag">RTL-to-GDSII</span><span class="mq-tag">Verilog</span><span class="mq-tag">OpenROAD</span><span class="mq-tag">Yosys</span><span class="mq-tag">OpenSTA</span><span class="mq-tag">SDC Constraints</span><span class="mq-tag">Sky130 PDK</span><span class="mq-tag">ICC2</span><span class="mq-tag">Genus</span><span class="mq-tag">PrimeTime</span><span class="mq-tag">DC Compiler</span><span class="mq-tag">Innovus</span>
+        <span class="mq-tag">Physical Design</span><span class="mq-tag">Static Timing Analysis</span><span class="mq-tag">RTL-to-GDSII</span><span class="mq-tag">Verilog</span><span class="mq-tag">OpenROAD</span><span class="mq-tag">Yosys</span><span class="mq-tag">OpenSTA</span><span class="mq-tag">SDC Constraints</span><span class="mq-tag">Sky130 PDK</span><span class="mq-tag">ICC2</span><span class="mq-tag">Genus</span><span class="mq-tag">PrimeTime</span><span class="mq-tag">DC Compiler</span><span class="mq-tag">Innovus</span>
+      </div>
+      <div class="mq-row rev" style="margin-top:8px">
+        <span class="mq-tag">LLM Evaluation</span><span class="mq-tag">RLHF</span><span class="mq-tag">Prompt Engineering</span><span class="mq-tag">RAG</span><span class="mq-tag">ChromaDB</span><span class="mq-tag">Python</span><span class="mq-tag">React 18</span><span class="mq-tag">Streamlit</span><span class="mq-tag">Docker</span><span class="mq-tag">Bash</span><span class="mq-tag">Git</span><span class="mq-tag">Data Annotation</span><span class="mq-tag">Mistral-7B</span>
+        <span class="mq-tag">LLM Evaluation</span><span class="mq-tag">RLHF</span><span class="mq-tag">Prompt Engineering</span><span class="mq-tag">RAG</span><span class="mq-tag">ChromaDB</span><span class="mq-tag">Python</span><span class="mq-tag">React 18</span><span class="mq-tag">Streamlit</span><span class="mq-tag">Docker</span><span class="mq-tag">Bash</span><span class="mq-tag">Git</span><span class="mq-tag">Data Annotation</span><span class="mq-tag">Mistral-7B</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 3 -->
+  <div class="bento-row cols-3">
+    <!-- Currently building -->
+    <div class="b-card" style="background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(45,212,191,.06));border-color:rgba(124,58,237,.25)">
+      <div class="b-label">CURRENTLY BUILDING</div>
+      <h3 style="font-family:var(--serif);font-size:1.35rem;line-height:1.4;margin-bottom:12px">Open source EDA tools for VLSI synthesis engineers</h3>
+      <a href="https://vlsi-hub.vercel.app" target="_blank" style="display:inline-flex;align-items:center;gap:8px;background:rgba(124,58,237,.7);border:none;border-radius:100px;padding:9px 20px;color:#fff;font-size:.8rem;font-weight:500;cursor:pointer;text-decoration:none;transition:.2s">↗ View VLSI Hub</a>
+    </div>
+    <!-- Location -->
+    <div class="b-card" style="display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px">
+      <span style="font-size:2.2rem">📍</span>
+      <div>
+        <div class="b-label" style="text-align:center">LOCATION</div>
+        <p style="font-size:1rem;font-weight:500">Palacole, AP</p>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:4px">India · Available globally</p>
+      </div>
+    </div>
+    <!-- Quick links -->
+    <div class="b-card" style="display:flex;flex-direction:column;gap:10px">
+      <div class="b-label">FIND ME ON</div>
+      <a href="https://github.com/RAMA-L7" target="_blank" style="display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;padding:8px;border-radius:10px;transition:background .2s;font-size:.85rem" onmouseover="this.style.background='rgba(255,255,255,.05)'" onmouseout="this.style.background='transparent'">
+        <span style="width:26px;height:26px;border-radius:6px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">⌥</span>
+        <span>GitHub <span style="color:var(--muted);font-size:.75rem">/ RAMA-L7</span></span>
+      </a>
+      <a href="https://medium.com/@ramasketha14093" target="_blank" style="display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;padding:8px;border-radius:10px;transition:background .2s;font-size:.85rem" onmouseover="this.style.background='rgba(255,255,255,.05)'" onmouseout="this.style.background='transparent'">
+        <span style="width:26px;height:26px;border-radius:6px;background:rgba(45,212,191,.1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">M</span>
+        <span>Medium <span style="color:var(--muted);font-size:.75rem">/ Blog</span></span>
+      </a>
+      <a href="https://rama-l7.github.io/" target="_blank" style="display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;padding:8px;border-radius:10px;transition:background .2s;font-size:.85rem" onmouseover="this.style.background='rgba(255,255,255,.05)'" onmouseout="this.style.background='transparent'">
+        <span style="width:26px;height:26px;border-radius:6px;background:rgba(232,121,249,.1);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0">◈</span>
+        <span>Portfolio <span style="color:var(--muted);font-size:.75rem">/ rama-l7.github.io</span></span>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section class="sec reveal" id="about">
+  <div class="sec-eyebrow">KNOW ABOUT ME</div>
+  <h2 class="sec-title">
+    VLSI Engineer &amp; a little bit<br>of <em>everything</em>
+  </h2>
+  <div class="about-layout">
+    <div class="about-prose">
+      <p>
+        I'm <strong>Rama Krishna Ketha</strong> — a Physical Design Engineer in VLSI ASIC design focused on delivering high-quality chip solutions. My work spans the full RTL-to-GDSII flow using OpenROAD, Yosys, OpenSTA, and commercial tools like ICC2, Genus, and PrimeTime.
+      </p>
+      <p>
+        Beyond silicon, I'm a <strong>Top 1% AI Evaluator</strong> at Deccan AI Experts — with deep hands-on experience in LLM response evaluation, RLHF preference ranking, and structured quality assessment. I understand how modern AI systems are evaluated behind the scenes.
+      </p>
+      <p>
+        I build <strong>open source EDA tools</strong> that solve real engineering frustrations. <a href="https://vlsi-hub.vercel.app" target="_blank">VLSI Hub</a> replaces manual log reading and spreadsheet QoR tracking — all parsing runs in-browser, zero backend, no data leaves your machine.
+      </p>
+      <p>
+        On <a href="https://medium.com/@ramasketha14093" target="_blank">Medium</a> I write a series called <em>From RTL to Reality</em> — translating VLSI concepts like clock trees, ECOs, and timing analysis into reflections on life and growth.
+      </p>
+      <div class="about-icons">
+        <a href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" class="a-icon" title="LinkedIn">in</a>
+        <a href="https://github.com/RAMA-L7" target="_blank" class="a-icon" title="GitHub">⌥</a>
+        <a href="https://medium.com/@ramasketha14093" target="_blank" class="a-icon" title="Medium">M</a>
+        <a href="https://rama-l7.github.io/" target="_blank" class="a-icon" title="Portfolio">◈</a>
+        <a href="mailto:ramasketha14093@gmail.com" class="a-icon" title="Email">✉</a>
+      </div>
+    </div>
+
+    <!-- Orbit vortex -->
+    <div class="orbit-scene">
+      <div class="orbit-track"><div class="orbit-dot a"></div></div>
+      <div class="orbit-track"><div class="orbit-dot b"></div></div>
+      <div class="orbit-track"><div class="orbit-dot c"></div></div>
+      <div class="orbit-center">🔬</div>
+      <div class="tech-float-grid">
+        <div class="tf" style="animation-delay:.0s">⚡</div>
+        <div class="tf" style="animation-delay:.3s">🔧</div>
+        <div class="tf" style="animation-delay:.6s">🐍</div>
+        <div class="tf" style="animation-delay:.9s">⚛️</div>
+        <div class="tf" style="animation-delay:1.2s">🤖</div>
+        <div class="tf" style="animation-delay:1.5s">📡</div>
+        <div class="tf" style="animation-delay:1.8s">🗄️</div>
+        <div class="tf" style="animation-delay:2.1s">🐳</div>
+        <div class="tf" style="animation-delay:2.4s">💾</div>
+        <div class="tf" style="animation-delay:2.7s">📊</div>
+        <div class="tf" style="animation-delay:3.0s">🧬</div>
+        <div class="tf" style="animation-delay:3.3s">🌐</div>
+        <div class="tf" style="animation-delay:3.6s">⚙️</div>
+        <div class="tf" style="animation-delay:3.9s">🛠️</div>
+        <div class="tf" style="animation-delay:4.2s">🔬</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec-divider" style="position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 52px"><div style="height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)"></div></div>
+
+<!-- ═══════════════ EXPERIENCE ═══════════════ -->
+<div class="exp-bg">
+  <section class="sec reveal" id="experience">
+    <div class="sec-eyebrow">WORK HISTORY</div>
+    <h2 class="sec-title">Where I've <em>worked</em></h2>
+    <div class="tl">
+
+      <div class="tl-item">
+        <div class="tl-pulse"></div>
+        <div class="tl-top">
+          <div>
+            <div class="tl-co"><img class="role-logo" src="img/turing.jpg" alt="" loading="lazy">Turing</div>
+            <div class="tl-role">Engineering Design Specialist</div>
+          </div>
+          <div class="tl-date">Apr 2026 – Present · 4 mos · Remote</div>
+        </div>
+        <ul class="tl-list">
+          <li>Design and validate engineering problems for training AI/LLM systems on VLSI and ASIC design workflows.</li>
+          <li>Develop synthesis-driven RTL optimization tasks involving fanout reduction, timing closure, area trade-offs, and multi-objective constraints.</li>
+          <li>RTL analysis using Verilog with Yosys, OpenSTA, OpenROAD (Sky130 PDK). Build golden-reference solutions and Dockerized test harnesses.</li>
+          <li>Develop automated evaluation scripts (eval_run_flow.sh, grader.py) for synthesis, STA, and QoR grading.</li>
+          <li>Set up end-to-end RTL-to-GDSII flows using OpenROAD Flow Scripts for floorplan benchmarking.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-pulse p"></div>
+        <div class="tl-top">
+          <div>
+            <div class="tl-co p"><img class="role-logo" src="img/deccan.jpg" alt="" loading="lazy">Deccan AI Experts</div>
+            <div class="tl-role">AI Evaluator — Freelance</div>
+          </div>
+          <div class="tl-date">Jul 2025 – Present · 1 yr 1 mo · Remote</div>
+        </div>
+        <ul class="tl-list">
+          <li>Evaluated AI-generated responses using structured rubrics — instruction following, relevance, completeness.</li>
+          <li>Wrote clear, structured justifications to improve model performance and reasoning quality.</li>
+          <li>Recognized as <strong style="color:var(--pink)">Top 1% performer</strong> for consistent high-quality evaluation work.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-pulse t"></div>
+        <div class="tl-top">
+          <div>
+            <div class="tl-co t"><img class="role-logo" src="img/telus.jpg" alt="" loading="lazy">TELUS Digital AI Data Solutions</div>
+            <div class="tl-role">Personalized Internet Ads Assessor</div>
+          </div>
+          <div class="tl-date">May 2025 – Oct 2025</div>
+        </div>
+        <ul class="tl-list">
+          <li>Evaluated online advertisements for quality, relevance, and accuracy to improve ad performance.</li>
+          <li>Contributed to data annotation and AI model training across diverse ad types and user intent categories.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-pulse"></div>
+        <div class="tl-top">
+          <div>
+            <div class="tl-co"><img class="role-logo" src="img/dpi.jpg" alt="" loading="lazy">DPIIND</div>
+            <div class="tl-role">Design Engineer Trainee</div>
+          </div>
+          <div class="tl-date">Sep 2023 – Present · 2 yrs 11 mos · Bengaluru</div>
+        </div>
+        <ul class="tl-list">
+          <li>VLSI ASIC physical design — delivering high-quality and reliable chip design solutions on-site in Bengaluru.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-pulse"></div>
+        <div class="tl-top">
+          <div>
+            <div class="tl-co"><img class="role-logo" src="img/nvidia.jpg" alt="" loading="lazy">NVIDIA</div>
+            <div class="tl-role">Hardware Engineer — Contract</div>
+          </div>
+          <div class="tl-date">Contractor · Present</div>
+        </div>
+        <ul class="tl-list">
+          <li>Working as a Hardware Engineer (contractor) at NVIDIA, applying VLSI and silicon engineering expertise.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════ PROJECTS ═══════════════ -->
+<!-- ══════════════ EDUCATION ══════════════ -->
+<section class="sec reveal" id="education">
+  <div class="sec-eyebrow">EDUCATION</div>
+  <h2 class="sec-title">Academic <em>background</em></h2>
+  <div class="edu-cards">
+    <div class="edu-card">
+      <div class="edu-deg">B.Tech — Electronics &amp; Communication Engineering</div>
+      <div class="edu-school">Jawaharlal Nehru Technological University (JNTUK)</div>
+      <span class="edu-yr">📅 2020 – 2024</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-deg">Diploma — Electrical, Electronics &amp; Communications Engineering</div>
+      <div class="edu-school">Smt. B. Seetha Polytechnic College — Sri Vishnu Educational Society</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec reveal" id="projects">
+  <div class="sec-eyebrow">CASE STUDIES</div>
+  <h2 class="sec-title">
+    Curated <em style="background:linear-gradient(135deg,var(--violet-l),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">work</em>
+  </h2>
+  <div class="proj-layout">
+
+    <!-- Live preview -->
+    <div class="proj-preview" id="proj-preview">
+      <div class="proj-preview-label">
+        <span class="proj-preview-name" id="prev-name">VLSI Hub</span>
+        <span style="color:#fff;font-size:1.1rem;opacity:.7">→</span>
+      </div>
+      <span id="prev-icon" style="z-index:2">🔬</span>
+    </div>
+
+    <!-- Cards -->
+    <div class="proj-list">
+      <div class="p-card on" onclick="setProj(this,'VLSI Hub','\U0001F9CA','linear-gradient(135deg,#3b0764,#4c1d95)')">
+        <div class="p-tag">Open Source · EDA Platform</div>
+        <div class="p-name">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-desc">Browser-based EDA intelligence platform — Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, Fixes Advisor. All parsing in-browser, no backend.</div>
+        <div class="p-stack"><span class="p-stag">React 18</span><span class="p-stag">Vite</span><span class="p-stag">Recharts</span><span class="p-stag">Vercel</span></div>
+        <div class="p-links">
+          <a class="p-link" href="https://vlsi-hub.vercel.app" target="_blank">↗ Live Demo</a>
+          <a class="p-link" href="https://github.com/RAMA-L7/vlsi-hub" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="p-card" onclick="setProj(this,'SDC Tools','⚙️','linear-gradient(135deg,#064e3b,#065f46)')">
+        <div class="p-tag">Open Source · Dev Tool</div>
+        <div class="p-name">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-desc">Python/Streamlit app for validating and generating SDC constraint files. 49 checks — errors, warnings, best-practice tips. Native .sdc file download.</div>
+        <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Streamlit</span><span class="p-stag">SDC</span></div>
+        <div class="p-links">
+          <a class="p-link" href="https://sdc-tools-8mxtuhwy5myvejdcmpuwbp.streamlit.app" target="_blank">↗ Live App</a>
+          <a class="p-link" href="https://github.com/RAMA-L7/sdc-tools" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="p-card tl-c" onclick="setProj(this,'Private AI Doc Assistant','\U0001F916','linear-gradient(135deg,#1e3a5f,#1d4ed8)')">
+        <div class="p-tag">AI · Local LLM</div>
+        <div class="p-name">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-desc">Offline RAG chatbot for VLSI PDFs. Mistral-7B via llama-cpp-python, ChromaDB vector search. Zero cloud, zero API, fully private.</div>
+        <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Mistral-7B</span><span class="p-stag">ChromaDB</span><span class="p-stag">Streamlit</span></div>
+        <div class="p-links">
+          <a class="p-link" href="https://github.com/rama-l7/local-vlsi-rag-chatbot" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="p-card" onclick="setProj(this,'Bilingual Dataset','\U0001F4DD','linear-gradient(135deg,#4a1d96,#7c3aed)')">
+        <div class="p-tag">AI · Dataset</div>
+        <div class="p-name">Bilingual Chatbot Dataset (Telugu–English)</div>
+        <div class="p-desc">120+ realistic conversations for AI training in low-resource Indian languages. Covers education, health, weather, agriculture. Open source.</div>
+        <div class="p-stack"><span class="p-stag">Data Annotation</span><span class="p-stag">Multilingual AI</span><span class="p-stag">JSON</span></div>
+        <div class="p-links">
+          <a class="p-link" href="https://github.com/RAMA-L7" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="p-card" onclick="setProj(this,'TalentScout AI','\U0001F3AF','linear-gradient(135deg,#7c2d12,#92400e)')">
+        <div class="p-tag">AI · Talent Matching</div>
+        <div class="p-name">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-desc">AI-powered Talent Scouting &amp; Engagement agent built for the Deccan AI Catalyst Hackathon. Parses job descriptions, scores candidate profiles, and produces explainable ranked shortlists with Match and Interest scores.</div>
+        <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Streamlit</span><span class="p-stag">NLP</span><span class="p-stag">Sentence Transformers</span><span class="p-stag">Scikit-learn</span></div>
+        <div class="p-links">
+          <a class="p-link" href="https://talentscout-ai-logucneci4dfrxsxq3ypu4.streamlit.app/" target="_blank">↗ Live Demo</a>
+          <a class="p-link" href="https://github.com/RAMA-L7/talentscout-ai" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="p-card" onclick="setProj(this,'AI Research Agent','\U0001F50D','linear-gradient(135deg,#1e3a8a,#1d4ed8)')">
+        <div class="p-tag">AI · Automation</div>
+        <div class="p-name">AI Research Agent</div><img class="proj-thumb" src="img/airesearch.png" alt="AI Research Agent project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-desc">Autonomous research agent built with Google Apps Script, Gemini API, and Custom Search. Auto-generates AI topics, fetches real articles, analyzes with Gemini, and emails a weekly digest — zero servers, 100% free.</div>
+        <div class="p-stack"><span class="p-stag">Google Apps Script</span><span class="p-stag">Gemini API</span><span class="p-stag">JavaScript</span><span class="p-stag">Automation</span></div>
+        <div class="p-links">
+          <a class="p-link" href="https://github.com/RAMA-L7/ai-research-agent" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="p-card" onclick="setProj(this,'TAAFT Automation','\U0001F4E7','linear-gradient(135deg,#064e3b,#065f46)')">
+        <div class="p-tag">Automation · Google Apps Script</div>
+        <div class="p-name">TAAFT Automation</div><img class="proj-thumb" src="img/taaft.png" alt="TAAFT Automation project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-desc">Google Apps Script pipeline that turns the TAAFT newsletter into a structured Google Sheets database — tracking AI Prompts, Products, and Research with dedupe, weekly email reports, and a 100+ email backfill.</div>
+        <div class="p-stack"><span class="p-stag">Google Apps Script</span><span class="p-stag">Google Sheets</span><span class="p-stag">Automation</span></div>
+        <div class="p-links"></div>
+      </div>
+      <div class="p-card" onclick="setProj(this,'Local RAG Chatbot','\U0001F4DA','linear-gradient(135deg,#1e3a5f,#1d4ed8)')">
+        <div class="p-tag">AI · Local LLM</div>
+        <div class="p-name">Local RAG Chatbot</div><img class="proj-thumb" src="img/localrag.png" alt="Local RAG Chatbot project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-desc">Fully offline RAG chatbot for VLSI Physical Design PDFs using llama-cpp-python, ChromaDB, and sentence-transformers. Custom pipeline for chunking, embedding, retrieval, and generation — no cloud, no API.</div>
+        <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">llama-cpp-python</span><span class="p-stag">ChromaDB</span><span class="p-stag">Sentence-Transformers</span></div>
+        <div class="p-links">
+          <a class="p-link" href="https://github.com/RAMA-L7/vlsi-rag-chatbot" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      </div><!-- /proj-list -->
+    </div><!-- /proj-layout -->
+  </section><!-- /section -->
+
+  <!-- ══════════════ CONNECT ══════════════ -->
+  <div class="connect-outer reveal" id="connect">
+    <div class="connect-box">
+      <div class="connect-eyebrow">LET'S BUILD</div>
+      <h2 class="connect-heading">Ready to build<br><span class="grad-text">something great?</span></h2>
+      <div class="connect-div"></div>
+      <p class="connect-sub">Open to VLSI design roles, AI evaluation opportunities, and open source EDA collaborations.</p>
+      <div class="connect-links">
+        <a href="mailto:ramasketha14093@gmail.com" class="c-link"><span class="c-link-ico">✉</span><div><div class="c-link-lbl">Email</div><div class="c-link-val">ramasketha14093@gmail.com</div></div></a>
+        <a href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" class="c-link"><span class="c-link-ico">in</span><div><div class="c-link-lbl">LinkedIn</div><div class="c-link-val">rama-krishna-ketha</div></div></a>
+        <a href="https://github.com/RAMA-L7" target="_blank" class="c-link"><span class="c-link-ico">〈</span><div><div class="c-link-lbl">GitHub</div><div class="c-link-val">RAMA-L7</div></div></a>
+        <a href="https://rama-l7.github.io/" target="_blank" class="c-link"><span class="c-link-ico">◈</span><div><div class="c-link-lbl">Portfolio</div><div class="c-link-val">rama-l7.github.io</div></div></a>
+        <a href="https://medium.com/@ramasketha14093" target="_blank" class="c-link"><span class="c-link-ico">M</span><div><div class="c-link-lbl">Medium</div><div class="c-link-val">@ramasketha14093</div></div></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-row"><div class="footer-logo">RK</div><div class="footer-brand-name">Rama Krishna Ketha</div></div>
+        <p class="footer-desc">VLSI Physical Design Engineer &amp; Top 1% AI Evaluator building open-source EDA tools.</p>
+      </div>
+      <div>
+        <div class="f-col-title">Explore</div>
+        <a class="f-link" href="#about">About</a>
+        <a class="f-link" href="#projects">Work</a>
+        <a class="f-link" href="#connect">Connect</a>
+      </div>
+      <div>
+        <div class="f-col-title">Builds</div>
+        <a class="f-link" href="https://vlsi-hub.vercel.app" target="_blank">VLSI Hub</a>
+        <a class="f-link" href="https://github.com/RAMA-L7/sdc-tools" target="_blank">SDC Tools</a>
+      </div>
+      <div>
+        <div class="f-col-title">Social</div>
+        <a class="f-link" href="https://github.com/RAMA-L7" target="_blank">GitHub</a>
+        <a class="f-link" href="https://medium.com/@ramasketha14093" target="_blank">Medium</a>
+        <a class="f-link" href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Rama Krishna Ketha — Palacole, AP, India \U0001F1EE\U0001F1E7</span>
+    </div>
+  </footer>
+
+  <script>
+  /* CURSOR (progressive enhancement: only active on fine-pointer hover devices) */
+  const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+  if(cur&&ring&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.addEventListener('mousemove',e=>{
+      cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+      setTimeout(()=>{ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'},80);
+    });
+  }
+
+  /* PROJECT PREVIEW */
+  let projTransitionTimer;
+  function setProj(el,name,icon,grad){
+    document.querySelectorAll('.p-card').forEach(c=>c.classList.remove('on'));
+    el.classList.add('on');
+    const pv=document.getElementById('proj-preview');
+    const pn=document.getElementById('prev-name');
+    const pi=document.getElementById('prev-icon');
+    if(!pv){return;}
+    window.clearTimeout(projTransitionTimer);
+    pv.classList.add('is-transitioning');
+    projTransitionTimer=window.setTimeout(()=>{
+      pv.style.background=grad;
+      if(pn){pn.textContent=name;}
+      if(pi){pi.textContent=icon;}
+      pv.classList.remove('is-transitioning');
+    },180);
+  }
+
+  /* CANVAS — STARS + COMETS (paused when tab hidden) */
+  const canvas=document.getElementById('starfield'),ctx=canvas&&canvas.getContext('2d');
+  if(canvas&&ctx){
+    let W,H;
+    function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
+    resize();window.addEventListener('resize',resize);
+    const stars=Array.from({length:180},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*.9+.1,op:Math.random()*.4+.05,tw:Math.random()*Math.PI*2,sp:Math.random()*.015+.003}));
+    class Comet{constructor(){this.reset(true);}reset(f){this.x=Math.random()*W*1.6-W*.3;this.y=f?Math.random()*H:-30;this.vx=Math.random()*2.8+.6;this.vy=Math.random()*4+2.5;this.len=Math.random()*180+80;this.op=f?Math.random()*.5:0;this.fade=Math.random()*.02+.008;this.phase=f?'out':'in';this.alive=true;this.hue=Math.random()<.5?260:190;this.w=Math.random()*.9+.8;}update(){this.x+=this.vx;this.y+=this.vy;if(this.phase==='in'){this.op+=this.fade;if(this.op>=.85)this.phase='out';}else{this.op-=this.fade*.4;if(this.op<=0)this.alive=false;}}draw(){ctx.save();ctx.translate(this.x,this.y);ctx.rotate(Math.atan2(this.vy,this.vx));const g=ctx.createLinearGradient(-this.len,0,6,0);g.addColorStop(0,'transparent');g.addColorStop(.6,'hsla('+this.hue+',90%,72%,'+(this.op*.35)+')');g.addColorStop(1,'hsla('+this.hue+',100%,90%,'+this.op+')');ctx.beginPath();ctx.moveTo(-this.len,0);ctx.lineTo(6,0);ctx.strokeStyle=g;ctx.lineWidth=this.w;ctx.stroke();const hg=ctx.createRadialGradient(0,0,0,0,0,5);hg.addColorStop(0,'hsla('+this.hue+',100%,92%,'+this.op+')');hg.addColorStop(1,'transparent');ctx.fillStyle=hg;ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fill();ctx.restore();}}
+    let comets=[new Comet(),new Comet(),new Comet()];
+    (function loop(){
+      if(document.hidden){requestAnimationFrame(loop);return;}
+      ctx.clearRect(0,0,W,H);
+      stars.forEach(s=>{s.x-=.08;if(s.x<0)s.x=W;s.tw+=s.sp;const op=s.op*(.5+.5*Math.sin(s.tw));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(200,200,255,'+op+')';ctx.fill();});
+      if(Math.random()<.005&&comets.length<6)comets.push(new Comet());
+      comets=comets.filter(c=>c.alive);comets.forEach(c=>{c.update();c.draw();});
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* SCROLL REVEAL */
+  const io=new IntersectionObserver(es=>{es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('revealed');io.unobserve(x.target);}});},{threshold:.07});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* NAV ACTIVE */
+  const navBtns=document.querySelectorAll('.nav-btn');
+  const secs=['hero','about','projects','connect'];
+  window.addEventListener('scroll',()=>{const sy=window.scrollY+140;let cur='hero';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.offsetTop<=sy)cur=id;});navBtns.forEach(b=>b.classList.toggle('on',b.dataset.sec===cur));},{passive:true});
+  navBtns.forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.sec);if(t)t.scrollIntoView({behavior:'smooth'});}));
+  </script>
+</body>
+</html>

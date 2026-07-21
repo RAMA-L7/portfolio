@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Rama Krishna Ketha — VLSI Physical Design Engineer & Top 1% AI Evaluator. Open-source EDA tooling, LLM evaluation, and RTL-to-GDSII expertise.">
+<meta property="og:title" content="Rama Krishna Ketha — VLSI & AI Engineer">
+<meta property="og:description" content="Physical Design Engineer and Top 1% AI Evaluator building open-source EDA tools.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rama-l7.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Rama Krishna Ketha</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f7f4;
+    --bg2: #f2f0eb;
+    --white: #ffffff;
+    --ink: #1a1814;
+    --ink2: #3d3a34;
+    --muted: #8a8680;
+    --border: #e4e0d8;
+    --accent: #2563eb;
+    --accent-soft: #eff4ff;
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    --shadow-hover: 0 4px 12px rgba(0,0,0,0.08), 0 16px 40px rgba(0,0,0,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  .skip-link { position: absolute; left: -9999px; top: 0; }
+  .skip-link:focus { left: 12px; top: 12px; z-index: 200; background: #1a1814; color: #fff; padding: 8px 14px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Geist', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(248,247,244,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 48px;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Instrument Serif', serif;
+    font-size: 18px;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    transition: color 0.15s;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  /* HERO */
+  #hero {
+    padding: 140px 48px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    background: var(--accent-soft);
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(56px, 8vw, 108px);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -3px;
+    color: var(--ink);
+    margin-bottom: 36px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .hero-sub {
+    max-width: 520px;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink2);
+    margin-bottom: 48px;
+    font-weight: 300;
+  }
+
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 52px;
+  }
+
+  .badge {
+    font-size: 12px;
+    font-weight: 400;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+
+  .badge-blue { color: var(--accent); background: var(--accent-soft); border-color: #bfdbfe; }
+  .badge-green { color: var(--green); background: var(--green-soft); border-color: #a7f3d0; }
+  .badge-amber { color: var(--amber); background: var(--amber-soft); border-color: #fcd34d; }
+
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 11px 22px;
+    border-radius: 8px;
+    transition: all 0.15s;
+  }
+
+  .btn-dark {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .btn-dark:hover { background: #2d2a24; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+  .btn-outline {
+    background: var(--white);
+    color: var(--ink2);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .btn-outline:hover { border-color: #c8c4bc; transform: translateY(-1px); box-shadow: var(--shadow-hover); }
+
+  /* STATS */
+  .stats-row {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 24px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-val {
+    font-family: 'Instrument Serif', serif;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .stat-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* SECTIONS */
+  .section-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 48px;
+  }
+
+  .section-label {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    line-height: 1.05;
+    margin-bottom: 56px;
+    color: var(--ink);
+  }
+
+  /* ABOUT */
+  .about-layout {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-prose {
+    font-size: 16px;
+    line-height: 1.85;
+    color: var(--ink2);
+  }
+
+  .about-prose p + p { margin-top: 20px; }
+  .about-prose a { color: var(--accent); text-decoration: none; }
+  .about-prose a:hover { text-decoration: underline; }
+
+  .skill-section { margin-bottom: 28px; }
+
+  .skill-section-title {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skill-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .skill-pill {
+    font-size: 11px;
+    padding: 4px 10px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--ink2);
+  }
+
+  /* EXPERIENCE */
+  .exp-divider {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+
+  .exp-item {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+  }
+
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-meta { padding-top: 4px; }
+
+  .exp-company {
+    font-family: 'Geist Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .role-logo {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: var(--bg2);
+    padding: 2px;
+    flex-shrink: 0;
+  }
+
+  .hero-banner {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 1;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin: 0 0 32px;
+  }
+
+  .exp-date {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .exp-role {
+    font-family: 'Instrument Serif', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 14px;
+    letter-spacing: -0.5px;
+  }
+
+  .exp-points {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .exp-points li {
+    font-size: 13px;
+    color: var(--ink2);
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .exp-points li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .proj-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .proj-card:hover {
+    box-shadow: var(--shadow-hover);
+    transform: translateY(-3px);
+    border-color: #d4d0c8;
+  }
+
+  .proj-type {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+
+  .proj-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: 21px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+
+  .proj-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.7;
+    flex: 1;
+    margin-bottom: 20px;
+  }
+
+  .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 20px;
+  }
+
+  .proj-stack span {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    padding: 3px 8px;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--ink2);
+  }
+
+  .proj-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .proj-link {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .proj-link:hover { text-decoration: underline; }
+
+  /* CERTS */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .cert-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: var(--shadow);
+    transition: all 0.15s;
+  }
+
+  .cert-card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+
+  .cert-dot {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+
+  .cert-dot-blue { background: var(--accent-soft); }
+  .cert-dot-green { background: var(--green-soft); }
+  .cert-dot-amber { background: var(--amber-soft); }
+
+  .cert-issuer {
+    font-family: 'Geist Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .cert-name {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .cert-date {
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* EDUCATION */
+  .edu-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .edu-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+
+  .edu-deg {
+    font-family: 'Instrument Serif', serif;
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: -0.3px;
+    margin-bottom: 6px;
+  }
+
+  .edu-school {
+    font-size: 13px;
+    color: var(--ink2);
+    margin-bottom: 12px;
+  }
+
+  .edu-years {
+    font-family: 'Geist Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg2);
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--ink);
+    color: var(--white);
+  }
+
+  .contact-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 100px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-left h2 {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 400;
+    letter-spacing: -2px;
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+
+  .contact-left p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    max-width: 360px;
+  }
+
+  .contact-links-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: var(--white);
+    transition: all 0.15s;
+  }
+
+  .contact-row:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(255,255,255,0.15);
+    transform: translateX(4px);
+  }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .contact-info-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+
+  .contact-info-val {
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.6s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.2s; }
+  .delay-3 { animation-delay: 0.3s; }
+  .delay-4 { animation-delay: 0.4s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-toggle { display: inline-flex; }
+    .nav-links { display: none; }
+    nav.nav-open .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background: rgba(248,247,244,0.98);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 24px 16px;
+    }
+    nav.nav-open .nav-links li { width: 100%; }
+    nav.nav-open .nav-links a {
+      display: block;
+      min-height: 44px;
+      padding: 14px 4px;
+      font-size: 15px;
+      color: var(--ink2);
+      border-bottom: 1px solid var(--border);
+    }
+    #hero, .section-wrap, .stats-row { padding-left: 24px; padding-right: 24px; }
+    h1 { letter-spacing: -2px; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .about-layout { grid-template-columns: 1fr; gap: 40px; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 8px; }
+    .edu-cards { grid-template-columns: 1fr; }
+    .contact-wrap { grid-template-columns: 1fr; gap: 40px; padding: 60px 24px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; padding: 20px 24px; }
+    .hero-banner { margin-bottom: 24px; }
+  }
+</style>
+</head>
+<body>
+<a href="#about" class="skip-link">Skip to content</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rama Krishna Ketha</div>
+  <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
+  <ul class="nav-links" id="primary-nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <img class="hero-banner" src="img/banner.jpg" alt="Rama Krishna Ketha — LinkedIn banner" loading="eager">
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <div class="hero-eyebrow fade-up">Available for opportunities</div>
+  <h1 class="fade-up delay-1">Rama<br><em>Krishna</em><br>Ketha</h1>
+  <p class="hero-sub fade-up delay-2">
+    Physical Design Engineer in VLSI ASIC design & Top 1% AI Evaluator — building open source EDA tooling, evaluating frontier LLMs, and bridging silicon with intelligence.
+  </p>
+  <div class="hero-badges fade-up delay-3">
+    <span class="badge badge-blue">VLSI Physical Design</span>
+    <span class="badge badge-green">Top 1% AI Evaluator</span>
+    <span class="badge badge-amber">Open Source Builder</span>
+    <span class="badge badge-blue">RTL-to-GDSII</span>
+    <span class="badge badge-green">LLM Evaluation</span>
+    <span class="badge badge-amber">Prompt Engineering</span>
+  </div>
+  <div class="hero-actions fade-up delay-4">
+    <a href="https://vlsi-hub.vercel.app" target="_blank" class="btn btn-dark">↗ See VLSI Hub Live</a>
+    <a href="https://github.com/RAMA-L7" target="_blank" class="btn btn-outline">GitHub</a>
+    <a href="#contact" class="btn btn-outline">Contact</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-card">
+    <div class="stat-val">Top 1%</div>
+    <div class="stat-desc">AI Evaluator at Deccan AI Experts</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val">49+</div>
+    <div class="stat-desc">SDC validation checks in open source tooling</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val">5</div>
+    <div class="stat-desc">Open source projects built and shipped</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-val">13+</div>
+    <div class="stat-desc">Certifications across AI, VLSI, and software</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="section-label">About</div>
+    <h2>Silicon & intelligence,<br><em>by design.</em></h2>
+    <div class="about-layout">
+      <div class="about-prose">
+        <p>
+          I'm a Physical Design Engineer in VLSI ASIC design, focused on delivering high-quality chip design solutions across the full flow — from synthesis and floorplan through placement, CTS, and routing using OpenROAD and commercial EDA tools like DC, Genus, PrimeTime, ICC2, and Innovus.
+        </p>
+        <p>
+          Beyond silicon, I'm recognized as a <strong>Top 1% AI Evaluator</strong> at Deccan AI Experts — with hands-on experience in LLM response evaluation, RLHF preference ranking, tool-based validation, and structured quality assessment of AI-generated outputs.
+        </p>
+        <p>
+          I build <strong>open source EDA tools</strong> to solve real frustrations in synthesis workflows. My flagship project, <a href="https://vlsi-hub.vercel.app" target="_blank">VLSI Hub</a>, replaces manual log reading and spreadsheet-based QoR tracking with a browser-based intelligence platform. No backend — all parsing runs locally.
+        </p>
+        <p>
+          I also write on <a href="https://medium.com/@ramasketha14093" target="_blank">Medium</a>, translating VLSI engineering concepts — clock trees, timing analysis, ECOs — into life strategies and reflections.
+        </p>
+      </div>
+      <div>
+        <div class="skill-section">
+          <div class="skill-section-title">VLSI / Hardware</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Physical Design</span>
+            <span class="skill-pill">Static Timing Analysis</span>
+            <span class="skill-pill">RTL-to-GDSII</span>
+            <span class="skill-pill">Verilog</span>
+            <span class="skill-pill">OpenROAD</span>
+            <span class="skill-pill">Yosys</span>
+            <span class="skill-pill">OpenSTA</span>
+            <span class="skill-pill">SDC Constraints</span>
+            <span class="skill-pill">Sky130 PDK</span>
+          </div>
+        </div>
+        <div class="skill-section">
+          <div class="skill-section-title">AI / ML</div>
+          <div class="skill-pills">
+            <span class="skill-pill">LLM Evaluation</span>
+            <span class="skill-pill">RLHF</span>
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">RAG / ChromaDB</span>
+            <span class="skill-pill">Data Annotation</span>
+          </div>
+        </div>
+        <div class="skill-section">
+          <div class="skill-section-title">Dev / Tools</div>
+          <div class="skill-pills">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">React 18</span>
+            <span class="skill-pill">Streamlit</span>
+            <span class="skill-pill">Docker</span>
+            <span class="skill-pill">Bash</span>
+            <span class="skill-pill">Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="exp-divider">
+  <div class="section-wrap">
+    <div class="section-label">Experience</div>
+    <h2>Where I've<br><em>worked.</em></h2>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company"><img class="role-logo" src="img/turing.jpg" alt="" loading="lazy">Turing</div>
+          <div class="exp-date">Apr 2026 – Present · 4 mos</div>
+        </div>
+        <div>
+          <div class="exp-role">Engineering Design Specialist</div>
+          <ul class="exp-points">
+            <li>Design and validate engineering problems for training and evaluating advanced AI/LLM systems on VLSI and ASIC design workflows.</li>
+            <li>Develop synthesis-driven RTL optimization tasks — fanout reduction, timing closure, area trade-offs, multi-objective design constraints.</li>
+            <li>RTL analysis using Verilog with Yosys, OpenSTA, OpenROAD and Sky130 PDK.</li>
+            <li>Create golden-reference solutions and near-miss fixtures with Dockerized test harnesses.</li>
+            <li>Build automated evaluation scripts (eval_run_flow.sh, grader.py) for synthesis, STA, and QoR comparison.</li>
+            <li>Set up end-to-end RTL-to-GDSII flows using OpenROAD Flow Scripts for floorplan benchmarking.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company"><img class="role-logo" src="img/deccan.jpg" alt="" loading="lazy">Deccan AI Experts</div>
+          <div class="exp-date">Jul 2025 – Present · 1 yr 1 mo</div>
+        </div>
+        <div>
+          <div class="exp-role">AI Evaluator — Freelance</div>
+          <ul class="exp-points">
+            <li>Evaluated AI-generated responses using structured rubrics and quality guidelines.</li>
+            <li>Identified major and minor issues in instruction following, relevance, and completeness.</li>
+            <li>Recognized as a Top 1% performer for consistent high-quality evaluation work.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company"><img class="role-logo" src="img/telus.jpg" alt="" loading="lazy">TELUS Digital</div>
+          <div class="exp-date">May 2025 – Oct 2025</div>
+        </div>
+        <div>
+          <div class="exp-role">Personalized Internet Ads Assessor</div>
+          <ul class="exp-points">
+            <li>Evaluated online advertisements for quality, relevance, and accuracy.</li>
+            <li>Contributed to data annotation and AI model training across diverse ad types.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company"><img class="role-logo" src="img/dpi.jpg" alt="" loading="lazy">DPIIND</div>
+          <div class="exp-date">Sep 2023 – Present · 2 yrs 11 mos</div>
+        </div>
+        <div>
+          <div class="exp-role">Design Engineer Trainee</div>
+          <ul class="exp-points">
+            <li>VLSI ASIC physical design, focused on delivering high-quality and reliable chip design solutions in Bengaluru.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-meta">
+          <div class="exp-company"><img class="role-logo" src="img/nvidia.jpg" alt="" loading="lazy">NVIDIA</div>
+          <div class="exp-date">Contractor · Present</div>
+        </div>
+        <div>
+          <div class="exp-role">Hardware Engineer — Contract</div>
+          <ul class="exp-points">
+            <li>Working as a Hardware Engineer (contractor) at NVIDIA, applying VLSI and silicon engineering expertise.</li>
+          </ul>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-label">Projects</div>
+    <h2>Things I've<br><em>built.</em></h2>
+    <div class="projects-grid">
+      <div class="proj-card">
+        <div class="proj-type">Open Source · EDA Platform</div>
+        <div class="proj-title">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="proj-desc">Browser-based EDA intelligence platform — Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, Fixes Advisor. Replaces manual log reading. No backend, all in-browser.</div>
+        <div class="proj-stack">
+          <span>React 18</span><span>Vite</span><span>Recharts</span><span>Vercel</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://vlsi-hub.vercel.app" target="_blank">↗ Live</a>
+          <a class="proj-link" href="https://github.com/RAMA-L7/vlsi-hub" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">Open Source · Developer Tool</div>
+        <div class="proj-title">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="proj-desc">Python/Streamlit app for validating and generating SDC constraint files. 49 checks across errors, warnings, and best-practice tips. Full SDC Generator with native .sdc download.</div>
+        <div class="proj-stack">
+          <span>Python</span><span>Streamlit</span><span>SDC</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://sdc-tools-8mxtuhwy5myvejdcmpuwbp.streamlit.app" target="_blank">↗ Live</a>
+          <a class="proj-link" href="https://github.com/RAMA-L7/sdc-tools" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">AI / Local LLM</div>
+        <div class="proj-title">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="proj-desc">Offline RAG chatbot for querying VLSI Physical Design PDFs locally. Mistral-7B via llama-cpp-python, ChromaDB vector search, sentence-transformers. No API or cloud required.</div>
+        <div class="proj-stack">
+          <span>Python</span><span>Mistral-7B</span><span>ChromaDB</span><span>Streamlit</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://github.com/rama-l7/local-vlsi-rag-chatbot" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">AI / Dataset</div>
+        <div class="proj-title">Bilingual Chatbot Dataset (Telugu–English)</div>
+        <div class="proj-desc">120+ realistic conversations across education, health, weather, and agriculture for AI chatbot training in low-resource Indian languages. Includes JSON formatting and validation scripts.</div>
+        <div class="proj-stack">
+          <span>Data Annotation</span><span>Multilingual AI</span><span>JSON</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://github.com/RAMA-L7" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">Writing</div>
+        <div class="proj-title">From RTL to Reality — VLSI Life Series</div><img class="proj-thumb" src="img/medium.jpg" alt="From RTL to Reality article series" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="proj-desc">Articles translating VLSI engineering concepts into life strategies. Clock gating and boundaries, ECOs and pivots, timing analysis and goals. Engineering meets reflection.</div>
+        <div class="proj-stack">
+          <span>Medium</span><span>Technical Writing</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://medium.com/@ramasketha14093" target="_blank">Read on Medium →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">AI · Talent Matching</div>
+        <div class="proj-title">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="proj-desc">AI-powered Talent Scouting & Engagement agent built for the Deccan AI Catalyst Hackathon. Parses job descriptions, scores candidate profiles, and produces explainable ranked shortlists with Match and Interest scores.</div>
+        <div class="proj-stack">
+          <span>Python</span>
+          <span>Streamlit</span>
+          <span>NLP</span>
+          <span>Sentence Transformers</span>
+          <span>Scikit-learn</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://talentscout-ai-logucneci4dfrxsxq3ypu4.streamlit.app/" target="_blank">↗ Live Demo</a>
+          <a class="proj-link" href="https://github.com/RAMA-L7/talentscout-ai" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">AI · Automation</div>
+        <div class="proj-title">AI Research Agent</div><img class="proj-thumb" src="img/airesearch.png" alt="AI Research Agent screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="proj-desc">Autonomous research agent built with Google Apps Script, Gemini API, and Custom Search. Auto-generates AI topics, fetches real articles, analyzes with Gemini, and emails a weekly digest — zero servers, 100% free.</div>
+        <div class="proj-stack">
+          <span>Google Apps Script</span>
+          <span>Gemini API</span>
+          <span>JavaScript</span>
+          <span>Automation</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://github.com/RAMA-L7/ai-research-agent" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">Automation · Google Apps Script</div>
+        <div class="proj-title">TAAFT Automation</div><img class="proj-thumb" src="img/taaft.png" alt="TAAFT Automation screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="proj-desc">Google Apps Script pipeline that turns the TAAFT newsletter into a structured Google Sheets database — tracking AI Prompts, Products, and Research with dedupe, weekly email reports, and a 100+ email backfill.</div>
+        <div class="proj-stack">
+          <span>Google Apps Script</span>
+          <span>Google Sheets</span>
+          <span>Automation</span>
+        </div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-type">AI · Local LLM</div>
+        <div class="proj-title">Local RAG Chatbot</div><img class="proj-thumb" src="img/localrag.png" alt="Local RAG Chatbot screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="proj-desc">Fully offline RAG chatbot for VLSI Physical Design PDFs using llama-cpp-python, ChromaDB, and sentence-transformers. Custom pipeline for chunking, embedding, retrieval, and generation — no cloud, no API.</div>
+        <div class="proj-stack">
+          <span>Python</span>
+          <span>llama-cpp-python</span>
+          <span>ChromaDB</span>
+          <span>Sentence-Transformers</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://github.com/RAMA-L7/vlsi-rag-chatbot" target="_blank">GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certifications" class="exp-divider">
+  <div class="section-wrap">
+    <div class="section-label">Certifications</div>
+    <h2>Credentials &<br><em>recognition.</em></h2>
+    <div class="certs-grid">
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-amber"></div>
+        <div>
+          <img class="cert-logo" src="img/deccan.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Deccan AI Experts</div>
+          <div class="cert-name">Certificate of Excellence + Top 1% Performer</div>
+          <div class="cert-date">Mar 2026</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-blue"></div>
+        <div>
+          <img class="cert-logo" src="img/anthropic.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Anthropic</div>
+          <div class="cert-name">AI Fluency Framework & Foundations</div>
+          <div class="cert-date">Mar 2026</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-blue"></div>
+        <div>
+          <img class="cert-logo" src="img/anthropic.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Anthropic</div>
+          <div class="cert-name">Claude 101</div>
+          <div class="cert-date">Mar 2026</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-green"></div>
+        <div>
+          <img class="cert-logo" src="img/gcloud.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Google Cloud</div>
+          <div class="cert-name">Introduction to Responsible AI</div>
+          <div class="cert-date">Jan 2026</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-green"></div>
+        <div>
+          <img class="cert-logo" src="img/gcloud.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Google Cloud</div>
+          <div class="cert-name">Introduction to Vertex AI Studio</div>
+          <div class="cert-date">Jan 2026</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-amber"></div>
+        <div>
+          <img class="cert-logo" src="img/soulai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Soul AI</div>
+          <div class="cert-name">AI Evaluation — LLM Prompt & Response Analysis</div>
+          <div class="cert-date">Jul 2025</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-amber"></div>
+        <div>
+          <img class="cert-logo" src="img/soulai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Soul AI</div>
+          <div class="cert-name">Prompting 101</div>
+          <div class="cert-date">Jul 2025</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-blue"></div>
+        <div>
+          <div class="cert-issuer">Efforts Consulting</div>
+          <div class="cert-name">Lean Six Sigma Yellow Belt</div>
+          <div class="cert-date">Oct 2022</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-green">🐍</div>
+        <div>
+          <div class="cert-issuer">HCL GUVI</div>
+          <div class="cert-name">Python</div>
+          <div class="cert-date">Mar 2022</div>
+        </div>
+      </div>
+
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-green">🐍</div>
+        <div>
+          <div class="cert-issuer">Simplilearn</div>
+          <div class="cert-name">Programming with Python 3.X</div>
+          <div class="cert-date">Mar 2022</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-blue">🤖</div>
+        <div>
+          <img class="cert-logo" src="img/openai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">OpenAI</div>
+          <div class="cert-name">AI Foundations</div>
+          <div class="cert-date">Jun 2026</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-green"></div>
+        <div>
+          <div class="cert-issuer">BitDegree</div>
+          <div class="cert-name">WordPress</div>
+          <div class="cert-date">May 2022</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-amber">📊</div>
+        <div>
+          <div class="cert-issuer">learnmall.in</div>
+          <div class="cert-name">Microsoft Excel Masterclass</div>
+          <div class="cert-date">Mar 2022</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-dot cert-dot-green">🌐</div>
+        <div>
+          <div class="cert-issuer">HCL GUVI</div>
+          <div class="cert-name">Basics of Internet</div>
+          <div class="cert-date">Mar 2022</div>
+        </div>
+      </div>
+      </div>
+
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-wrap">
+    <div class="section-label">Education</div>
+    <h2>Academic<br><em>background.</em></h2>
+    <div class="edu-cards">
+      <div class="edu-card">
+        <div class="edu-deg">B.Tech — Electronics & Communications Engineering</div>
+        <div class="edu-school">Swarnandhra College of Engineering & Technology, Narasapur</div>
+        <div class="edu-years">Nov 2020 – Mar 2023</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-deg">Diploma — Electrical, Electronics & Communications Engineering</div>
+        <div class="edu-school">Smt. B. Seetha Polytechnic College — Sri Vishnu Educational Society</div>
+        <div class="edu-years">2014 – 2019</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <h2>Let's work<br><em>together.</em></h2>
+      <p>Open to VLSI design roles, AI evaluation opportunities, and collaborations on open source EDA tooling.</p>
+    </div>
+    <div class="contact-links-list">
+      <a href="mailto:ramasketha14093@gmail.com" class="contact-row">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-val">ramasketha14093@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" class="contact-row">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-info-label">LinkedIn</div>
+          <div class="contact-info-val">rama-krishna-ketha</div>
+        </div>
+      </a>
+      <a href="https://rama-l7.github.io/" target="_blank" class="contact-row">
+        <div class="contact-icon">◈</div>
+        <div>
+          <div class="contact-info-label">Portfolio</div>
+          <div class="contact-info-val">rama-l7.github.io</div>
+        </div>
+      </a>
+      <a href="https://github.com/RAMA-L7" target="_blank" class="contact-row">
+        <div class="contact-icon">⌥</div>
+        <div>
+          <div class="contact-info-label">GitHub</div>
+          <div class="contact-info-val">github.com/RAMA-L7</div>
+        </div>
+      </a>
+      <a href="https://medium.com/@ramasketha14093" target="_blank" class="contact-row">
+        <div class="contact-icon">M</div>
+        <div>
+          <div class="contact-info-label">Medium</div>
+          <div class="contact-info-val">@ramasketha14093</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Rama Krishna Ketha</p>
+  <p>VLSI · AI · Open Source</p>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.querySelector('nav');
+    var btn = document.querySelector('.nav-toggle');
+    if (!btn || !nav) return;
+    btn.addEventListener('click', function () {
+      var open = nav.classList.toggle('nav-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    var links = nav.querySelectorAll('.nav-links a');
+    for (var i = 0; i < links.length; i++) {
+      links[i].addEventListener('click', function () {
+        nav.classList.remove('nav-open');
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    }
+  })();
+</script>
+</body>
+</html>
