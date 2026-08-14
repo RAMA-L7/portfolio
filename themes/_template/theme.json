@@ -1,0 +1,34 @@
+{
+  "description": "Template theme. Extends core.json — override only what differs.",
+  "extends": "core",
+  "tokens": {
+    "colors": {
+      "accent-cyan":   "#22d3ee",
+      "accent-violet": "#8b5cf6",
+      "accent-teal":   "#2dd4bf"
+    },
+    "typography": {
+      "font-display": "'Space Grotesk', system-ui, sans-serif",
+      "font-body":    "'Inter', system-ui, sans-serif",
+      "font-mono":    "'JetBrains Mono', ui-monospace, monospace"
+    }
+  },
+  "fonts": [
+    "Space+Grotesk:wght@500;600;700",
+    "Inter:wght@400;500;600",
+    "JetBrains+Mono:wght@400;500"
+  ],
+  "layout": {
+    "hero": "split",
+    "about": "two-column",
+    "experience": "timeline-cards",
+    "projects": "featured-plus-grid",
+    "certifications": "auto-fill-grid"
+  },
+  "animations": {
+    "preset": "premium",
+    "entrance": "fade-up",
+    "hover": "lift",
+    "scroll-reveal": "staggered"
+  }
+}

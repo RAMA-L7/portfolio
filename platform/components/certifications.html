@@ -1,0 +1,26 @@
+<!-- Certifications section — auto-fill grid with logo support -->
+<section class="section" id="certs">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Certifications</span>
+      <h2 class="section-title">Credentials.</h2>
+    </div>
+    <div class="cert-grid">
+      {{#certifications}}
+      <div class="cert-card reveal">
+        {{#logo}}
+        <img class="logo" src="{{.}}" alt="{{issuer}} logo" loading="lazy">
+        {{/logo}}
+        {{^logo}}
+        <div class="logo-placeholder" aria-hidden="true">📜</div>
+        {{/logo}}
+        <div>
+          <div class="cert-issuer">{{issuer}}</div>
+          <div class="cert-name">{{credential}}</div>
+          <div class="cert-date">{{dateFormatted}}{{#id}} · ID {{id}}{{/id}}</div>
+        </div>
+      </div>
+      {{/certifications}}
+    </div>
+  </div>
+</section>

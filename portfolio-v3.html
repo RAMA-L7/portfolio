@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+<title>Rama Krishna Ketha — VLSI & AI Engineer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Rama Krishna Ketha — VLSI Physical Design Engineer & Top 1% AI Evaluator. Open-source EDA tooling, LLM evaluation, and RTL-to-GDSII expertise.">
+<meta property="og:title" content="Rama Krishna Ketha — VLSI & AI Engineer">
+<meta property="og:description" content="Physical Design Engineer and Top 1% AI Evaluator building open-source EDA tools.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://rama-l7.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>  /* ===== V3 — Fresh Theme, Same Structure ===== */
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  :root{--bg:#0a0c14;--bg2:#0e111a;--bg3:#131720;--accent:#22d3ee;--accent2:#8b5cf6;--accent3:#2dd4bf;--text:#eef2f8;--muted:#98a5b8;--border:#1e2640;--card:#111624;--radius:12px}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:400;overflow-x:hidden;line-height:1.6}
+  body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(34,211,238,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,0.025) 1px,transparent 1px);background-size:48px 48px;pointer-events:none;z-index:0}
+  body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(34,211,238,0.03) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(139,92,246,0.03) 0%,transparent 50%);pointer-events:none;z-index:0}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:18px 48px;background:rgba(10,12,20,0.8);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+  .nav-logo{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:2px;text-transform:uppercase}
+  .nav-links{display:flex;gap:32px;list-style:none}
+  .nav-links a{font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s;position:relative}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--accent);transition:width .25s ease;border-radius:2px}
+  .nav-links a:hover::after{width:100%}
+  .nav-toggle{display:none;font-family:'Inter',sans-serif;background:transparent;border:1px solid var(--border);color:var(--accent);font-size:18px;padding:10px 14px;cursor:pointer;border-radius:var(--radius);min-width:44px;min-height:44px}
+  #hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 48px 80px;position:relative;z-index:1;max-width:1200px;margin:0 auto}
+  .hero-banner{width:100%;max-width:1000px;border-radius:var(--radius);border:1px solid var(--border);margin-bottom:40px;object-fit:cover;aspect-ratio:4/1}
+  .hero-tag{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;display:flex;align-items:center;gap:12px}
+  .hero-tag::before{content:'';display:block;width:32px;height:2px;background:var(--accent2);border-radius:2px}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(48px,7vw,90px);font-weight:700;line-height:0.95;letter-spacing:-3px;margin-bottom:24px;color:var(--text)}
+  h1 .line2{color:transparent;-webkit-text-stroke:1.5px rgba(34,211,238,0.5);background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text}
+  .hero-desc{max-width:560px;font-size:17px;line-height:1.7;color:var(--muted);margin-bottom:32px}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.5px;padding:6px 14px;border-radius:100px;text-transform:uppercase;border:1px solid;transition:all .2s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip-cyan{background:rgba(34,211,238,0.08);border-color:rgba(34,211,238,0.3);color:var(--accent)}
+  .chip-purple{background:rgba(139,92,246,0.08);border-color:rgba(139,92,246,0.3);color:var(--accent2)}
+  .chip-green{background:rgba(45,212,191,0.08);border-color:rgba(45,212,191,0.3);color:var(--accent3)}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#0a0c14;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;padding:13px 26px;border-radius:100px;text-decoration:none;transition:all .25s ease;border:none;cursor:pointer}
+  .btn-primary:hover{background:#67e8f9;transform:translateY(-2px);box-shadow:0 8px 24px rgba(34,211,238,0.3)}
+  .btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--muted);font-family:'Inter',sans-serif;font-size:14px;font-weight:500;padding:13px 26px;border-radius:100px;border:1px solid var(--border);text-decoration:none;transition:all .25s ease}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px)}
+  .stat-bar{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1200px;margin:0 auto;padding:0 48px}
+  .stat-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;text-align:center;transition:transform .25s ease,border-color .25s ease}
+  .stat-item:hover{transform:translateY(-4px);border-color:rgba(34,211,238,0.2)}
+  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:36px;font-weight:700;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1;margin-bottom:8px}
+  .stat-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+  section{position:relative;z-index:1;padding:100px 48px;max-width:1200px;margin:0 auto}
+  .section-header{display:flex;align-items:center;gap:16px;margin-bottom:48px}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:2px}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.5vw,38px);font-weight:700;letter-spacing:-1px;color:var(--text)}
+  .section-line{flex:1;height:1px;background:var(--border)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .about-text p{font-size:16px;line-height:1.8;color:var(--muted);margin-bottom:20px}
+  .about-text strong{color:var(--accent);font-weight:600}
+  .skill-group{margin-bottom:28px}
+  .skill-group:last-child{margin-bottom:0}
+  .skill-group-title{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+  .skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .skill-tag{font-size:13px;padding:5px 12px;background:var(--bg3);border:1px solid var(--border);color:var(--muted);border-radius:100px;transition:all .2s}
+  .skill-tag:hover{border-color:var(--accent);color:var(--accent)}
+  #experience{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:100%;padding:100px 48px}
+  .timeline{position:relative;padding-left:32px;max-width:1200px;margin:0 auto}
+  .timeline::before{content:'';position:absolute;left:0;top:8px;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--border));border-radius:2px}
+  .timeline-item{position:relative;margin-bottom:48px}
+  .timeline-item:last-child{margin-bottom:0}
+  .timeline-dot{position:absolute;left:-38px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 4px rgba(34,211,238,0.15)}
+  .tl-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:4px}
+  .tl-company{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--accent);letter-spacing:2px;text-transform:uppercase}
+  .tl-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+  .tl-role{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:600;margin-bottom:12px;color:var(--text)}
+  .tl-bullets{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .tl-bullets li{font-size:15px;line-height:1.65;color:var(--muted);padding-left:20px;position:relative}
+  .tl-bullets li::before{content:'→';position:absolute;left:0;color:var(--accent3)}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;transition:all .3s ease;position:relative;overflow:hidden}
+  .project-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:0;transition:opacity .3s}
+  .project-card:hover{border-color:rgba(34,211,238,0.2);transform:translateY(-4px);box-shadow:0 16px 40px -12px rgba(0,0,0,0.4)}
+  .project-card:hover::before{opacity:1}
+  .project-tag{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent3);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+  .project-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;margin-bottom:12px;line-height:1.2;color:var(--text)}
+  .project-desc{font-size:14px;line-height:1.7;color:var(--muted);margin-bottom:20px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .project-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+  .stack-tag{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;border:1px solid var(--border);color:var(--muted);border-radius:100px;letter-spacing:.5px}
+  .project-links{display:flex;gap:14px}
+  .project-link{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--accent);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s,gap .2s}
+  .project-link:hover{color:#67e8f9;gap:10px}
+  #certifications{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:100%;padding:100px 48px}
+  .certs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;max-width:1200px;margin:0 auto}
+  .cert-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;gap:14px;align-items:flex-start;transition:all .25s ease}
+  .cert-card:hover{border-color:rgba(139,92,246,0.3);transform:translateY(-3px)}
+  .cert-icon{width:36px;height:36px;flex-shrink:0;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:16px}
+  .cert-issuer{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent2);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+  .cert-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.4}
+  .cert-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-top:6px}
+  #contact{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);max-width:100%;padding:100px 48px}
+  .contact-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:48px}
+  .contact-left h2{font-size:clamp(28px,4vw,48px);font-weight:700;margin-bottom:16px;letter-spacing:-2px;line-height:1}
+  .contact-left p{font-size:16px;color:var(--muted);max-width:380px;line-height:1.7}
+  .contact-links{display:flex;flex-direction:column;gap:12px}
+  .contact-link{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-size:15px;padding:14px 22px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);transition:all .25s ease;min-width:260px}
+  .contact-link:hover{border-color:var(--accent);color:var(--accent);transform:translateX(4px)}
+  .contact-link-icon{font-size:18px;width:24px;text-align:center}
+  .contact-link-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:2px}
+  footer{position:relative;z-index:1;padding:32px 48px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);max-width:1200px;margin:0 auto}
+  footer p{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:1px}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+  .hero-tag,h1,.hero-desc,.hero-chips,.hero-ctas{animation:fadeUp .7s ease both}
+  .hero-tag{animation-delay:.1s}
+  h1{animation-delay:.2s}
+  .hero-desc{animation-delay:.3s}
+  .hero-chips{animation-delay:.4s}
+  .hero-ctas{animation-delay:.5s}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .skip-link{position:absolute;left:-9999px;top:0}
+  .skip-link:focus{left:12px;top:12px;z-index:200;background:#000;color:#fff;padding:8px 14px}
+  @media(max-width:768px){
+    nav{padding:16px 24px}
+    .nav-toggle{display:inline-flex;align-items:center;justify-content:center}
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(10,12,20,0.98);backdrop-filter:blur(16px);padding:8px 24px 16px;border-bottom:1px solid var(--border)}
+    body.nav-open .nav-links{display:flex}
+    .nav-links a{display:block;padding:14px 0;min-height:44px;border-bottom:1px solid var(--border)}
+    #hero,section{padding-left:24px;padding-right:24px}
+    .stat-bar{grid-template-columns:repeat(2,1fr);margin:0 24px;padding:0}
+    .about-grid{grid-template-columns:1fr;gap:40px}
+    .projects-grid{grid-template-columns:1fr}
+    .contact-inner{flex-direction:column}
+    .contact-links{width:100%}
+    .contact-link{min-width:unset}
+    footer{flex-direction:column;gap:12px;text-align:center}
+  }
+</style>
+</head>
+<body>
+<a href="#about" class="skip-link">Skip to content</a>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RK // Portfolio</div>
+  <ul class="nav-links" id="primary-nav">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="primary-nav">☰</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <img class="hero-banner" src="img/banner.jpg" alt="Rama Krishna Ketha — LinkedIn banner" loading="eager">
+
+  
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <div class="hero-tag">VLSI Physical Design · AI Evaluation · Open Source</div>
+  <h1>
+    RAMA
+    <span class="line2">KRISHNA</span>
+    KETHA
+  </h1>
+  <p class="hero-desc">
+    Design Engineer Trainee building silicon and intelligent systems — from RTL-to-GDSII physical design flows to open source EDA tooling and frontier LLM evaluation.
+  </p>
+  <div class="hero-chips">
+    <span class="chip chip-cyan">VLSI Physical Design</span>
+    <span class="chip chip-purple">Top 1% AI Evaluator</span>
+    <span class="chip chip-green">Open Source Builder</span>
+    <span class="chip chip-cyan">LLM Evaluation</span>
+    <span class="chip chip-purple">RTL-to-GDSII</span>
+    <span class="chip chip-green">Prompt Engineering</span>
+  </div>
+  <div class="hero-ctas">
+    <a href="https://vlsi-hub.vercel.app" target="_blank" class="btn-primary">↗ VLSI Hub Live</a>
+    <a href="https://github.com/RAMA-L7" target="_blank" class="btn-secondary">⌥ GitHub</a>
+    <a href="#contact" class="btn-secondary">✉ Contact</a>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item">
+    <div class="stat-num">Top 1%</div>
+    <div class="stat-label">AI Evaluator — Deccan AI</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">119</div>
+    <div class="stat-label">SDC Validation Checks</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">10</div>
+    <div class="stat-label">Open Source Projects</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num">13+</div>
+    <div class="stat-label">Certifications</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>About</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a <strong>Physical Design Engineer</strong> in VLSI ASIC design, focused on delivering high-quality chip design solutions — from synthesis and floorplan through placement, CTS, and routing using OpenROAD and commercial EDA tools.
+      </p>
+      <p>
+        Beyond silicon, I'm recognized as a <strong>Top 1% AI Evaluator</strong> at Deccan AI Experts — with hands-on experience in LLM response evaluation, RLHF preference ranking, tool-based validation, and quality assessment of AI-generated outputs.
+      </p>
+      <p>
+        I build open source EDA tools to solve real frustrations in synthesis workflows. My flagship project, <strong>VLSI Hub</strong>, replaces manual log reading and spreadsheet-based QoR tracking with an in-browser intelligence platform. No backend, no data leaves your machine. I also built <strong>Ṛta</strong>, a deterministic SDC validation engine with 119 rules and 826 tests, published on PyPI with a live web app.
+      </p>
+      <p>
+        I also write on <strong>Medium</strong>, exploring how VLSI engineering concepts — clock trees, congestion, timing analysis — mirror how we live and grow.
+      </p>
+    </div>
+    <div class="about-skills">
+      <div class="skill-group">
+        <div class="skill-group-title">VLSI / Hardware</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Physical Design</span>
+          <span class="skill-tag">Static Timing Analysis</span>
+          <span class="skill-tag">RTL-to-GDSII</span>
+          <span class="skill-tag">Verilog</span>
+          <span class="skill-tag">OpenROAD</span>
+          <span class="skill-tag">Yosys</span>
+          <span class="skill-tag">OpenSTA</span>
+          <span class="skill-tag">SDC Constraints</span>
+          <span class="skill-tag">Sky130 PDK</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI / ML</div>
+        <div class="skill-tags">
+          <span class="skill-tag">LLM Evaluation</span>
+          <span class="skill-tag">RLHF</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">RAG</span>
+          <span class="skill-tag">ChromaDB</span>
+          <span class="skill-tag">Data Annotation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Dev / Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">React 18</span>
+          <span class="skill-tag">Streamlit</span>
+          <span class="skill-tag">Docker</span>
+          <span class="skill-tag">Bash</span>
+          <span class="skill-tag">Git</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Experience</h2>
+    <div class="section-line"></div>
+  </div>
+      <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-top">
+        <span class="tl-company"><img class="role-logo" src="img/turing.jpg" alt="" loading="lazy">Turing</span>
+        <span class="tl-date">Apr 2026 – Present · 4 mos</span>
+      </div>
+      <div class="tl-role">Engineering Design Specialist</div>
+      <ul class="tl-bullets">
+        <li>Design and validate engineering problems for training and evaluating advanced AI/LLM systems on VLSI and ASIC design workflows.</li>
+        <li>Develop synthesis-driven RTL optimization tasks — fanout reduction, timing closure, area trade-offs, multi-objective design constraints.</li>
+        <li>RTL analysis using Verilog with open-source EDA: Yosys, OpenSTA, OpenROAD (Sky130 PDK).</li>
+        <li>Create golden-reference solutions and near-miss fixtures for grader validation with Dockerized test harnesses.</li>
+        <li>Build automated evaluation scripts (eval_run_flow.sh, grader.py) for synthesis, STA, and QoR comparison.</li>
+        <li>Set up end-to-end RTL-to-GDSII flows using OpenROAD Flow Scripts for floorplan benchmarking.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-top">
+        <span class="tl-company"><img class="role-logo" src="img/deccan.jpg" alt="" loading="lazy">Deccan AI Experts</span>
+        <span class="tl-date">Jul 2025 – Present · 1 yr 1 mo</span>
+      </div>
+      <div class="tl-role">AI Evaluator — Freelance</div>
+      <ul class="tl-bullets">
+        <li>Evaluated AI-generated responses using structured rubrics and quality guidelines.</li>
+        <li>Identified major and minor issues in instruction following, relevance, and completeness.</li>
+        <li>Wrote structured justifications to improve model performance and reasoning quality.</li>
+        <li>Recognized as a <strong style="color: var(--accent)">Top 1% performer</strong> for consistent high-quality evaluation work.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-top">
+        <span class="tl-company"><img class="role-logo" src="img/telus.jpg" alt="" loading="lazy">TELUS Digital AI Data Solutions</span>
+        <span class="tl-date">May 2025 – Oct 2025 · 6 mos</span>
+      </div>
+      <div class="tl-role">Personalized Internet Ads Assessor — Telugu (IN)</div>
+      <ul class="tl-bullets">
+        <li>Evaluated online advertisements for quality, relevance, and accuracy to improve ad performance.</li>
+        <li>Contributed to data annotation and AI model training across diverse ad types and user intent categories.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-top">
+        <span class="tl-company"><img class="role-logo" src="img/dpi.jpg" alt="" loading="lazy">DPIIND</span>
+        <span class="tl-date">Sep 2023 – Present · 2 yrs 11 mos</span>
+      </div>
+      <div class="tl-role">Design Engineer Trainee</div>
+      <ul class="tl-bullets">
+        <li>VLSI ASIC physical design, focused on delivering high-quality and reliable chip design solutions.</li>
+        <li>Bengaluru, Karnataka — on-site.</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-top">
+        <span class="tl-company"><img class="role-logo" src="img/nvidia.jpg" alt="" loading="lazy">NVIDIA</span>
+        <span class="tl-date">Contractor · Present</span>
+      </div>
+      <div class="tl-role">Hardware Engineer — Contract</div>
+      <ul class="tl-bullets">
+        <li>Working as a Hardware Engineer (contractor) at NVIDIA, applying VLSI and silicon engineering expertise.</li>
+      </ul>
+    </div>
+
+      </div>
+  </section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-tag">Open Source · EDA Platform</div>
+      <div class="project-title">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub — browser-based EDA platform screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-desc">Browser-based EDA intelligence platform replacing manual log reading and spreadsheet QoR tracking. Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, Fixes Advisor. All parsing runs in-browser — no backend.</div>
+      <div class="project-stack">
+        <span class="stack-tag">React 18</span>
+        <span class="stack-tag">Vite</span>
+        <span class="stack-tag">Recharts</span>
+        <span class="stack-tag">Vercel</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://vlsi-hub.vercel.app" target="_blank">↗ Live Demo</a>
+        <a class="project-link" href="https://github.com/RAMA-L7/vlsi-hub" target="_blank">⌥ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Open Source · Developer Tool</div>
+      <div class="project-title">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools — SDC constraint validation web app screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-desc">Python/Streamlit web app for validating and generating SDC constraint files. 49 checks (11 errors, 15 warnings, 26 best-practice tips). Full SDC Generator covering all constraint categories with native .sdc file download.</div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Streamlit</span>
+        <span class="stack-tag">SDC</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://sdc-tools-8mxtuhwy5myvejdcmpuwbp.streamlit.app" target="_blank">↗ Live App</a>
+        <a class="project-link" href="https://github.com/RAMA-L7/sdc-tools" target="_blank">⌥ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Open Source · EDA Tool · Published on PyPI</div>
+      <div class="project-title">Ṛta — Constraint Intelligence for Digital Design</div><img class="proj-thumb" src="img/rta.jpg" alt="Ṛta — SDC constraint intelligence platform" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-desc">Deterministic SDC validation, generation, and pre-STA readiness review — 119 rules, netlist-aware checking (SDC + RTL), semantic diff, reset/CDC &amp; DFT/scan analysis, AOCV/POCV derate methodology, readiness scoring. 826 tests. No EDA tool required. Evolved from SDC Tools.</div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">PyPI</span>
+        <span class="stack-tag">SDC/STA</span>
+        <span class="stack-tag">Netlist</span>
+        <span class="stack-tag">GitHub Actions</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/" target="_blank">↗ Live App</a>
+        <a class="project-link" href="https://pypi.org/project/rta-constraint-intelligence/" target="_blank">↗ PyPI</a>
+        <a class="project-link" href="https://RAMA-L7.github.io/rta-constraint-intelligence/" target="_blank">↗ Site</a>
+        <a class="project-link" href="https://github.com/RAMA-L7/rta-constraint-intelligence" target="_blank">⌥ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">AI / Local LLM</div>
+      <div class="project-title">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant — offline RAG chatbot interface screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-desc">Offline RAG-based chatbot for querying VLSI Physical Design PDFs locally. Uses llama-cpp-python (Mistral-7B), ChromaDB vector search, and sentence-transformers. No API, no cloud, no internet required.</div>
+      <div class="project-stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Mistral-7B</span>
+        <span class="stack-tag">ChromaDB</span>
+        <span class="stack-tag">Streamlit</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://github.com/rama-l7/local-vlsi-rag-chatbot" target="_blank">⌥ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">AI / Dataset</div>
+      <div class="project-title">Bilingual Chatbot Dataset (Telugu–English)</div>
+      <div class="project-desc">120+ realistic conversations across education, health, weather, and agriculture for AI chatbot training in low-resource Indian languages. Includes JSON formatting and validation scripts. Open source.</div>
+      <div class="project-stack">
+        <span class="stack-tag">Data Annotation</span>
+        <span class="stack-tag">Multilingual AI</span>
+        <span class="stack-tag">JSON</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://github.com/RAMA-L7" target="_blank">⌥ GitHub</a>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-tag">Writing / Engineering Philosophy</div>
+      <div class="project-title">From RTL to Reality — VLSI Life Series</div><img class="proj-thumb" src="img/medium.jpg" alt="From RTL to Reality — VLSI life series on Medium screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-desc">Articles translating VLSI engineering concepts into life strategies. Topics: clock gating and boundaries, ECOs and personal pivots, timing analysis and goal review. Engineering meets self-reflection.</div>
+      <div class="project-stack">
+        <span class="stack-tag">Medium</span>
+        <span class="stack-tag">Technical Writing</span>
+      </div>
+      <div class="project-links">
+        <a class="project-link" href="https://medium.com/@ramakrishnaketha" target="_blank">↗ Read on Medium</a>
+      </div>
+    </div>
+
+      <div class="project-card">
+        <div class="project-tag">AI · Talent Matching</div>
+        <div class="project-title">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI — talent matching agent interface screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="project-desc">AI-powered Talent Scouting & Engagement agent built for the Deccan AI Catalyst Hackathon. Parses job descriptions, scores candidate profiles, and produces explainable ranked shortlists with Match and Interest scores.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">Streamlit</span>
+          <span class="stack-tag">NLP</span>
+          <span class="stack-tag">Sentence Transformers</span>
+          <span class="stack-tag">Scikit-learn</span>
+        </div>
+        <div class="project-links">
+          <a class="project-link" href="https://talentscout-ai-logucneci4dfrxsxq3ypu4.streamlit.app/" target="_blank">↗ Live Demo</a>
+          <a class="project-link" href="https://github.com/RAMA-L7/talentscout-ai" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">AI · Automation</div>
+        <div class="project-title">AI Research Agent</div><img class="proj-thumb" src="img/airesearch.png" alt="AI Research Agent — Google Apps Script automation workflow screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="project-desc">Autonomous research agent built with Google Apps Script, Gemini API, and Custom Search. Auto-generates AI topics, fetches real articles, analyzes with Gemini, and emails a weekly digest — zero servers, 100% free.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Google Apps Script</span>
+          <span class="stack-tag">Gemini API</span>
+          <span class="stack-tag">JavaScript</span>
+          <span class="stack-tag">Automation</span>
+        </div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/RAMA-L7/ai-research-agent" target="_blank">GitHub →</a>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">Automation · Google Apps Script</div>
+        <div class="project-title">TAAFT Automation</div><img class="proj-thumb" src="img/taaft.png" alt="TAAFT Automation — Google Sheets pipeline screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="project-desc">Google Apps Script pipeline that turns the TAAFT newsletter into a structured Google Sheets database — tracking AI Prompts, Products, and Research with dedupe, weekly email reports, and a 100+ email backfill.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Google Apps Script</span>
+          <span class="stack-tag">Google Sheets</span>
+          <span class="stack-tag">Automation</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-tag">AI · Local LLM</div>
+        <div class="project-title">Local RAG Chatbot</div><img class="proj-thumb" src="img/localrag.png" alt="Local RAG Chatbot — offline VLSI PDF chatbot screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="project-desc">Fully offline RAG chatbot for VLSI Physical Design PDFs using llama-cpp-python, ChromaDB, and sentence-transformers. Custom pipeline for chunking, embedding, retrieval, and generation — no cloud, no API.</div>
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">llama-cpp-python</span>
+          <span class="stack-tag">ChromaDB</span>
+          <span class="stack-tag">Sentence-Transformers</span>
+        </div>
+        <div class="project-links">
+          <a class="project-link" href="https://github.com/RAMA-L7/vlsi-rag-chatbot" target="_blank">GitHub →</a>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Certifications</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid">
+
+    <div class="cert-card">
+      <div class="cert-icon"></div>
+      <div>
+        <img class="cert-logo" src="img/deccan.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Deccan AI Experts</div>
+        <div class="cert-name">Certificate of Excellence + Top 1% Performer</div>
+        <div class="cert-date">Issued Mar 2026</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">🤖</div>
+      <div>
+        <img class="cert-logo" src="img/anthropic.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Anthropic</div>
+        <div class="cert-name">AI Fluency Framework & Foundations</div>
+        <div class="cert-date">Issued Mar 2026 · ID pywi5y4krqmr</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon"></div>
+      <div>
+        <img class="cert-logo" src="img/anthropic.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Anthropic</div>
+        <div class="cert-name">Claude 101</div>
+        <div class="cert-date">Issued Mar 2026 · ID x5bxeytpt33j</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <img class="cert-logo" src="img/gcloud.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Google Cloud Skills Boost</div>
+        <div class="cert-name">Introduction to Responsible AI</div>
+        <div class="cert-date">Issued Jan 2026</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon"></div>
+      <div>
+        <img class="cert-logo" src="img/gcloud.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Google Cloud Skills Boost</div>
+        <div class="cert-name">Introduction to Vertex AI Studio</div>
+        <div class="cert-date">Issued Jan 2026</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">⚡</div>
+      <div>
+        <img class="cert-logo" src="img/soulai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Soul AI</div>
+        <div class="cert-name">AI Evaluation — LLM Prompt & Response Analysis</div>
+        <div class="cert-date">Issued Jul 2025</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon"></div>
+      <div>
+        <img class="cert-logo" src="img/soulai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Soul AI</div>
+        <div class="cert-name">Prompting 101</div>
+        <div class="cert-date">Issued Jul 2025</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">📊</div>
+      <div>
+        <div class="cert-issuer">Efforts Consulting</div>
+        <div class="cert-name">Lean Six Sigma Yellow Belt</div>
+        <div class="cert-date">Issued Oct 2022 · ID LSSYB-10/7771</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div>
+        <div class="cert-issuer">HCL GUVI</div>
+        <div class="cert-name">Python</div>
+        <div class="cert-date">Issued Mar 2022</div>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div>
+        <div class="cert-issuer">Simplilearn</div>
+        <div class="cert-name">Programming with Python 3.X</div>
+        <div class="cert-date">Issued Mar 2022</div>
+      </div>
+    </div>
+
+      <div class="cert-card">
+        <div class="cert-icon">🤖</div>
+        <div>
+          <img class="cert-logo" src="img/openai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">OpenAI</div>
+          <div class="cert-name">AI Foundations</div>
+          <div class="cert-date">Issued Jun 2026</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div>
+          <div class="cert-issuer">BitDegree</div>
+          <div class="cert-name">WordPress</div>
+          <div class="cert-date">Issued May 2022</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📊</div>
+        <div>
+          <div class="cert-issuer">learnmall.in</div>
+          <div class="cert-name">Microsoft Excel Masterclass</div>
+          <div class="cert-date">Issued Mar 2022</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🌐</div>
+        <div>
+          <div class="cert-issuer">HCL GUVI</div>
+          <div class="cert-name">Basics of Internet</div>
+          <div class="cert-date">Issued Mar 2022</div>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Education</h2>
+    <div class="section-line"></div>
+  </div>
+      <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-top">
+        <span class="tl-company">Swarnandhra College of Engineering & Technology</span>
+        <span class="tl-date">Nov 2020 – Mar 2023</span>
+      </div>
+      <div class="tl-role">B.Tech — Electronics and Communications Engineering</div>
+      <ul class="tl-bullets">
+      </ul>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-top">
+        <span class="tl-company">Smt. B. Seetha Polytechnic College — Sri Vishnu Educational Society</span>
+        <span class="tl-date">2014 – 2019</span>
+      </div>
+      <div class="tl-role">Diploma — Electrical, Electronics and Communications Engineering</div>
+      <ul class="tl-bullets">
+      </ul>
+    </div>
+
+      </div>
+  </section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <h2>Let's Connect.</h2>
+      <p>Open to VLSI design roles, AI evaluation opportunities, and collaborations on open source EDA tooling.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:ramasketha14093@gmail.com" class="contact-link">
+        <span class="contact-link-icon">✉</span>
+        <div>
+          <span class="contact-link-label">Email</span>
+          ramasketha14093@gmail.com
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" class="contact-link">
+        <span class="contact-link-icon">in</span>
+        <div>
+          <span class="contact-link-label">LinkedIn</span>
+          rama-krishna-ketha
+        </div>
+      </a>
+      <a href="https://rama-l7.github.io/" target="_blank" class="contact-link">
+        <span class="contact-link-icon">◈</span>
+        <div>
+          <span class="contact-link-label">Portfolio</span>
+          rama-l7.github.io
+        </div>
+      </a>
+      <a href="https://github.com/RAMA-L7" target="_blank" class="contact-link">
+        <span class="contact-link-icon">⌥</span>
+        <div>
+          <span class="contact-link-label">GitHub</span>
+          github.com/RAMA-L7
+        </div>
+      </a>
+      <a href="https://medium.com/@ramasketha14093" target="_blank" class="contact-link">
+        <span class="contact-link-icon">M</span>
+        <div>
+          <span class="contact-link-label">Medium</span>
+          @ramasketha14093
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Rama Krishna Ketha. Built from LinkedIn profile.</p>
+  <p>VLSI · AI · Open Source</p>
+</footer>
+
+<script>
+  (function () {
+    var nav = document.querySelector('nav');
+    var btn = document.querySelector('.nav-toggle');
+    if (nav && btn) {
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('nav-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+/* ============================================================
+   Theme: Template — Component Style Overrides
+   Inherits base styles from platform/sections/*.css.
+   Override only the components that need a different look.
+   ============================================================ */
+
+/* ── Buttons ── */
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--text-inverse);
+  font-weight: 600;
+  box-shadow: var(--shadow-glow);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+}
+.btn-ghost:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+/* ── Navigation ── */
+.nav { backdrop-filter: blur(16px); }
+
+/* ── Cards ── */
+.exp-card:hover { transform: translateY(-4px); }
+
+/* ── Add theme-specific styles below ── */

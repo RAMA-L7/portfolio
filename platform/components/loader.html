@@ -1,0 +1,60 @@
+<!-- Loading screen — fades out once content is ready -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <div class="loader-logo">RK</div>
+    <div class="loader-bar-track">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.loader {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-deep, #07080d);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.loader.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-inner { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.loader-logo {
+  width: 36px; height: 36px; border-radius: var(--radius-md, 10px);
+  background: var(--gradient-primary, linear-gradient(135deg, #22d3ee, #8b5cf6));
+  color: var(--text-inverse, #07080d);
+  display: grid; place-items: center;
+  font-family: var(--font-display, 'Space Grotesk', sans-serif);
+  font-weight: 700; font-size: 0.85rem;
+  animation: loaderPulse 1.2s ease-in-out infinite;
+}
+@keyframes loaderPulse {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+.loader-bar-track { width: 160px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; }
+.loader-bar-fill {
+  height: 100%; width: 0%;
+  background: var(--gradient-primary, linear-gradient(135deg, #22d3ee, #8b5cf6));
+  border-radius: 99px;
+  animation: loaderFill 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes loaderFill { from { width: 0%; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .loader-logo, .loader-bar-fill { animation: none; } .loader-bar-fill { width: 100%; } }
+</style>
+
+<script>
+(function() {
+  // Skip on repeat visit
+  if (sessionStorage.getItem('seen_intro')) {
+    var l = document.getElementById('loader');
+    if (l) l.style.display = 'none';
+    return;
+  }
+  sessionStorage.setItem('seen_intro', '1');
+
+  // Fade out after animation completes
+  setTimeout(function() {
+    var l = document.getElementById('loader');
+    if (l) l.classList.add('fade-out');
+  }, 1200);
+})();
+</script>

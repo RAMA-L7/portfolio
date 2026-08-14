@@ -1,0 +1,42 @@
+{
+  "description": "Glass theme token overrides (Version 12). Frosted glass, clean, modern.",
+
+  "extends": "core",
+
+  "tokens": {
+    "colors": {
+      "bg-deep":       "#080c14",
+      "bg-surface":    "#0d1120",
+      "bg-card":       "rgba(255,255,255,0.04)",
+      "bg-elevated":   "rgba(255,255,255,0.07)",
+      "border-subtle": "rgba(255,255,255,0.04)",
+      "border-base":   "rgba(255,255,255,0.08)",
+      "accent-cyan":   "#67e8f9",
+      "accent-violet": "#a78bfa"
+    },
+    "typography": {
+      "font-display": "'Inter', system-ui, sans-serif",
+      "font-body":    "'Inter', system-ui, sans-serif",
+      "font-mono":    "'JetBrains Mono', ui-monospace, monospace"
+    }
+  },
+
+  "fonts": [
+    "Inter:wght@300;400;500;600;700",
+    "JetBrains+Mono:wght@400;500"
+  ],
+
+  "layout": {
+    "hero": "centered-glass",
+    "about": "two-column",
+    "experience": "glass-cards",
+    "projects": "glass-grid"
+  },
+
+  "animations": {
+    "preset": "glass",
+    "entrance": "scale-in",
+    "hover": "glass-shine",
+    "scroll-reveal": "fade-up-subtle"
+  }
+}

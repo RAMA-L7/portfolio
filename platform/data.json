@@ -1,0 +1,593 @@
+{
+  "version": "1.0",
+  "updated": "2026-07-30",
+  "description": "Single source of truth for ALL portfolio content. Edit this file, run build-all.sh, and every theme updates automatically.",
+  "person": {
+    "name": {
+      "first": "Rama",
+      "middle": "Krishna",
+      "last": "Ketha",
+      "display": "Rama Krishna Ketha",
+      "initials": "RK"
+    },
+    "email": "ramasketha14093@gmail.com",
+    "location": {
+      "city": "Palacole",
+      "state": "Andhra Pradesh",
+      "country": "India",
+      "flag": "🇮🇳"
+    },
+    "status": "Available for opportunities",
+    "roleLine": "VLSI Physical Design · Top 1% AI Evaluator · Open Source Builder",
+    "tagline": "Physical Design Engineer turning RTL into silicon — and a Top 1% AI Evaluator building the open-source EDA tools I wished existed.",
+    "aboutParagraphs": [
+      "I'm a Physical Design Engineer in VLSI ASIC design, focused on delivering high-quality chip design solutions across the full flow — from synthesis and floorplan through placement, CTS, and routing using OpenROAD and commercial EDA tools like DC, Genus, PrimeTime, ICC2, and Innovus.",
+      "Beyond silicon, I'm recognized as a Top 1% AI Evaluator at Deccan AI Experts — with hands-on experience in LLM response evaluation, RLHF preference ranking, tool-based validation, and structured quality assessment of AI-generated outputs.",
+      "I build open source EDA tools to solve real frustrations in synthesis workflows. My flagship project, VLSI Hub, replaces manual log reading and spreadsheet-based QoR tracking with a browser-based intelligence platform. No backend — all parsing runs locally.",
+      "I also write on Medium, translating VLSI engineering concepts — clock trees, timing analysis, ECOs — into life strategies and reflections."
+    ]
+  },
+  "stats": [
+    {
+      "value": "Top 1%",
+      "label": "AI Evaluator at Deccan AI Experts"
+    },
+    {
+      "value": "49+",
+      "label": "SDC validation checks in open source tooling"
+    },
+    {
+      "value": "5",
+      "label": "Open source projects built and shipped"
+    },
+    {
+      "value": "13+",
+      "label": "Certifications across AI, VLSI, and software"
+    }
+  ],
+  "experience": [
+    {
+      "id": "turing",
+      "company": "Turing",
+      "role": "Engineering Design Specialist",
+      "period": {
+        "start": "2026-04",
+        "end": null
+      },
+      "duration": "4 mos",
+      "location": "Remote",
+      "type": "Full-time",
+      "category": "VLSI + AI",
+      "bullets": [
+        "Design and validate engineering problems for training and evaluating advanced AI/LLM systems on VLSI and ASIC design workflows.",
+        "Develop synthesis-driven RTL optimization tasks — fanout reduction, timing closure, area trade-offs, multi-objective design constraints.",
+        "RTL analysis using Verilog with open-source EDA: Yosys, OpenSTA, OpenROAD (Sky130 PDK).",
+        "Create golden-reference solutions and near-miss fixtures for grader validation with Dockerized test harnesses.",
+        "Build automated evaluation scripts (eval_run_flow.sh, grader.py) for synthesis, STA, and QoR comparison.",
+        "Set up end-to-end RTL-to-GDSII flows using OpenROAD Flow Scripts for floorplan benchmarking."
+      ]
+    },
+    {
+      "id": "deccan-ai",
+      "company": "Deccan AI Experts",
+      "role": "AI Evaluator — Freelance",
+      "period": {
+        "start": "2025-07",
+        "end": null
+      },
+      "duration": "1 yr 1 mo",
+      "location": "Remote",
+      "type": "Freelance",
+      "category": "AI",
+      "achievement": "Top 1% Performer",
+      "bullets": [
+        "Evaluated AI-generated responses using structured rubrics and quality guidelines.",
+        "Identified major and minor issues in instruction following, relevance, and completeness.",
+        "Wrote structured justifications to improve model performance and reasoning quality.",
+        "Recognized as a Top 1% performer for consistent high-quality evaluation work."
+      ]
+    },
+    {
+      "id": "telus",
+      "company": "TELUS Digital AI Data Solutions",
+      "role": "Personalized Internet Ads Assessor — Telugu (IN)",
+      "period": {
+        "start": "2025-05",
+        "end": "2025-10"
+      },
+      "duration": "6 mos",
+      "location": "Remote",
+      "type": "Contract",
+      "category": "AI",
+      "bullets": [
+        "Evaluated online advertisements for quality, relevance, and accuracy to improve ad performance.",
+        "Contributed to data annotation and AI model training across diverse ad types and user intent categories."
+      ]
+    },
+    {
+      "id": "dpiind",
+      "company": "DPIIND",
+      "role": "Design Engineer Trainee",
+      "period": {
+        "start": "2023-09",
+        "end": null
+      },
+      "duration": "2 yrs 11 mos",
+      "location": "Bengaluru, Karnataka — on-site",
+      "type": "Full-time",
+      "category": "VLSI",
+      "bullets": [
+        "VLSI ASIC physical design, focused on delivering high-quality and reliable chip design solutions."
+      ]
+    },
+    {
+      "id": "nvidia",
+      "company": "NVIDIA",
+      "role": "Hardware Engineer — Contract",
+      "period": {
+        "start": "2026-04",
+        "end": null
+      },
+      "duration": "Present",
+      "location": "Remote",
+      "type": "Contract",
+      "category": "VLSI",
+      "bullets": [
+        "Working as a Hardware Engineer (contractor) at NVIDIA, applying VLSI and silicon engineering expertise."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "VLSI / Hardware",
+      "items": [
+        {
+          "name": "Physical Design",
+          "level": "Expert",
+          "years": 3
+        },
+        {
+          "name": "Static Timing Analysis",
+          "level": "Proficient",
+          "years": 2
+        },
+        {
+          "name": "RTL-to-GDSII",
+          "level": "Proficient",
+          "years": 2
+        },
+        {
+          "name": "Verilog",
+          "level": "Proficient",
+          "years": 2
+        },
+        {
+          "name": "OpenROAD",
+          "level": "Proficient",
+          "years": 1
+        },
+        {
+          "name": "Yosys",
+          "level": "Proficient",
+          "years": 1
+        },
+        {
+          "name": "OpenSTA",
+          "level": "Proficient",
+          "years": 1
+        },
+        {
+          "name": "SDC Constraints",
+          "level": "Expert",
+          "years": 3
+        },
+        {
+          "name": "Sky130 PDK",
+          "level": "Working Knowledge",
+          "years": 1
+        }
+      ]
+    },
+    {
+      "category": "AI / ML",
+      "items": [
+        {
+          "name": "LLM Evaluation",
+          "level": "Expert",
+          "years": 2
+        },
+        {
+          "name": "RLHF",
+          "level": "Proficient",
+          "years": 1
+        },
+        {
+          "name": "Prompt Engineering",
+          "level": "Expert",
+          "years": 2
+        },
+        {
+          "name": "RAG / ChromaDB",
+          "level": "Proficient",
+          "years": 1
+        },
+        {
+          "name": "Data Annotation",
+          "level": "Proficient",
+          "years": 1
+        }
+      ]
+    },
+    {
+      "category": "Dev / Tools",
+      "items": [
+        {
+          "name": "Python",
+          "level": "Proficient",
+          "years": 3
+        },
+        {
+          "name": "React 18",
+          "level": "Proficient",
+          "years": 1
+        },
+        {
+          "name": "Streamlit",
+          "level": "Proficient",
+          "years": 1
+        },
+        {
+          "name": "Docker",
+          "level": "Working Knowledge",
+          "years": 1
+        },
+        {
+          "name": "Bash",
+          "level": "Proficient",
+          "years": 2
+        },
+        {
+          "name": "Git",
+          "level": "Proficient",
+          "years": 3
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "vlsi-hub",
+      "title": "VLSI Hub",
+      "type": "Open Source · EDA Platform",
+      "description": "Browser-based EDA intelligence platform replacing manual log reading and spreadsheet QoR tracking. Features Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, and Fixes Advisor. All parsing runs in-browser — no backend, no data leaves your machine.",
+      "image": "img/vlsihub.jpg",
+      "tags": [
+        "React 18",
+        "Vite",
+        "Recharts",
+        "Vercel"
+      ],
+      "links": {
+        "live": "https://vlsi-hub.vercel.app",
+        "code": "https://github.com/RAMA-L7/vlsi-hub"
+      },
+      "featured": true
+    },
+    {
+      "id": "sdc-tools",
+      "title": "SDC Tools",
+      "type": "Open Source · Developer Tool",
+      "description": "Python/Streamlit web app for validating and generating SDC constraint files. 49 checks across errors, warnings, and best-practice tips. Full SDC Generator with native .sdc file download.",
+      "image": "img/sdctools.jpg",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "SDC"
+      ],
+      "links": {
+        "live": "https://sdc-tools-8mxtuhwy5myvejdcmpuwbp.streamlit.app",
+        "code": "https://github.com/RAMA-L7/sdc-tools"
+      },
+      "featured": false
+    },
+    {
+      "id": "rta",
+      "title": "Ṛta — Constraint Intelligence for Digital Design",
+      "type": "Open Source · EDA Tool · Published on PyPI",
+      "description": "Deterministic SDC validation, generation, and pre-STA readiness review — 119 rules, netlist-aware checking (SDC + RTL), semantic diff, reset/CDC & DFT/scan analysis, AOCV/POCV derate methodology, readiness scoring. 826 tests, published on PyPI, live web app. No EDA tool required. Evolved from SDC Tools.",
+      "image": "img/rta.jpg",
+      "tags": [
+        "Python",
+        "PyPI",
+        "SDC/STA",
+        "Netlist",
+        "GitHub Actions"
+      ],
+      "links": {
+        "live": "https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/",
+        "code": "https://github.com/RAMA-L7/rta-constraint-intelligence",
+        "site": "https://RAMA-L7.github.io/rta-constraint-intelligence/",
+        "pypi": "https://pypi.org/project/rta-constraint-intelligence/"
+      },
+      "featured": true
+    },
+    {
+      "id": "private-ai-document-assistant",
+      "title": "Private AI Document Assistant",
+      "type": "AI · Local LLM",
+      "description": "Offline RAG-based chatbot for querying VLSI Physical Design PDFs locally. Uses llama-cpp-python (Mistral-7B), ChromaDB vector search, and sentence-transformers. No API, no cloud, no internet required.",
+      "image": "img/privateai.jpg",
+      "tags": [
+        "Python",
+        "Mistral-7B",
+        "ChromaDB",
+        "Streamlit"
+      ],
+      "links": {
+        "live": null,
+        "code": "https://github.com/rama-l7/local-vlsi-rag-chatbot"
+      },
+      "featured": false
+    },
+    {
+      "id": "bilingual-dataset",
+      "title": "Bilingual Chatbot Dataset (Telugu–English)",
+      "type": "AI · Dataset",
+      "description": "120+ realistic conversations across education, health, weather, and agriculture for AI chatbot training in low-resource Indian languages. Includes JSON formatting and validation scripts.",
+      "image": null,
+      "tags": [
+        "Data Annotation",
+        "Multilingual AI",
+        "JSON"
+      ],
+      "links": {
+        "live": null,
+        "code": "https://github.com/RAMA-L7"
+      },
+      "featured": false
+    },
+    {
+      "id": "rtl-to-reality",
+      "title": "From RTL to Reality — VLSI Life Series",
+      "type": "Writing · Engineering Philosophy",
+      "description": "Articles translating VLSI engineering concepts into life strategies. Topics: clock gating and boundaries, ECOs and personal pivots, timing analysis and goal review. Engineering meets self-reflection.",
+      "image": "img/medium.jpg",
+      "tags": [
+        "Medium",
+        "Technical Writing"
+      ],
+      "links": {
+        "live": "https://medium.com/@ramasketha14093",
+        "code": null
+      },
+      "featured": false
+    },
+    {
+      "id": "talentscout-ai",
+      "title": "TalentScout AI",
+      "type": "AI · Talent Matching",
+      "description": "AI-powered Talent Scouting & Engagement agent built for the Deccan AI Catalyst Hackathon. Parses job descriptions, scores candidate profiles, and produces explainable ranked shortlists with Match and Interest scores.",
+      "image": "img/talentscout.jpg",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "NLP",
+        "Sentence Transformers",
+        "Scikit-learn"
+      ],
+      "links": {
+        "live": "https://talentscout-ai-logucneci4dfrxsxq3ypu4.streamlit.app",
+        "code": "https://github.com/RAMA-L7/talentscout-ai"
+      },
+      "featured": false
+    },
+    {
+      "id": "ai-research-agent",
+      "title": "AI Research Agent",
+      "type": "AI · Automation",
+      "description": "Autonomous research agent built with Google Apps Script, Gemini API, and Custom Search. Auto-generates AI topics, fetches real articles, analyzes with Gemini, and emails a weekly digest — zero servers, 100% free.",
+      "image": "img/airesearch.png",
+      "tags": [
+        "Google Apps Script",
+        "Gemini API",
+        "JavaScript",
+        "Automation"
+      ],
+      "links": {
+        "live": null,
+        "code": "https://github.com/RAMA-L7/ai-research-agent"
+      },
+      "featured": false
+    },
+    {
+      "id": "taaft-automation",
+      "title": "TAAFT Automation",
+      "type": "Automation · Google Apps Script",
+      "description": "Google Apps Script pipeline that turns the TAAFT newsletter into a structured Google Sheets database — tracking AI Prompts, Products, and Research with dedupe, weekly email reports, and a 100+ email backfill.",
+      "image": "img/taaft.png",
+      "tags": [
+        "Google Apps Script",
+        "Google Sheets",
+        "Automation"
+      ],
+      "links": {
+        "live": null,
+        "code": null
+      },
+      "featured": false
+    },
+    {
+      "id": "local-rag-chatbot",
+      "title": "Local RAG Chatbot",
+      "type": "AI · Local LLM",
+      "description": "Fully offline RAG chatbot for VLSI Physical Design PDFs using llama-cpp-python, ChromaDB, and sentence-transformers. Custom pipeline for chunking, embedding, retrieval, and generation — no cloud, no API.",
+      "image": "img/localrag.png",
+      "tags": [
+        "Python",
+        "llama-cpp-python",
+        "ChromaDB",
+        "Sentence-Transformers"
+      ],
+      "links": {
+        "live": null,
+        "code": "https://github.com/RAMA-L7/vlsi-rag-chatbot"
+      },
+      "featured": false
+    }
+  ],
+  "education": [
+    {
+      "degree": "B.Tech",
+      "field": "Electronics and Communications Engineering",
+      "institution": "Swarnandhra College of Engineering & Technology",
+      "location": "Narasapur",
+      "period": {
+        "start": "2020-11",
+        "end": "2023-03"
+      }
+    },
+    {
+      "degree": "Diploma",
+      "field": "Electrical, Electronics and Communications Engineering",
+      "institution": "Smt. B. Seetha Polytechnic College — Sri Vishnu Educational Society",
+      "period": {
+        "start": "2014-06",
+        "end": "2019-04"
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "issuer": "Deccan AI Experts",
+      "credential": "Certificate of Excellence + Top 1% Performer",
+      "date": "2026-03",
+      "logo": "img/deccan.jpg",
+      "id": null
+    },
+    {
+      "issuer": "Anthropic",
+      "credential": "AI Fluency Framework & Foundations",
+      "date": "2026-03",
+      "logo": "img/anthropic.jpg",
+      "id": "pywi5y4krqmr"
+    },
+    {
+      "issuer": "Anthropic",
+      "credential": "Claude 101",
+      "date": "2026-03",
+      "logo": "img/anthropic.jpg",
+      "id": "x5bxeytpt33j"
+    },
+    {
+      "issuer": "Google Cloud",
+      "credential": "Introduction to Responsible AI",
+      "date": "2026-01",
+      "logo": "img/gcloud.jpg",
+      "id": null
+    },
+    {
+      "issuer": "Google Cloud",
+      "credential": "Introduction to Vertex AI Studio",
+      "date": "2026-01",
+      "logo": "img/gcloud.jpg",
+      "id": null
+    },
+    {
+      "issuer": "Soul AI",
+      "credential": "AI Evaluation — LLM Prompt & Response Analysis",
+      "date": "2025-07",
+      "logo": "img/soulai.jpg",
+      "id": null
+    },
+    {
+      "issuer": "Soul AI",
+      "credential": "Prompting 101",
+      "date": "2025-07",
+      "logo": "img/soulai.jpg",
+      "id": null
+    },
+    {
+      "issuer": "Efforts Consulting",
+      "credential": "Lean Six Sigma Yellow Belt",
+      "date": "2022-10",
+      "logo": null,
+      "id": "LSSYB-10/7771"
+    },
+    {
+      "issuer": "HCL GUVI",
+      "credential": "Python",
+      "date": "2022-03",
+      "logo": null,
+      "id": null
+    },
+    {
+      "issuer": "Simplilearn",
+      "credential": "Programming with Python 3.X",
+      "date": "2022-03",
+      "logo": null,
+      "id": null
+    },
+    {
+      "issuer": "OpenAI",
+      "credential": "AI Foundations",
+      "date": "2026-06",
+      "logo": "img/openai.jpg",
+      "id": null
+    },
+    {
+      "issuer": "BitDegree",
+      "credential": "WordPress",
+      "date": "2022-05",
+      "logo": null,
+      "id": null
+    },
+    {
+      "issuer": "learnmall.in",
+      "credential": "Microsoft Excel Masterclass",
+      "date": "2022-03",
+      "logo": null,
+      "id": null
+    },
+    {
+      "issuer": "HCL GUVI",
+      "credential": "Basics of Internet",
+      "date": "2022-03",
+      "logo": null,
+      "id": null
+    }
+  ],
+  "social": {
+    "email": {
+      "url": "mailto:ramasketha14093@gmail.com",
+      "label": "Email",
+      "icon": "✉"
+    },
+    "linkedin": {
+      "url": "https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9",
+      "label": "LinkedIn",
+      "icon": "in"
+    },
+    "github": {
+      "url": "https://github.com/RAMA-L7",
+      "label": "GitHub",
+      "icon": "⌥"
+    },
+    "medium": {
+      "url": "https://medium.com/@ramasketha14093",
+      "label": "Medium",
+      "icon": "M"
+    },
+    "portfolio": {
+      "url": "https://rama-l7.github.io/",
+      "label": "Portfolio",
+      "icon": "◈"
+    }
+  },
+  "seo": {
+    "title": "Rama Krishna Ketha — VLSI Engineer & AI Evaluator",
+    "description": "Physical Design Engineer (VLSI/ASIC) and Top 1% AI Evaluator building open-source EDA tooling. RTL-to-GDSII, LLM evaluation, and open-source engineering.",
+    "ogImage": "img/banner.jpg",
+    "url": "https://rama-l7.github.io/",
+    "twitter": "@ramasketha14093"
+  }
+}

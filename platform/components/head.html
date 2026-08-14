@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{seo.title}}</title>
+  <meta name="description" content="{{seo.description}}">
+  <meta name="author" content="{{person.name.display}}">
+  <meta name="theme-color" content="{{tokens.colors.bg-deep}}">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{seo.title}}">
+  <meta property="og:description" content="{{seo.description}}">
+  <meta property="og:image" content="{{seo.ogImage}}">
+  <meta property="og:url" content="{{seo.url}}">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{seo.title}}">
+  <meta name="twitter:description" content="{{seo.description}}">
+  <meta name="twitter:image" content="{{seo.ogImage}}">
+
+  <link rel="canonical" href="{{seo.url}}">
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Google Fonts — injected per theme -->
+  <link href="https://fonts.googleapis.com/css2?family={{fontsParam}}&display=swap" rel="stylesheet">
+
+  <!-- Theme tokens — injected by build -->
+  <script id="theme-tokens" type="application/json">{{tokensJson}}</script>
+
+  <!-- Styles -->
+  <style>{{css}}</style>
+</head>

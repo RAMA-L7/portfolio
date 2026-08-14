@@ -1,0 +1,37 @@
+{
+  "description": "AI-Inspired theme — dark indigo with terminal/tech aesthetic, Syne + DM Sans typography.",
+  "extends": "core",
+  "tokens": {
+    "colors": {
+      "bg-deep":       "#050510",
+      "bg-surface":    "#0a0a18",
+      "bg-card":       "#101028",
+      "accent-cyan":   "#00e5ff",
+      "accent-violet": "#b388ff",
+      "accent-teal":   "#1de9b6"
+    },
+    "typography": {
+      "font-display": "'Syne', system-ui, sans-serif",
+      "font-body":    "'DM Sans', system-ui, sans-serif",
+      "font-mono":    "'DM Mono', ui-monospace, monospace"
+    }
+  },
+  "fonts": [
+    "Syne:wght@400;600;800",
+    "DM+Sans:wght@300;400;500",
+    "DM+Mono:wght@400;500"
+  ],
+  "layout": {
+    "hero": "terminal-split",
+    "about": "two-column",
+    "experience": "grid-cards",
+    "projects": "terminal-list",
+    "certifications": "compact-grid"
+  },
+  "animations": {
+    "preset": "terminal",
+    "entrance": "typewriter",
+    "hover": "glow",
+    "scroll-reveal": "fade-in"
+  }
+}

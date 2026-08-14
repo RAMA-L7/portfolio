@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-version portfolio platform (Project Loom). Shared content, themes, and build tools for Rama Krishna Ketha's portfolio.",
+  "scripts": {
+    "build": "bash scripts/build-all.sh",
+    "build:theme": "bash scripts/build-theme.sh",
+    "dev": "bash scripts/dev-server.sh",
+    "new-theme": "bash scripts/new-theme.sh",
+    "update-data": "bash scripts/update-data.sh"
+  },
+  "keywords": ["portfolio", "vls", "ai", "static-site"],
+  "license": "MIT"
+}

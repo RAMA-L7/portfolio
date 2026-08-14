@@ -1,0 +1,25 @@
+/* projects.css — Projects section component styles. */
+.projects-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--space-6); margin-top: 48px; }
+.proj { grid-column: span 6; display: flex; flex-direction: column; overflow: hidden;
+  background: var(--bg-card); border: 1px solid var(--border-base); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm); transition: transform 300ms var(--ease-out), border-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out); }
+.proj:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: var(--shadow-lg); }
+.proj .thumb { aspect-ratio: 16/9; width: 100%; object-fit: cover; background: linear-gradient(135deg, #101826, #1b2640); }
+.proj .thumb.ph { display: grid; place-items: center; background: linear-gradient(135deg, #16203a, #221a3e); min-height: 180px; }
+.proj .thumb.ph .mono { font-family: var(--font-display); font-weight: 700; font-size: var(--text-2xl); color: rgba(255,255,255,0.5); letter-spacing: 0.04em; }
+.proj .body { padding: var(--space-6); display: flex; flex-direction: column; gap: var(--space-3); flex: 1; }
+.proj h3 { font-size: var(--text-xl); font-weight: 600; color: var(--text-primary); }
+.proj p { color: var(--text-secondary); font-size: var(--text-sm); line-height: var(--leading-base);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.proj .tech { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.proj .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 18px; padding-top: 4px; }
+.proj .links a { color: var(--accent-cyan); text-decoration: none; font-size: var(--text-sm); font-weight: 500; display: inline-flex; align-items: center; gap: 0.35rem; transition: gap var(--duration-base) var(--ease-out); }
+.proj .links a:hover { gap: 0.6rem; }
+.proj .links .muted-link { color: var(--text-tertiary); font-family: var(--font-mono); font-size: var(--text-xs); }
+/* Featured */
+.proj.featured { grid-column: span 12; flex-direction: row; background: var(--gradient-card); }
+.proj.featured .thumb { width: 52%; min-height: 320px; }
+.proj.featured .thumb.ph { width: 52%; }
+.proj.featured .body { width: 48%; padding: var(--space-10); }
+.proj.featured h3 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+@media (max-width: 768px) { .proj, .proj.featured { grid-column: span 12; } .proj.featured { flex-direction: column; } .proj.featured .thumb, .proj.featured .thumb.ph { width: 100%; min-height: 0; aspect-ratio: 16/9; } .proj.featured .body { width: 100%; padding: var(--space-6); } }

@@ -1,0 +1,9 @@
+/* contact.css — Contact section component styles. */
+.connect {
+  background: var(--gradient-card); border: 1px solid var(--border-base);
+  border-radius: var(--radius-xl); padding: var(--space-20) var(--space-12);
+  text-align: center; box-shadow: var(--shadow-md);
+}
+.connect h2 { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; color: var(--text-primary); }
+.connect p { color: var(--text-secondary); margin-top: var(--space-4); max-width: 480px; margin-inline: auto; font-size: var(--text-base); }
+.connect .ctas { margin-top: var(--space-8); display: flex; justify-content: center; flex-wrap: wrap; gap: var(--space-4); }

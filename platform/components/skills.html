@@ -1,0 +1,24 @@
+<!-- Skills section — capability matrix with level indicators -->
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Skills</span>
+      <h2 class="section-title">Toolkit.</h2>
+    </div>
+    <div class="skills-grid">
+      {{#skills}}
+      <div class="skill-group-card reveal">
+        <h3>{{category}}</h3>
+        <div class="skill-items">
+          {{#items}}
+          <div class="skill-item">
+            <span>{{name}}</span>
+            <span class="level">{{years}} yrs · {{level}}</span>
+          </div>
+          {{/items}}
+        </div>
+      </div>
+      {{/skills}}
+    </div>
+  </div>
+</section>

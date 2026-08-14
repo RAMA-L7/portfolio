@@ -39,7 +39,6 @@
   .skip-link { position: absolute; left: -9999px; top: 0; }
   .skip-link:focus { left: 12px; top: 12px; z-index: 200; background: #1a1814; color: #fff; padding: 8px 14px; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
   body {
     background: var(--bg);
     color: var(--ink);
@@ -102,7 +101,6 @@
     line-height: 1;
     cursor: pointer;
   }
-
   /* HERO */
   #hero {
     padding: 140px 48px 80px;
@@ -790,11 +788,11 @@
     <div class="stat-desc">AI Evaluator at Deccan AI Experts</div>
   </div>
   <div class="stat-card">
-    <div class="stat-val">49+</div>
+    <div class="stat-val">119</div>
     <div class="stat-desc">SDC validation checks in open source tooling</div>
   </div>
   <div class="stat-card">
-    <div class="stat-val">5</div>
+    <div class="stat-val">10</div>
     <div class="stat-desc">Open source projects built and shipped</div>
   </div>
   <div class="stat-card">
@@ -817,7 +815,7 @@
           Beyond silicon, I'm recognized as a <strong>Top 1% AI Evaluator</strong> at Deccan AI Experts — with hands-on experience in LLM response evaluation, RLHF preference ranking, tool-based validation, and structured quality assessment of AI-generated outputs.
         </p>
         <p>
-          I build <strong>open source EDA tools</strong> to solve real frustrations in synthesis workflows. My flagship project, <a href="https://vlsi-hub.vercel.app" target="_blank">VLSI Hub</a>, replaces manual log reading and spreadsheet-based QoR tracking with a browser-based intelligence platform. No backend — all parsing runs locally.
+          I build <strong>open source EDA tools</strong> to solve real frustrations in synthesis workflows. My flagship project, <a href="https://vlsi-hub.vercel.app" target="_blank">VLSI Hub</a>, replaces manual log reading and spreadsheet-based QoR tracking with a browser-based intelligence platform. No backend — all parsing runs locally. I also built <strong>Ṛta</strong>, a deterministic SDC validation engine with 119 rules and 826 tests, published on PyPI with a live web app.
         </p>
         <p>
           I also write on <a href="https://medium.com/@ramasketha14093" target="_blank">Medium</a>, translating VLSI engineering concepts — clock trees, timing analysis, ECOs — into life strategies and reflections.
@@ -861,6 +859,7 @@
         </div>
       </div>
     </div>
+
 </section>
 
 <!-- EXPERIENCE -->
@@ -976,6 +975,21 @@
         </div>
       </div>
       <div class="proj-card">
+        <div class="proj-type">Open Source · EDA Tool · Published on PyPI</div>
+        <div class="proj-title">Ṛta — Constraint Intelligence for Digital Design</div><img class="proj-thumb" src="img/rta.jpg" alt="Ṛta — SDC constraint intelligence platform" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="proj-desc">Deterministic SDC validation, generation, and pre-STA readiness review — 119 rules, netlist-aware checking (SDC + RTL), semantic diff, reset/CDC &amp; DFT/scan analysis, AOCV/POCV derate methodology, readiness scoring. 826 tests. No EDA tool required. Evolved from SDC Tools.</div>
+        <div class="proj-stack">
+          <span>Python</span><span>PyPI</span><span>SDC/STA</span><span>Netlist</span><span>GitHub Actions</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/" target="_blank">↗ Live App</a>
+          <a class="proj-link" href="https://pypi.org/project/rta-constraint-intelligence/" target="_blank">↗ PyPI</a>
+          <a class="proj-link" href="https://RAMA-L7.github.io/rta-constraint-intelligence/" target="_blank">↗ Site</a>
+          <a class="proj-link" href="https://github.com/RAMA-L7/rta-constraint-intelligence" target="_blank">GitHub →</a>
+        </div>
+      </div>
+
+      <div class="proj-card">
         <div class="proj-type">AI / Local LLM</div>
         <div class="proj-title">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="proj-desc">Offline RAG chatbot for querying VLSI Physical Design PDFs locally. Mistral-7B via llama-cpp-python, ChromaDB vector search, sentence-transformers. No API or cloud required.</div>
@@ -986,6 +1000,7 @@
           <a class="proj-link" href="https://github.com/rama-l7/local-vlsi-rag-chatbot" target="_blank">GitHub →</a>
         </div>
       </div>
+
       <div class="proj-card">
         <div class="proj-type">AI / Dataset</div>
         <div class="proj-title">Bilingual Chatbot Dataset (Telugu–English)</div>

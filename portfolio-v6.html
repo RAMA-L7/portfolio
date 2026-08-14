@@ -408,7 +408,6 @@ footer{
 .skip-link{position:absolute;left:-9999px;top:0}
 .skip-link:focus{left:12px;top:12px;z-index:200;background:#000;color:#fff;padding:8px 14px}
 :focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-
 /* MOBILE */
 @media(max-width:900px){
   nav{padding:0 20px}
@@ -543,8 +542,8 @@ footer{
 <div class="stats-strip reveal">
   <div class="stats-inner">
     <div class="stat-item"><div class="stat-n" data-target="1">Top 1%</div><div class="stat-l">AI Evaluator at Deccan AI</div></div>
-    <div class="stat-item"><div class="stat-n">49+</div><div class="stat-l">SDC Validation Checks</div></div>
-    <div class="stat-item"><div class="stat-n">5</div><div class="stat-l">Open Source Projects</div></div>
+    <div class="stat-item"><div class="stat-n">119</div><div class="stat-l">SDC Validation Checks</div></div>
+    <div class="stat-item"><div class="stat-n">10</div><div class="stat-l">Open Source Projects</div></div>
     <div class="stat-item"><div class="stat-n">13+</div><div class="stat-l">Certifications Earned</div></div>
   </div>
 </div>
@@ -562,7 +561,7 @@ footer{
         Beyond silicon, I'm a <strong style="color:var(--text);font-weight:600">Top 1% AI Evaluator</strong> at Deccan AI — with hands-on experience in LLM response evaluation, RLHF preference ranking, and structured quality assessment.
       </p>
       <p style="font-size:1.05rem;color:var(--muted);line-height:1.9;margin-bottom:36px">
-        I build <strong style="color:var(--text);font-weight:600">open source EDA tools</strong> that solve real frustrations. <a href="https://vlsi-hub.vercel.app" target="_blank" style="color:var(--teal);text-decoration:none">VLSI Hub</a> replaces manual log reading with in-browser intelligence. I also write on <a href="https://medium.com/@ramasketha14093" target="_blank" style="color:var(--teal);text-decoration:none">Medium</a> — translating VLSI concepts into life philosophy.
+        I build <strong style="color:var(--text);font-weight:600">open source EDA tools</strong> that solve real frustrations. <a href="https://vlsi-hub.vercel.app" target="_blank" style="color:var(--teal);text-decoration:none">VLSI Hub</a> replaces manual log reading with in-browser intelligence. I also built <strong>Ṛta</strong>, a deterministic SDC validation engine with 119 rules and 826 tests, published on PyPI with a live web app. I also write on <a href="https://medium.com/@ramasketha14093" target="_blank" style="color:var(--teal);text-decoration:none">Medium</a> — translating VLSI concepts into life philosophy.
       </p>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
         <a href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" class="btn-sec" style="padding:8px 16px;font-size:.8rem">LinkedIn</a>
@@ -674,7 +673,6 @@ footer{
           <li>Working as a Hardware Engineer (contractor) at NVIDIA, applying VLSI and silicon engineering expertise.</li>
         </ul>
       </div>
-
     </div>
   </section>
 </div>
@@ -690,7 +688,6 @@ footer{
     </div>
   </div>
 </div>
-
 <!-- PROJECTS -->
 <section class="sec reveal" id="projects">
   <div class="sec-tag">projects</div>
@@ -698,6 +695,7 @@ footer{
   <div class="proj-grid">
     <div class="p-card"><div class="p-num">01 / Open Source · EDA Platform</div><div class="p-name">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95"><div class="p-desc">Browser-based EDA intelligence platform. Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, Fixes Advisor. All in-browser — no backend.</div><div class="p-stack"><span class="p-stag">React 18</span><span class="p-stag">Vite</span><span class="p-stag">Recharts</span><span class="p-stag">Vercel</span></div><div class="p-links"><a class="p-link" href="https://vlsi-hub.vercel.app" target="_blank">↗ Live Demo</a><a class="p-link" href="https://github.com/RAMA-L7/vlsi-hub" target="_blank">GitHub →</a></div></div>
     <div class="p-card teal"><div class="p-num">02 / Open Source · Dev Tool</div><div class="p-name">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95"><div class="p-desc">Python/Streamlit app for validating and generating SDC constraint files. 49 checks across errors, warnings, best-practice tips. Native .sdc file download.</div><div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Streamlit</span><span class="p-stag">SDC</span></div><div class="p-links"><a class="p-link" href="https://sdc-tools-8mxtuhwy5myvejdcmpuwbp.streamlit.app" target="_blank">↗ Live App</a><a class="p-link" href="https://github.com/RAMA-L7/sdc-tools" target="_blank">GitHub →</a></div></div>
+    <div class="p-card indigo"><div class="p-num">02a / Open Source · EDA Tool · Published on PyPI</div><div class="p-name">Ṛta — Constraint Intelligence for Digital Design</div><img class="proj-thumb" src="img/rta.jpg" alt="Ṛta — SDC constraint intelligence platform" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95"><div class="p-desc">Deterministic SDC validation, generation, and pre-STA readiness review — 119 rules, netlist-aware checking (SDC + RTL), semantic diff, reset/CDC &amp; DFT/scan analysis, AOCV/POCV derate methodology, readiness scoring. 826 tests. No EDA tool required. Evolved from SDC Tools.</div><div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">PyPI</span><span class="p-stag">SDC/STA</span><span class="p-stag">Netlist</span><span class="p-stag">GitHub Actions</span></div><div class="p-links"><a class="p-link" href="https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/" target="_blank">↗ Live App</a><a class="p-link" href="https://pypi.org/project/rta-constraint-intelligence/" target="_blank">↗ PyPI</a><a class="p-link" href="https://RAMA-L7.github.io/rta-constraint-intelligence/" target="_blank">↗ Site</a><a class="p-link" href="https://github.com/RAMA-L7/rta-constraint-intelligence" target="_blank">GitHub →</a></div></div>
     <div class="p-card"><div class="p-num">03 / AI · Local LLM</div><div class="p-name">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95"><div class="p-desc">Offline RAG chatbot for VLSI Physical Design PDFs. Mistral-7B via llama-cpp-python, ChromaDB vector search. Zero cloud, zero API, fully private.</div><div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Mistral-7B</span><span class="p-stag">ChromaDB</span><span class="p-stag">Streamlit</span></div><div class="p-links"><a class="p-link" href="https://github.com/rama-l7/local-vlsi-rag-chatbot" target="_blank">GitHub →</a></div></div>
     <div class="p-card teal"><div class="p-num">04 / AI · Dataset</div><div class="p-name">Bilingual Chatbot Dataset</div><div class="p-desc">120+ realistic Telugu–English conversations for AI training in low-resource Indian languages. Education, health, weather, agriculture. Open source.</div><div class="p-stack"><span class="p-stag">Data Annotation</span><span class="p-stag">Multilingual AI</span><span class="p-stag">JSON</span></div><div class="p-links"><a class="p-link" href="https://github.com/RAMA-L7" target="_blank">GitHub →</a></div></div>
     <div class="p-card"><div class="p-num">05 / AI · Talent Matching</div><div class="p-name">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95"><div class="p-desc">AI-powered Talent Scouting & Engagement agent built for the Deccan AI Catalyst Hackathon. Parses job descriptions, scores candidate profiles, and produces explainable ranked shortlists with Match and Interest scores.</div><div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Streamlit</span><span class="p-stag">NLP</span><span class="p-stag">Sentence Transformers</span><span class="p-stag">Scikit-learn</span></div><div class="p-links"><a class="p-link" href="https://talentscout-ai-logucneci4dfrxsxq3ypu4.streamlit.app/" target="_blank">↗ Live Demo</a><a class="p-link" href="https://github.com/RAMA-L7/talentscout-ai" target="_blank">GitHub →</a></div></div>

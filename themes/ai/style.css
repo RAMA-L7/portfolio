@@ -1,0 +1,33 @@
+/* ============================================================
+   Theme: AI-Inspired (Version 10)
+   Terminal/tech aesthetic — dark indigo, glowing accents.
+   ============================================================ */
+
+/* ── Buttons ── */
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+  color: #000;
+  font-weight: 600;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 24px rgba(0,229,255,0.3); }
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.7rem;
+}
+.btn-ghost:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+
+/* ── Hero ── */
+.hero { background: radial-gradient(ellipse 80% 60% at 50% 110%, rgba(0,229,255,0.08), transparent 70%); }
+
+/* ── Nav override ── */
+.nav { backdrop-filter: blur(24px); background: rgba(5,5,16,0.8); }
+.nav-links a { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ── Cards ── */
+.skill-group-card { border-color: rgba(0,229,255,0.08); }
+.skill-group-card h3 { color: var(--accent-violet); }

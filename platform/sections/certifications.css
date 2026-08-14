@@ -1,0 +1,14 @@
+/* certifications.css — Certifications grid component styles. */
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); }
+.cert-card {
+  display: flex; gap: var(--space-4); align-items: flex-start;
+  background: var(--bg-card); border: 1px solid var(--border-base);
+  border-radius: var(--radius-md); padding: var(--space-5);
+  box-shadow: var(--shadow-sm); transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out);
+}
+.cert-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+.cert-card .logo { width: 40px; height: 40px; border-radius: var(--radius-sm); object-fit: contain; flex-shrink: 0; background: var(--bg-elevated); }
+.cert-card .logo-placeholder { width: 40px; height: 40px; border-radius: var(--radius-sm); flex-shrink: 0; display: grid; place-items: center; background: var(--bg-elevated); font-size: 1.25rem; }
+.cert-issuer { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: var(--tracking-wider); text-transform: uppercase; color: var(--text-tertiary); }
+.cert-name { font-size: var(--text-sm); font-weight: 500; color: var(--text-primary); line-height: 1.3; margin-top: 2px; }
+.cert-date { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-tertiary); margin-top: 6px; }

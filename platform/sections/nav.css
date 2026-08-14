@@ -1,0 +1,38 @@
+/* nav.css — Navigation component styles. Each theme may override. */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-nav, 100);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: var(--bg-nav, rgba(7,8,13,0.72));
+  border-bottom: 1px solid var(--border-base, rgba(255,255,255,0.10));
+}
+.nav-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; max-width: 1200px; margin-inline: auto; padding-inline: var(--space-6, 24px);
+}
+.nav-brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; }
+.nav-brand .logo {
+  width: 32px; height: 32px; border-radius: var(--radius-md, 10px);
+  background: var(--gradient-primary); color: var(--text-inverse, #07080d);
+  display: grid; place-items: center;
+  font-family: var(--font-display); font-weight: 700; font-size: var(--text-sm, 0.8125rem);
+}
+.nav-brand .name {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: var(--text-base, 0.9375rem); color: var(--text-primary, #eef2f8);
+}
+.nav-links { display: flex; align-items: center; gap: 1.7rem; }
+.nav-links a {
+  color: var(--text-secondary, #98a5b8); text-decoration: none;
+  font-size: var(--text-sm, 0.8125rem); font-weight: 500;
+  transition: color var(--duration-base, 200ms) var(--ease-out);
+  position: relative;
+}
+.nav-links a:hover { color: var(--text-primary, #eef2f8); }
+.nav-links a[aria-current="true"] { color: var(--accent-cyan, #22d3ee); }
+.nav-toggle { display: none; }
+@media (max-width: 768px) {
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .nav-links { display: none; }
+  .nav-open .nav-links { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-deep); padding: var(--space-4); gap: 0; border-bottom: 1px solid var(--border-base); }
+  .nav-links a { padding: var(--space-3) 0; border-bottom: 1px solid var(--border-subtle); }
+}

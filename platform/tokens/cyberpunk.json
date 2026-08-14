@@ -1,0 +1,42 @@
+{
+  "description": "Cyberpunk theme token overrides (Version 11). Neon-drenched, edgy, futuristic.",
+
+  "extends": "core",
+
+  "tokens": {
+    "colors": {
+      "bg-deep":       "#000000",
+      "bg-surface":    "#050508",
+      "bg-card":       "#0a0a14",
+      "accent-cyan":   "#00fff7",
+      "accent-violet": "#ff00aa",
+      "accent-teal":   "#00ff88",
+      "accent-amber":  "#ffcc00",
+      "accent-rose":   "#ff0044"
+    },
+    "typography": {
+      "font-display": "'Orbitron', system-ui, sans-serif",
+      "font-body":    "'Rajdhani', system-ui, sans-serif",
+      "font-mono":    "'JetBrains Mono', ui-monospace, monospace"
+    }
+  },
+
+  "fonts": [
+    "Orbitron:wght@400;600;700;800",
+    "Rajdhani:wght@300;400;500;600;700",
+    "JetBrains+Mono:wght@400;500"
+  ],
+
+  "layout": {
+    "hero": "fullscreen-split",
+    "experience": "glitch-cards",
+    "projects": "broken-grid"
+  },
+
+  "animations": {
+    "preset": "cyberpunk",
+    "entrance": "slide-up",
+    "hover": "neon-pulse",
+    "scroll-reveal": "slide-reveal"
+  }
+}

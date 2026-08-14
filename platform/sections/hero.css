@@ -1,0 +1,16 @@
+/* hero.css — Hero section component styles. Themes override layout. */
+.hero { min-height: calc(100vh - 64px); display: flex; align-items: center; position: relative; z-index: 1; }
+.hero .container { width: 100%; }
+.hero-grid { display: grid; grid-template-columns: 1.45fr 0.85fr; gap: 56px; align-items: center; }
+.hero h1 { font-size: var(--text-4xl); font-weight: 700; letter-spacing: var(--tracking-tight); line-height: var(--leading-tight); }
+.hero .status { display: inline-flex; align-items: center; gap: 0.55rem; font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.04em; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: 28px; }
+.hero .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-teal); box-shadow: 0 0 0 4px rgba(45,212,191,0.18); animation: pulse 2.4s ease-in-out infinite; }
+.hero .role { margin-top: 18px; color: var(--text-secondary); font-size: var(--text-sm); font-family: var(--font-mono); }
+.hero .lede { margin-top: 22px; color: var(--text-secondary); font-size: var(--text-md); max-width: 540px; line-height: var(--leading-base); }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+/* Stat cards in hero */
+.hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hero-stat { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: var(--space-5); }
+.hero-stat .num { font-size: var(--text-xl); font-family: var(--font-display); font-weight: 700; background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-stat .lbl { font-size: var(--text-xs); color: var(--text-tertiary); margin-top: 4px; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 36px; } }

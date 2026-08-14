@@ -1,0 +1,131 @@
+/* ============================================================
+   animations.css — Animation Keyframes Library
+   All animation presets are defined here. Themes select
+   presets via theme.json → animations.preset.
+   ============================================================ */
+
+/* ── ENTRANCE PRESETS ── */
+
+/* fade-up: element fades in and moves up 20px */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* fade-in: simple opacity */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* slide-up: from 40px below */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* scale-in: from 0.95 scale */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ── AMBIENT / BACKGROUND PRESETS ── */
+
+/* gradient-shift: animated background position for gradient text */
+@keyframes gradShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* pulse: box-shadow pulse for status dots */
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.4); }
+  50%      { box-shadow: 0 0 0 7px rgba(45, 212, 191, 0); }
+}
+
+/* float: gentle up/down oscillation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+/* blink: cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* ── PRESET CLASSES (applied by build) ── */
+
+/* Entrance */
+.preset-fade-up {
+  animation: fadeUp var(--duration-reveal, 600ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.preset-fade-in {
+  animation: fadeIn var(--duration-reveal, 600ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.preset-slide-up {
+  animation: slideUp var(--duration-slow, 400ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+.preset-scale-in {
+  animation: scaleIn var(--duration-slow, 400ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+/* Scroll Reveal base (reveal is hidden until scrolled into view) */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity var(--duration-reveal, 600ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+              transform var(--duration-reveal, 600ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-fade {
+  opacity: 0;
+  transition: opacity var(--duration-slow, 400ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.reveal-fade.in { opacity: 1; }
+
+/* Hover */
+.preset-lift {
+  transition: transform var(--duration-base, 200ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1)),
+              box-shadow var(--duration-base, 200ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.preset-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg, 0 12px 40px rgba(0,0,0,0.35));
+}
+
+.preset-glow {
+  transition: box-shadow var(--duration-base, 200ms) var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+}
+.preset-glow:hover {
+  box-shadow: 0 0 20px var(--accent-violet, #8b5cf6);
+}
+
+/* ── REDUCED MOTION ── */
+
+@media (prefers-reduced-motion: reduce) {
+  .preset-fade-up,
+  .preset-fade-in,
+  .preset-slide-up,
+  .preset-scale-in {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal, .reveal-fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .preset-lift:hover {
+    transform: none;
+  }
+}
