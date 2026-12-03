@@ -2,6 +2,7 @@
 
 Personal engineering portfolio showcasing work across **VLSI ASIC physical design (RTL-to-GDSII)**, **RISC-V SoC silicon integration**, **deterministic EDA verification tooling**, and **AI model evaluation**.
 
+- **Live Portfolio:** [rama-l7.github.io/portfolio](https://rama-l7.github.io/portfolio/) ([Magic UI Edition](https://rama-l7.github.io/portfolio/portfolio-magicui.html) · [Brittany v4 Edition](https://rama-l7.github.io/portfolio/portfolio-brittany-v4.html))
 - **GitHub:** [github.com/RAMA-L7](https://github.com/RAMA-L7)
 - **LinkedIn:** [linkedin.com/in/rama-krishna-ketha-aa17751b9](https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9)
 - **Medium:** [@ramasketha14093](https://medium.com/@ramasketha14093) — *From RTL to Reality*
