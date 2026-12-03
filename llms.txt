@@ -1,6 +1,6 @@
 # Rama Krishna Ketha
 
-> VLSI Physical Design Engineer (RTL-to-GDSII), RISC-V SoC silicon builder, deterministic EDA toolmaker, and Top 1% AI Evaluator.
+> VLSI Physical Design & AI Systems Engineer working across frontier LLM evaluation, multi-agent engineering workflows, RTL-to-GDSII flows, and RISC-V SoCs.
 
 This portfolio hosts multiple UI editions of Rama Krishna Ketha's engineering profile, physical design benchmarks, deterministic verification frameworks, and open-source EDA tools.
 

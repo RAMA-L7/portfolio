@@ -1,6 +1,6 @@
-# Rama Krishna Ketha — VLSI Physical Design & Agentic EDA Portfolio
+# Rama Krishna Ketha — VLSI Physical Design & AI Systems Portfolio
 
-Personal engineering portfolio showcasing work across **VLSI ASIC physical design (RTL-to-GDSII)**, **RISC-V SoC silicon integration**, **deterministic EDA verification tooling**, and **AI model evaluation**.
+Personal engineering portfolio showcasing work across **AI evaluation & multi-agent workflows**, **LLM benchmark harnesses**, **VLSI ASIC physical design (RTL-to-GDSII)**, and **RISC-V SoC silicon integration**.
 
 - **Live Portfolio:** [rama-l7.github.io/portfolio](https://rama-l7.github.io/portfolio/) ([Magic UI Edition](https://rama-l7.github.io/portfolio/portfolio-magicui.html) · [Brittany v4 Edition](https://rama-l7.github.io/portfolio/portfolio-brittany-v4.html))
 - **GitHub:** [github.com/RAMA-L7](https://github.com/RAMA-L7)
