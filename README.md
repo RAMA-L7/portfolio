@@ -42,3 +42,14 @@ The entry page ([`index.html`](index.html)) uses a non-repeating `localStorage` 
 - **Additional Archived Variants:** [`portfolio-v3.html`](portfolio-v3.html) · [`portfolio-creative.html`](portfolio-creative.html)
 
 See [`PORTFOLIO_PLATFORM_ARCHITECTURE.md`](PORTFOLIO_PLATFORM_ARCHITECTURE.md) for theme token and component architecture notes.
+
+---
+
+## AI & Search Discovery
+
+To make project architecture, verification metrics, and links immediately legible to AI search engines and autonomous browsing agents without requiring client-side JavaScript:
+
+- [`llms.txt`](https://rama-l7.github.io/portfolio/llms.txt) — Concise Markdown summary following the `llmstxt.org` specification
+- [`llms-full.txt`](https://rama-l7.github.io/portfolio/llms-full.txt) — Full structured dossier of experience, projects, and signoff metrics
+- [`sitemap.xml`](https://rama-l7.github.io/portfolio/sitemap.xml) & [`robots.txt`](https://rama-l7.github.io/portfolio/robots.txt) — Explicit crawler allowlist (`OAI-SearchBot`, `GPTBot`, `PerplexityBot`, `ClaudeBot`, `Googlebot`, `Google-Extended`)
+- **Schema.org JSON-LD** — Embedded `Person`, `ItemList`, `SoftwareSourceCode`, and `sameAs` identity graph across [`index.html`](index.html) and all portfolio variants

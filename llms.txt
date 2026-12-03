@@ -1,0 +1,39 @@
+# Rama Krishna Ketha
+
+> VLSI Physical Design Engineer (RTL-to-GDSII), RISC-V SoC silicon builder, deterministic EDA toolmaker, and Top 1% AI Evaluator.
+
+This portfolio hosts multiple UI editions of Rama Krishna Ketha's engineering profile, physical design benchmarks, deterministic verification frameworks, and open-source EDA tools.
+
+## Primary Links
+
+- [Live Portfolio Entry](https://rama-l7.github.io/portfolio/)
+- [Magic UI Portfolio Edition](https://rama-l7.github.io/portfolio/portfolio-magicui.html)
+- [Brittany v4 Engineering Edition](https://rama-l7.github.io/portfolio/portfolio-brittany-v4.html)
+- [Full Structured Engineering Dossier](https://rama-l7.github.io/portfolio/llms-full.txt)
+- [GitHub (@RAMA-L7)](https://github.com/RAMA-L7)
+- [LinkedIn](https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9)
+- [Medium — From RTL to Reality](https://medium.com/@ramasketha14093)
+- [Email](mailto:ramasketha14093@gmail.com)
+
+## Flagship Silicon & EDA Projects
+
+- [Home-Automation-SoC](https://github.com/RAMA-L7/Home-Automation-SoC): Residential RISC-V RV32IM SoC in SystemVerilog targeting Sky130A (80 SRAM macros, 16 KiB ROM, 32 KiB TCM, AXI4-Lite split channels, +1.83 ns Synth WNS, 31/31 simulation pass) with a [Live 3D WebGL Die Viewer](https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/).
+- [vlsi-pd-staff-engineer](https://github.com/RAMA-L7/vlsi-pd-staff-engineer): Deterministic 15-stage Sky130 HD RTL-to-GDSII regression runner with Yosys/EQY formal equivalence, KLayout DRC/LVS, and SHA-256 hash-bound GateController (324 pytest PASS, 16/16 stages).
+- [SattvaRoute](https://github.com/RAMA-L7/SattvaRoute): Evidence-driven OpenROAD/ORFS failure diagnosis and approval-gated rollback recovery verified via OpenSTA.
+- [Ṛta — Constraint Intelligence](https://github.com/RAMA-L7/rta-constraint-intelligence): Deterministic offline SDC linter, generator, converter, and diff engine (119 rules, 1,200+ tests, zero LLM) published on [PyPI](https://pypi.org/project/rta-constraint-intelligence/) with a [Live Streamlit App](https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/).
+- [UPF Insight](https://github.com/RAMA-L7/upf-insight): Deterministic IEEE 1801 (UPF) power-intent analyzer with 77 rules, CI quality gate, local web UI, and an MCP server.
+- [VLSI Hub](https://github.com/RAMA-L7/vlsi-hub): Zero-backend browser EDA log analyzer, timing viewer, and QoR comparison platform ([Live Demo](https://vlsi-hub.vercel.app)).
+- [SDC Tools](https://github.com/RAMA-L7/sdc-tools): Python/Streamlit SDC constraint validator and native `.sdc` generator ([Live App](https://sdc-tools-8mxtuhwy5myvejdcmpuwbp.streamlit.app)).
+
+## Experience Summary
+
+- **Hardware Engineer (Contract) — NVIDIA** (Apr 2026 – Present): VLSI ASIC physical design, timing closure, and structural quality deliverables.
+- **Engineering Design Specialist — Turing** (Apr 2026 – Present): Dockerized Yosys, OpenSTA, and OpenROAD (Sky130) RTL-to-GDSII tasks and automated QoR grading harnesses for frontier LLMs.
+- **AI Evaluator (Top 1% Performer) — Deccan AI Experts** (Nov 2025 – Present): RLHF preference ranking, reasoning validation, and evaluation rubrics.
+- **Design Engineer Trainee — DPIIND** (May 2023 – Dec 2024): Full ASIC physical design training across synthesis, floorplanning, CTS, routing, and STA.
+- **Personalized Internet Ads Assessor — TELUS Digital AI Data Solutions** (Apr 2024 – Jan 2026).
+
+## Optional Archives & Alternate UI Variants
+
+- [Portfolio Source Repo](https://github.com/RAMA-L7/portfolio)
+- [Sitemap XML](https://rama-l7.github.io/portfolio/sitemap.xml)

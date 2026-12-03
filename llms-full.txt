@@ -1,0 +1,104 @@
+# Rama Krishna Ketha — Complete Engineering Profile & Project Dossier
+
+> Canonical AI-readable specification for Rama Krishna Ketha (Bengaluru / Palacole, India).
+> Portfolio URL: https://rama-l7.github.io/portfolio/
+> Source Repo: https://github.com/RAMA-L7/portfolio
+> Contact: mailto:ramasketha14093@gmail.com
+
+## Identity & Core Focus
+
+- **Name:** Rama Krishna Ketha
+- **Primary Disciplines:** VLSI ASIC Physical Design (RTL-to-GDSII), RISC-V SoC Architecture & Timing Closure, Deterministic EDA Verification Tooling, Frontier LLM Evaluation
+- **Core Toolchain:** SystemVerilog, Verilog, OpenROAD, Yosys, EQY, OpenSTA, KLayout, Sky130 PDK, Synopsys ICC2 / PrimeTime / Design Compiler, Cadence Genus / Innovus, Synopsys Formality, Calibre, Python, pytest, IEEE 1801 UPF, SDC Constraints, Git, Docker, LangGraph, MCP
+- **Profiles:**
+  - GitHub: https://github.com/RAMA-L7
+  - LinkedIn: https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9
+  - Medium: https://medium.com/@ramasketha14093
+  - Live Portfolio Entry: https://rama-l7.github.io/portfolio/
+  - Magic UI Edition: https://rama-l7.github.io/portfolio/portfolio-magicui.html
+  - Brittany v4 Edition: https://rama-l7.github.io/portfolio/portfolio-brittany-v4.html
+
+---
+
+## Work Experience
+
+1. **Hardware Engineer — Contract | NVIDIA** (Apr 2026 – Present, Remote)
+   - Applying VLSI ASIC physical design, structural quality checks, and silicon verification discipline on hardware deliverables.
+
+2. **Engineering Design Specialist | Turing** (Apr 2026 – Present, Remote)
+   - Building Verilog RTL optimization problems, Dockerized Yosys/OpenSTA/OpenROAD (Sky130) verification harnesses, and deterministic QoR graders for training and evaluating frontier AI models.
+
+3. **AI Evaluator — Top 1% Performer | Deccan AI Experts** (Nov 2025 – Present, Remote)
+   - Ranked Top 1% across coding, mathematical reasoning, tool-use verification, and RLHF preference ranking workflows.
+
+4. **Design Engineer Trainee | DPIIND** (May 2023 – Dec 2024, Visakhapatnam / Hyderabad)
+   - Intensive ASIC physical design execution across netlist-to-GDSII stages: synthesis, floorplanning, power planning, placement, CTS, routing, and STA signoff.
+
+5. **Personalized Internet Ads Assessor (Telugu) | TELUS Digital AI Data Solutions** (Apr 2024 – Jan 2026, Remote)
+   - Multilingual quality and relevance evaluation for search and ad systems.
+
+---
+
+## Education
+
+- **B.Tech — Electronics and Communications Engineering (ECE)** | Swarnandhra College of Engineering & Technology (2020 – 2023)
+- **Diploma — Electrical, Electronics and Communications Engineering** | Smt. B. Seetha Polytechnic College — Sri Vishnu Educational Society (2014 – 2019)
+
+---
+
+## Detailed Open-Source & Research Projects
+
+### 1. Home-Automation-SoC
+- **Repository:** https://github.com/RAMA-L7/Home-Automation-SoC
+- **Live 3D Die Viewer:** https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/
+- **Summary:** Low-power residential RISC-V RV32IM SoC written in SystemVerilog targeting Sky130A. Includes 16 KiB Boot ROM, 32 KiB Tightly Coupled Memory (16 x 2 KiB macros), 128 KiB Main SRAM (64 x 2 KiB macros; 80 macros total), AXI4-Lite split channels, CLINT/PLIC, QSPI/JTAG, 9 APB peripherals, preload-free firmware boot, and an interactive 3D WebGL die viewer.
+- **Verified Evidence:** 31/31 simulation pass, +1.8265 ns 50 MHz synthesis WNS, 150,875 instances across Sky130A 5-metal floorplan.
+- **Stack:** SystemVerilog, RV32IM, AXI4-Lite, OpenSTA, OpenROAD, Sky130A.
+
+### 2. vlsi-pd-staff-engineer
+- **Repository:** https://github.com/RAMA-L7/vlsi-pd-staff-engineer
+- **Summary:** Deterministic 15-stage Sky130 HD RTL-to-GDSII regression runner combined with a 9-specialist advisory agent discipline, Yosys/EQY formal equivalence checks, KLayout DRC/LVS verification, and a SHA-256 hash-bound GateController blocking invalid stage promotions.
+- **Verified Evidence:** 324 pytest tests passing, 16/16 deterministic gate stages.
+- **Stack:** Python, OpenROAD, Yosys, EQY, KLayout, Sky130 HD.
+
+### 3. SattvaRoute
+- **Repository:** https://github.com/RAMA-L7/SattvaRoute
+- **Summary:** Evidence-driven physical-design failure diagnosis and controlled recovery framework for OpenROAD / OpenROAD-flow-scripts (ORFS). Binds narrow diff proposals to artifact hashes, requires explicit human approval, re-runs stages in isolation, verifies timing/design checks via OpenSTA, and rolls back atomically on regressions.
+- **Verified Evidence:** 100/100 targeted timing_qual/v1 integrity checks passing.
+- **Stack:** Python, OpenROAD, OpenSTA, ORFS, LangGraph.
+
+### 4. Ṛta — Constraint Intelligence
+- **Repository:** https://github.com/RAMA-L7/rta-constraint-intelligence
+- **PyPI Package:** https://pypi.org/project/rta-constraint-intelligence/
+- **Live Web App:** https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/
+- **Summary:** Deterministic offline SDC constraint intelligence engine for block-level VLSI design. Validates, generates, lints, converts, and diffs SDC constraints with clock domain modeling, CDC/DFT completeness checks, and CI readiness gates with zero LLM dependencies.
+- **Verified Evidence:** 119 validation rules, 1,200+ automated tests.
+- **Stack:** Python, PyPI, SDC / STA, CI Gates, Streamlit.
+
+### 5. UPF Insight
+- **Repository:** https://github.com/RAMA-L7/upf-insight
+- **Summary:** Deterministic IEEE 1801 (UPF) power-intent analyzer supporting 77 diagnostic rules, cross-file scope modeling, CI quality gates, local web UI, and an integrated MCP server without needing commercial EDA licenses or LLMs.
+- **Stack:** Python, IEEE 1801 UPF, MCP Server, CI Gate.
+
+### 6. VLSI Hub
+- **Repository:** https://github.com/RAMA-L7/vlsi-hub
+- **Live Demo:** https://vlsi-hub.vercel.app
+- **Summary:** Zero-backend browser-based EDA intelligence platform featuring Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, and Fixes Advisor—keeping sensitive proprietary design logs completely local to the client browser.
+- **Stack:** React 18, Vite, Recharts, Vercel.
+
+### 7. SDC Tools
+- **Repository:** https://github.com/RAMA-L7/sdc-tools
+- **Live App:** https://sdc-tools-8mxtuhwy5myvejdcmpuwbp.streamlit.app
+- **Summary:** Python/Streamlit web application to lint, inspect, and generate valid `.sdc` constraint files with instant file download.
+
+### 8. Private AI Document Assistant / Local RAG
+- **Repository:** https://github.com/RAMA-L7/local-rag-chatbot
+- **Summary:** Offline hybrid BM25 + semantic embedding RAG assistant using Ollama and ChromaDB with zero external data egress.
+
+### 9. TalentScout AI
+- **Repository:** https://github.com/RAMA-L7/talentscout-ai
+- **Summary:** Automated hiring assessment assistant conducting context-aware interviews with sentiment analysis and privacy-preserving candidate handling.
+
+### 10. Technical Writing — From RTL to Reality
+- **Publication:** https://medium.com/@ramasketha14093
+- **Summary:** Series translating physical design engineering concepts (clock trees, ECOs, congestion, multi-corner timing closure) into accessible technical narratives.
