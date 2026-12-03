@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rama Krishna Ketha — VLSI Physical Design Engineer &amp; Agentic EDA Builder</title>
+  <meta name="description" content="VLSI Physical Design Engineer &amp; Top 1% AI Evaluator. Building open-source RTL-to-GDSII flows, RISC-V SoCs, and deterministic EDA intelligence.">
+  <meta property="og:title" content="Rama Krishna Ketha — VLSI Physical Design Engineer &amp; Agentic EDA Builder">
+  <meta property="og:description" content="VLSI Physical Design Engineer &amp; Top 1% AI Evaluator. Building open-source RTL-to-GDSII flows, RISC-V SoCs, and deterministic EDA intelligence.">
+  <meta property="og:image" content="img/banner.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script>
+    window.rkTrack = function(eventName, detail) {
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', eventName, detail || {});
+        if (typeof window.plausible === 'function') window.plausible(eventName, { props: detail || {} });
+      } catch (_) {}
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --fg: #09090b;
+      --muted: #f4f4f5;
+      --muted-fg: #71717a;
+      --card: #ffffff;
+      --border: #e4e4e7;
+      --primary: #18181b;
+      --primary-fg: #fafafa;
+      --ring: rgba(24, 24, 27, 0.10);
+    }
+    html.dark {
+      --bg: #09090b;
+      --fg: #fafafa;
+      --muted: #27272a;
+      --muted-fg: #a1a1aa;
+      --card: #09090b;
+      --border: #27272a;
+      --primary: #fafafa;
+      --primary-fg: #09090b;
+      --ring: rgba(250, 250, 250, 0.14);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      min-height: 100dvh;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Top Flickering Dot Grid */
+    .top-grid-mask {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 100px;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+    .top-grid-mask canvas { width: 100%; height: 100%; display: block; }
+
+    main {
+      position: relative;
+      z-index: 10;
+      max-width: 672px;
+      margin: 0 auto;
+      padding: 96px 24px 116px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    @keyframes blurFade {
+      from { opacity: 0; filter: blur(6px); transform: translateY(8px); }
+      to { opacity: 1; filter: blur(0); transform: none; }
+    }
+    .bf { animation: blurFade 0.5s ease both; }
+    .bf-2 { animation-delay: 0.08s; }
+    .bf-3 { animation-delay: 0.16s; }
+
+    /* HERO */
+    .hero-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      line-height: 1.05;
+    }
+    .hero-sub {
+      margin-top: 8px;
+      font-size: 18px;
+      line-height: 1.48;
+      color: var(--muted-fg);
+      max-width: 500px;
+    }
+    .hero-avatar {
+      width: 128px;
+      height: 128px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      outline: 4px solid var(--muted);
+      object-fit: cover;
+      object-position: top center;
+      flex-shrink: 0;
+    }
+
+    h2.sec-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .about-copy {
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--muted-fg);
+    }
+    .about-copy a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* WORK ACCORDION & EDUCATION */
+    .work-list, .edu-list { display: flex; flex-direction: column; gap: 22px; }
+    .work-trigger, .edu-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+    .work-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .avatar-sm {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      object-fit: contain;
+      padding: 2px;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .avatar-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted-fg);
+    }
+    .work-meta { min-width: 0; }
+    .work-company {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .work-role {
+      font-size: 12.5px;
+      color: var(--muted-fg);
+      margin-top: 2px;
+    }
+    .work-dates {
+      font-size: 12.5px;
+      color: var(--muted-fg);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .chev {
+      color: var(--muted-fg);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      opacity: 0;
+      transform: translateX(-2px);
+    }
+    .work-trigger:hover .chev,
+    .work-item[data-state="open"] .chev { opacity: 1; transform: translateX(0); }
+    .work-item[data-state="open"] .chev { transform: rotate(90deg); }
+    .work-panel {
+      display: none;
+      padding: 8px 0 2px 52px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted-fg);
+    }
+    .work-item[data-state="open"] .work-panel { display: block; }
+    .edu-arrow { opacity: 0; transition: opacity 0.15s ease, transform 0.15s ease; display: inline-flex; }
+    .edu-row:hover .edu-arrow { opacity: 1; transform: translate(1px, -1px); }
+
+    /* SKILLS */
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      box-shadow: 0 0 0 2px var(--ring);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .skill-ico { display: inline-flex; color: var(--fg); opacity: 0.8; }
+
+    /* PROJECTS */
+    .proj-section {
+      width: calc(100% + 128px);
+      max-width: 800px;
+      margin-left: 50%;
+      transform: translateX(-50%);
+    }
+    .sec-divider-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .hairline-l { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--border)); }
+    .hairline-r { flex: 1; height: 1px; background: linear-gradient(to left, transparent, var(--border)); }
+    .pill-tag {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 10px;
+    }
+    .proj-banner-copy {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 28px;
+    }
+    .proj-banner-copy h2 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .proj-banner-copy p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--muted-fg);
+      line-height: 1.6;
+    }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .proj-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s ease;
+    }
+    .proj-card:hover { box-shadow: 0 0 0 2px var(--ring); }
+    .proj-media {
+      display: block;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      background: #0b0f19;
+    }
+    .proj-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .proj-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .proj-title {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .proj-title h3 { font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; }
+    .proj-ext { color: var(--muted-fg); transition: transform 0.15s ease; }
+    .proj-card:hover .proj-ext { transform: translate(2px, -2px); color: var(--fg); }
+    .proj-date { font-size: 12px; color: var(--muted-fg); margin-top: 2px; }
+    .proj-desc { font-size: 12.5px; line-height: 1.55; color: var(--muted-fg); flex: 1; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .proj-tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted-fg);
+    }
+    .proj-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 2px;
+    }
+    .proj-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 500;
+      transition: opacity 0.15s ease;
+    }
+    .proj-badge:hover { opacity: 0.85; }
+
+    /* TIMELINE */
+    .tl-list {
+      list-style: none;
+      margin-left: 20px;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .tl-item { position: relative; padding-left: 34px; }
+    .tl-avatar-wrap { position: absolute; left: -21px; top: 2px; }
+    .avatar-tl {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 2px;
+      object-fit: contain;
+    }
+    .tl-date { font-size: 12px; color: var(--muted-fg); }
+    .tl-title { font-size: 15px; font-weight: 600; margin-top: 2px; }
+    .tl-org { font-size: 13px; color: var(--muted-fg); }
+    .tl-desc { font-size: 13px; color: var(--muted-fg); line-height: 1.55; margin-top: 4px; }
+
+    /* CONTACT BOX (with top-half flickering canvas) */
+    .contact-box {
+      position: relative;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 44px 24px 36px;
+      text-align: center;
+      background: var(--card);
+    }
+    .contact-grid-mask {
+      position: absolute;
+      inset: 0 0 50% 0;
+      border-radius: 14px 14px 0 0;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(to bottom, black, transparent);
+      mask-image: linear-gradient(to bottom, black, transparent);
+    }
+    .contact-grid-mask canvas { width: 100%; height: 100%; display: block; }
+    .contact-pill {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 4px 14px;
+      border-radius: 10px;
+      z-index: 2;
+    }
+    .contact-inner { position: relative; z-index: 1; }
+    .contact-box h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; }
+    .contact-box p { max-width: 460px; margin: 10px auto 0; font-size: 14px; color: var(--muted-fg); line-height: 1.6; }
+    .contact-box a.link { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* FLOATING DOCK */
+    .dock-wrap {
+      position: fixed;
+      inset: auto 0 16px 0;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .dock {
+      pointer-events: auto;
+      height: 56px;
+      padding: 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: color-mix(in srgb, var(--card) 90%, transparent);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.10);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dock-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted-fg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+    }
+    .dock-btn:hover { transform: translateY(-3px) scale(1.1); color: var(--fg); background: var(--muted); }
+    .dock-btn::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .dock-btn:hover::after { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .dock-sep { width: 1px; height: 28px; background: var(--border); margin: 0 2px; }
+
+    @media (max-width: 840px) {
+      .proj-section { width: 100%; margin-left: 0; transform: none; }
+    }
+    @media (max-width: 640px) {
+      main { padding: 48px 24px 104px; }
+      .hero-row { flex-direction: column-reverse; align-items: flex-start; }
+      .hero-avatar { width: 96px; height: 96px; }
+      .proj-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bf { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-grid-mask"><canvas id="flicker-top"></canvas></div>
+
+  <main>
+    <section id="hero" class="bf">
+      <div class="hero-row">
+        <div>
+          <h1 class="hero-title">Hi, I'm Rama</h1>
+          <p class="hero-sub">VLSI Physical Design Engineer &amp; Top 1% AI Evaluator. Building open-source RTL-to-GDSII flows, RISC-V SoCs, and deterministic EDA intelligence.</p>
+        </div>
+        <img class="hero-avatar" src="img/avatar-github.jpg" alt="Rama Krishna Ketha">
+      </div>
+    </section>
+
+    <section id="about" class="bf bf-2">
+      <h2 class="sec-title">About</h2>
+      <p class="about-copy">
+        I work across the full VLSI ASIC physical design flow—from RTL synthesis and floorplanning to CTS, routing, and multi-corner STA on Sky130 and commercial EDA suites. Alongside my <a href="#education">ECE engineering background</a> and role as a Top 1% AI Evaluator, I build deterministic <a href="#projects">open-source EDA tools</a>—including Ṛta (119 SDC rules on PyPI), UPF Insight, SattvaRoute, and Home-Automation-SoC—and write on <a href="https://medium.com/@ramasketha14093" target="_blank" rel="noreferrer">Medium</a>.
+      </p>
+    </section>
+
+    <section id="work" class="bf bf-2">
+      <h2 class="sec-title">Work Experience</h2>
+      <div class="work-list">
+      <div class="work-item" data-state="closed">
+        <button type="button" class="work-trigger" aria-expanded="false">
+          <div class="work-left">
+            <img class="avatar-sm" src="img/nvidia.jpg" alt="NVIDIA logo" loading="lazy">
+            <div class="work-meta">
+              <div class="work-company">NVIDIA <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+              <div class="work-role">Hardware Engineer — Contract</div>
+            </div>
+          </div>
+          <div class="work-dates tabular">Apr 2026 – Present</div>
+        </button>
+        <div class="work-panel">
+          <p>Working as a Hardware Engineer (contractor) at NVIDIA, applying VLSI physical design and silicon engineering expertise across hardware deliverables.</p>
+        </div>
+      </div>
+      <div class="work-item" data-state="closed">
+        <button type="button" class="work-trigger" aria-expanded="false">
+          <div class="work-left">
+            <img class="avatar-sm" src="img/turing.jpg" alt="Turing logo" loading="lazy">
+            <div class="work-meta">
+              <div class="work-company">Turing <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+              <div class="work-role">Engineering Design Specialist</div>
+            </div>
+          </div>
+          <div class="work-dates tabular">Apr 2026 – Present</div>
+        </button>
+        <div class="work-panel">
+          <p>Designing Verilog RTL optimization tasks, Dockerized Yosys/OpenSTA/OpenROAD (Sky130) harnesses, and automated QoR graders for training and evaluating AI systems.</p>
+        </div>
+      </div>
+      <div class="work-item" data-state="closed">
+        <button type="button" class="work-trigger" aria-expanded="false">
+          <div class="work-left">
+            <img class="avatar-sm" src="img/deccan.jpg" alt="Deccan AI Experts logo" loading="lazy">
+            <div class="work-meta">
+              <div class="work-company">Deccan AI Experts <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+              <div class="work-role">AI Evaluator — Top 1% Performer</div>
+            </div>
+          </div>
+          <div class="work-dates tabular">Jul 2025 – Present</div>
+        </button>
+        <div class="work-panel">
+          <p>Recognized as a Top 1% Performer for structured LLM rubric evaluation, RLHF preference ranking, and technical reasoning validation.</p>
+        </div>
+      </div>
+      <div class="work-item" data-state="closed">
+        <button type="button" class="work-trigger" aria-expanded="false">
+          <div class="work-left">
+            <img class="avatar-sm" src="img/dpi.jpg" alt="DPIIND logo" loading="lazy">
+            <div class="work-meta">
+              <div class="work-company">DPIIND <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+              <div class="work-role">Design Engineer Trainee</div>
+            </div>
+          </div>
+          <div class="work-dates tabular">Sep 2023 – Present</div>
+        </button>
+        <div class="work-panel">
+          <p>VLSI ASIC physical design training and execution across synthesis, floorplanning, placement, clock tree synthesis, and routing.</p>
+        </div>
+      </div>
+      <div class="work-item" data-state="closed">
+        <button type="button" class="work-trigger" aria-expanded="false">
+          <div class="work-left">
+            <img class="avatar-sm" src="img/telus.jpg" alt="TELUS Digital AI Data Solutions logo" loading="lazy">
+            <div class="work-meta">
+              <div class="work-company">TELUS Digital AI Data Solutions <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
+              <div class="work-role">Personalized Internet Ads Assessor (Telugu)</div>
+            </div>
+          </div>
+          <div class="work-dates tabular">May 2025 – Oct 2025</div>
+        </button>
+        <div class="work-panel">
+          <p>Evaluated online advertisements and multilingual Telugu–English datasets for relevance, accuracy, and user-intent alignment.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <section id="education" class="bf bf-2">
+      <h2 class="sec-title">Education</h2>
+      <div class="edu-list">
+      <a class="edu-row" href="https://github.com/RAMA-L7" target="_blank" rel="noreferrer">
+        <div class="work-left">
+          <img class="avatar-sm" src="img/swarnandhra.jpg" alt="Swarnandhra College of Engineering &amp; Technology logo" loading="lazy">
+          <div class="work-meta">
+            <div class="work-company">Swarnandhra College of Engineering &amp; Technology <span class="edu-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+            <div class="work-role">B.Tech in Electronics &amp; Communications Engineering</div>
+          </div>
+        </div>
+        <div class="work-dates tabular">2020 – 2023</div>
+      </a>
+      <a class="edu-row" href="https://github.com/RAMA-L7" target="_blank" rel="noreferrer">
+        <div class="work-left">
+          <div class="avatar-sm avatar-fallback">ED</div>
+          <div class="work-meta">
+            <div class="work-company">Smt. B. Seetha Polytechnic College (Sri Vishnu Educational Society) <span class="edu-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></div>
+            <div class="work-role">Diploma in Electrical, Electronics &amp; Communications Engineering</div>
+          </div>
+        </div>
+        <div class="work-dates tabular">2014 – 2019</div>
+      </a></div>
+    </section>
+
+    <section id="skills" class="bf bf-2">
+      <h2 class="sec-title">Skills</h2>
+      <div class="skills-wrap"><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span><span>SystemVerilog</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span><span>Verilog</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>OpenROAD</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>Yosys &amp; EQY</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>OpenSTA</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span><span>Sky130 PDK</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></span><span>KLayout</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>SDC Constraints</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span><span>IEEE 1801 UPF</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2c-3 0-4 1.3-4 3.5V8h4v1H6.5C4.5 9 3 10.5 3 13s1.5 4 3.5 4H8v-2.2c0-1.6 1.3-2.8 3-2.8h4c1.4 0 2.5-1.1 2.5-2.5V5.5C17.5 3.3 15 2 12 2z"/><circle cx="10" cy="5.5" r="0.8" fill="currentColor"/></svg></span><span>Python</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>LangGraph</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>MCP Servers</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></svg></span><span>React 18</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 13h20c-.5 4.5-4 7-9 7s-9.5-2.5-11-7z"/><rect x="6" y="9" width="3" height="3"/><rect x="10" y="9" width="3" height="3"/><rect x="14" y="9" width="3" height="3"/><rect x="10" y="5" width="3" height="3"/></svg></span><span>Docker</span></span><span class="skill-pill"><span class="skill-ico"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span><span>GitHub Actions</span></span></div>
+    </section>
+
+    <section id="projects" class="proj-section bf bf-3">
+      <div class="sec-divider-head">
+        <div class="hairline-l"></div>
+        <span class="pill-tag">My Projects</span>
+        <div class="hairline-r"></div>
+      </div>
+      <div class="proj-banner-copy">
+        <h2>Check out my latest work</h2>
+        <p>From RISC-V SoCs and 15-stage Sky130 physical flows to deterministic SDC/UPF linters and approval-gated OpenROAD recovery.</p>
+      </div>
+      <div class="proj-grid">
+      <article class="proj-card">
+        <a href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noreferrer" class="proj-media">
+          <img src="img/soc-viewer-16x9.png" alt="Home-Automation-SoC preview" loading="lazy">
+        </a>
+        <div class="proj-body">
+          <div class="proj-head">
+            <a href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noreferrer" class="proj-title">
+              <h3>Home-Automation-SoC</h3>
+              <span class="proj-ext"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </a>
+            <div class="proj-date tabular">Nov 2026 – Dec 2026</div>
+          </div>
+          <p class="proj-desc">Low-power residential RISC-V RV32IM SoC in SystemVerilog with 16 KiB ROM, 32 KiB TCM, 128 KiB SRAM (80× Sky130 2KiB macros), AXI4-Lite split channels, APB peripherals, preload-free boot firmware, and a live 3D WebGL die viewer.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">SystemVerilog</span><span class="proj-tag">RV32IM</span><span class="proj-tag">AXI4-Lite</span><span class="proj-tag">OpenSTA</span><span class="proj-tag">Sky130A</span>
+          </div>
+          <div class="proj-actions">
+        <a class="proj-badge" href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'home-automation-soc',label:'Website'})">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>Website</span>
+        </a>
+        <a class="proj-badge" href="https://github.com/RAMA-L7/Home-Automation-SoC" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'home-automation-soc',label:'Source'})">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>Source</span>
+        </a></div>
+        </div>
+      </article>
+      <article class="proj-card">
+        <a href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noreferrer" class="proj-media">
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:#0b0f19">
+      <rect x="32" y="28" width="576" height="304" rx="10" fill="none" stroke="#22d3ee" stroke-opacity="0.3"/>
+      <text x="52" y="56" fill="#22d3ee" font-family="monospace" font-size="12" font-weight="600">VLSI-PD-STAFF-ENGINEER · 15-STAGE GATE CONTROLLER</text>
+      <rect x="52" y="80" width="154" height="72" rx="8" fill="#131926" stroke="#22d3ee"/>
+      <text x="68" y="108" fill="#e2e8f0" font-family="monospace" font-size="13" font-weight="700">01–04 SYNTH/FP</text>
+      <text x="68" y="130" fill="#94a3b8" font-family="monospace" font-size="11">Yosys + Generic LEC</text>
+      <rect x="242" y="80" width="154" height="72" rx="8" fill="#131926" stroke="#22d3ee"/>
+      <text x="258" y="108" fill="#e2e8f0" font-family="monospace" font-size="13" font-weight="700">05–10 PLACE/CTS</text>
+      <text x="258" y="130" fill="#94a3b8" font-family="monospace" font-size="11">OpenROAD + EQY Map</text>
+      <rect x="432" y="80" width="156" height="72" rx="8" fill="#131926" stroke="#22d3ee"/>
+      <text x="448" y="108" fill="#e2e8f0" font-family="monospace" font-size="13" font-weight="700">11–15 GDS/SIGN</text>
+      <text x="448" y="130" fill="#94a3b8" font-family="monospace" font-size="11">SPEF · STA · KLayout</text>
+      <path d="M206 116 H242 M396 116 H432" stroke="#22d3ee" stroke-width="2"/>
+      <rect x="52" y="182" width="536" height="122" rx="8" fill="#131926" stroke="#a78bfa" stroke-opacity="0.6"/>
+      <text x="72" y="212" fill="#e2e8f0" font-family="sans-serif" font-size="15" font-weight="700">Deterministic GateController + 9 Advisory Specialist Skills</text>
+      <text x="72" y="238" fill="#94a3b8" font-family="monospace" font-size="12">assistant/pins.json (SHA-256) · Three-Fix ECO Heuristic</text>
+      <text x="72" y="262" fill="#10b981" font-family="monospace" font-size="12">✓ 324 pytest PASS · test_counter 16/16 stages (95/95 checks)</text>
+      <text x="72" y="284" fill="#22d3ee" font-family="monospace" font-size="12">✓ Byte-identical GDSII · soc_ctrl honest SS failure preserved</text>
+    </svg>
+        </a>
+        <div class="proj-body">
+          <div class="proj-head">
+            <a href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noreferrer" class="proj-title">
+              <h3>vlsi-pd-staff-engineer</h3>
+              <span class="proj-ext"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </a>
+            <div class="proj-date tabular">May 2026 – Nov 2026</div>
+          </div>
+          <p class="proj-desc">Deterministic 15-stage Sky130 HD RTL-to-GDSII regression runner paired with a 9-specialist advisory agent discipline, Yosys/EQY formal equivalence, KLayout DRC/LVS, and SHA-256 hash-bound GateController enforcement.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">OpenROAD</span><span class="proj-tag">Yosys / EQY</span><span class="proj-tag">KLayout</span><span class="proj-tag">Sky130 HD</span>
+          </div>
+          <div class="proj-actions">
+        <a class="proj-badge" href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'vlsi-pd-staff-engineer',label:'Source'})">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>Source</span>
+        </a></div>
+        </div>
+      </article>
+      <article class="proj-card">
+        <a href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noreferrer" class="proj-media">
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:#0b0f19">
+    <rect x="32" y="28" width="576" height="304" rx="10" fill="none" stroke="#22d3ee" stroke-opacity="0.3"/>
+    <text x="52" y="56" fill="#22d3ee" font-family="monospace" font-size="12" font-weight="600">SATTVAROUTE · EVIDENCE-DRIVEN PNR RECOVERY</text>
+    <rect x="52" y="84" width="160" height="84" rx="8" fill="#131926" stroke="#a78bfa"/>
+    <text x="68" y="114" fill="#e2e8f0" font-family="monospace" font-size="13" font-weight="700">1. DIAGNOSE</text>
+    <text x="68" y="136" fill="#94a3b8" font-family="monospace" font-size="11">ORFS Logs + ODB</text>
+    <text x="68" y="154" fill="#94a3b8" font-family="monospace" font-size="11">Hash Manifest v2</text>
+    <rect x="240" y="84" width="160" height="84" rx="8" fill="#131926" stroke="#22d3ee" stroke-width="1.8"/>
+    <text x="256" y="114" fill="#22d3ee" font-family="monospace" font-size="13" font-weight="700">2. HUMAN GATE</text>
+    <text x="256" y="136" fill="#e2e8f0" font-family="monospace" font-size="11">Exact Diff Approval</text>
+    <text x="256" y="154" fill="#94a3b8" font-family="monospace" font-size="11">Atomic Rollback</text>
+    <rect x="428" y="84" width="160" height="84" rx="8" fill="#131926" stroke="#10b981"/>
+    <text x="444" y="114" fill="#10b981" font-family="monospace" font-size="13" font-weight="700">3. VERIFY</text>
+    <text x="444" y="136" fill="#e2e8f0" font-family="monospace" font-size="11">Isolated Rerun</text>
+    <text x="444" y="154" fill="#94a3b8" font-family="monospace" font-size="11">OpenSTA Qual v1</text>
+    <path d="M212 126 H240 M400 126 H428" stroke="#22d3ee" stroke-width="2"/>
+    <rect x="52" y="196" width="536" height="108" rx="8" fill="#131926" stroke="#94a3b8" stroke-opacity="0.45"/>
+    <text x="72" y="226" fill="#e2e8f0" font-family="sans-serif" font-size="15" font-weight="700">Verifier Integrity Policy</text>
+    <text x="72" y="252" fill="#94a3b8" font-family="monospace" font-size="12">AI never drives PnR directly · Nangate45 Control Benchmark</text>
+    <text x="72" y="276" fill="#10b981" font-family="monospace" font-size="12">✓ 100/100 targeted PASS · Missing checks stay UNKNOWN, never PASS</text>
+  </svg>
+        </a>
+        <div class="proj-body">
+          <div class="proj-head">
+            <a href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noreferrer" class="proj-title">
+              <h3>SattvaRoute</h3>
+              <span class="proj-ext"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </a>
+            <div class="proj-date tabular">Nov 2026</div>
+          </div>
+          <p class="proj-desc">Evidence-driven physical-design failure diagnosis and controlled recovery framework for OpenROAD/ORFS—binding narrow diff proposals to artifact hashes, enforcing human approval, rerunning in isolation, and verifying via OpenSTA.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">OpenROAD</span><span class="proj-tag">OpenSTA</span><span class="proj-tag">ORFS</span><span class="proj-tag">LangGraph</span>
+          </div>
+          <div class="proj-actions">
+        <a class="proj-badge" href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'sattvaroute',label:'Source'})">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>Source</span>
+        </a></div>
+        </div>
+      </article>
+      <article class="proj-card">
+        <a href="https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/" target="_blank" rel="noreferrer" class="proj-media">
+          <img src="img/rta.jpg" alt="Ṛta — Constraint Intelligence preview" loading="lazy">
+        </a>
+        <div class="proj-body">
+          <div class="proj-head">
+            <a href="https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/" target="_blank" rel="noreferrer" class="proj-title">
+              <h3>Ṛta — Constraint Intelligence</h3>
+              <span class="proj-ext"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </a>
+            <div class="proj-date tabular">Aug 2026 – Oct 2026</div>
+          </div>
+          <p class="proj-desc">Deterministic SDC constraint intelligence for block-level VLSI design: validate, generate, lint, convert, and diff timing constraints before STA with clock intelligence, CDC/DFT checks, and CI readiness gates—100% offline, zero LLM.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">PyPI</span><span class="proj-tag">SDC / STA</span><span class="proj-tag">CI Gates</span><span class="proj-tag">Streamlit</span>
+          </div>
+          <div class="proj-actions">
+        <a class="proj-badge" href="https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'rta-constraint-intelligence',label:'Website'})">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>Website</span>
+        </a>
+        <a class="proj-badge" href="https://pypi.org/project/rta-constraint-intelligence/" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'rta-constraint-intelligence',label:'PyPI'})">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>PyPI</span>
+        </a>
+        <a class="proj-badge" href="https://github.com/RAMA-L7/rta-constraint-intelligence" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'rta-constraint-intelligence',label:'Source'})">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>Source</span>
+        </a></div>
+        </div>
+      </article>
+      <article class="proj-card">
+        <a href="https://github.com/RAMA-L7/upf-insight" target="_blank" rel="noreferrer" class="proj-media">
+          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:#0b0f19">
+      <rect x="32" y="28" width="576" height="304" rx="10" fill="none" stroke="#22d3ee" stroke-opacity="0.3"/>
+      <text x="52" y="56" fill="#22d3ee" font-family="monospace" font-size="12" font-weight="600">UPF-INSIGHT · IEEE 1801 POWER INTENT · 77 RULES</text>
+      <rect x="52" y="84" width="254" height="106" rx="8" fill="#131926" stroke="#22d3ee"/>
+      <text x="70" y="114" fill="#e2e8f0" font-family="monospace" font-size="14" font-weight="700">PD_TOP (AON)</text>
+      <text x="70" y="138" fill="#94a3b8" font-family="monospace" font-size="12">Cross-File Scope Modeling</text>
+      <text x="70" y="162" fill="#10b981" font-family="monospace" font-size="12">✓ Supply Net &amp; Isolation Checks</text>
+      <rect x="334" y="84" width="254" height="106" rx="8" fill="#131926" stroke="#a78bfa"/>
+      <text x="352" y="114" fill="#e2e8f0" font-family="monospace" font-size="14" font-weight="700">PD_CORE (Switchable)</text>
+      <text x="352" y="138" fill="#94a3b8" font-family="monospace" font-size="12">Level Shifters · Retention</text>
+      <text x="352" y="162" fill="#22d3ee" font-family="monospace" font-size="12">77 Deterministic Rules</text>
+      <path d="M306 137 H334" stroke="#22d3ee" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="52" y="212" width="536" height="92" rx="8" fill="#131926" stroke="#94a3b8" stroke-opacity="0.45"/>
+      <text x="72" y="242" fill="#e2e8f0" font-family="sans-serif" font-size="15" font-weight="700">CI Quality Gate + Local API + Web UI + MCP Server</text>
+      <text x="72" y="268" fill="#94a3b8" font-family="monospace" font-size="12">Validates &amp; diffs IEEE 1801 UPF before power-aware PnR — zero LLM required</text>
+    </svg>
+        </a>
+        <div class="proj-body">
+          <div class="proj-head">
+            <a href="https://github.com/RAMA-L7/upf-insight" target="_blank" rel="noreferrer" class="proj-title">
+              <h3>UPF Insight</h3>
+              <span class="proj-ext"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </a>
+            <div class="proj-date tabular">Aug 2026 – Oct 2026</div>
+          </div>
+          <p class="proj-desc">Deterministic IEEE 1801 (UPF) power-intent analyzer with 77 rules, cross-file scope modeling, CI quality gate, local web UI, and an MCP server—no EDA tool or LLM required.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span><span class="proj-tag">IEEE 1801 UPF</span><span class="proj-tag">MCP Server</span><span class="proj-tag">CI Gate</span>
+          </div>
+          <div class="proj-actions">
+        <a class="proj-badge" href="https://github.com/RAMA-L7/upf-insight" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'upf-insight',label:'Source'})">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>Source</span>
+        </a></div>
+        </div>
+      </article>
+      <article class="proj-card">
+        <a href="https://vlsi-hub.vercel.app" target="_blank" rel="noreferrer" class="proj-media">
+          <img src="img/vlsihub.jpg" alt="VLSI Hub preview" loading="lazy">
+        </a>
+        <div class="proj-body">
+          <div class="proj-head">
+            <a href="https://vlsi-hub.vercel.app" target="_blank" rel="noreferrer" class="proj-title">
+              <h3>VLSI Hub</h3>
+              <span class="proj-ext"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span>
+            </a>
+            <div class="proj-date tabular">May 2026</div>
+          </div>
+          <p class="proj-desc">Browser-based EDA intelligence platform replacing manual log reading and spreadsheet QoR tracking with Log Analyzer, Timing Viewer, Run Comparison, and Fixes Advisor running 100% client-side.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">React 18</span><span class="proj-tag">Vite</span><span class="proj-tag">Recharts</span><span class="proj-tag">Vercel</span>
+          </div>
+          <div class="proj-actions">
+        <a class="proj-badge" href="https://vlsi-hub.vercel.app" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'vlsi-hub',label:'Website'})">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span>Website</span>
+        </a>
+        <a class="proj-badge" href="https://github.com/RAMA-L7/vlsi-hub" target="_blank" rel="noreferrer" onclick="window.rkTrack('project_link',{project:'vlsi-hub',label:'Source'})">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+          <span>Source</span>
+        </a></div>
+        </div>
+      </article></div>
+    </section>
+
+    <section id="highlights" class="bf bf-3">
+      <div class="sec-divider-head">
+        <div class="hairline-l"></div>
+        <span class="pill-tag">Milestones</span>
+        <div class="hairline-r"></div>
+      </div>
+      <div class="proj-banner-copy">
+        <h2>Verified Milestones</h2>
+        <p>Credentials and engineering competitions across silicon design and frontier AI evaluation.</p>
+      </div>
+      <ul class="tl-list">
+      <li class="tl-item">
+        <div class="tl-avatar-wrap">
+          <img class="avatar-tl" src="img/deccan.jpg" alt="Deccan AI Experts" loading="lazy">
+        </div>
+        <div class="tl-body">
+          <time class="tl-date">Mar 2026</time>
+          <h3 class="tl-title">Certificate of Excellence — Top 1% AI Evaluator</h3>
+          <p class="tl-org">Deccan AI Experts</p>
+          <p class="tl-desc">Awarded Top 1% Performer distinction for high-precision LLM instruction evaluation, RLHF ranking, and structured technical justifications.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-avatar-wrap">
+          <img class="avatar-tl" src="img/anthropic.jpg" alt="Anthropic" loading="lazy">
+        </div>
+        <div class="tl-body">
+          <time class="tl-date">Mar 2026</time>
+          <h3 class="tl-title">AI Fluency Framework &amp; Claude 101</h3>
+          <p class="tl-org">Anthropic</p>
+          <p class="tl-desc">Completed Anthropic's AI Fluency Framework &amp; Foundations (pywi5y4krqmr) and Claude 101 (x5bxeytpt33j) certifications.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-avatar-wrap">
+          <img class="avatar-tl" src="img/openai.jpg" alt="OpenAI &amp; Google Cloud" loading="lazy">
+        </div>
+        <div class="tl-body">
+          <time class="tl-date">Jan 2026 – Jun 2026</time>
+          <h3 class="tl-title">AI Foundations &amp; Vertex AI Studio</h3>
+          <p class="tl-org">OpenAI &amp; Google Cloud</p>
+          <p class="tl-desc">Certified in OpenAI AI Foundations, Google Cloud Vertex AI Studio, and Introduction to Responsible AI.</p>
+        </div>
+      </li>
+      <li class="tl-item">
+        <div class="tl-avatar-wrap">
+          <img class="avatar-tl" src="img/deccan.jpg" alt="Deccan AI Catalyst" loading="lazy">
+        </div>
+        <div class="tl-body">
+          <time class="tl-date">Apr 2026</time>
+          <h3 class="tl-title">Deccan AI Catalyst Hackathon — TalentScout AI</h3>
+          <p class="tl-org">Deccan AI Catalyst</p>
+          <p class="tl-desc">Built an explainable NLP candidate-matching and ranking system using Sentence Transformers and Scikit-learn.</p>
+        </div>
+      </li></ul>
+    </section>
+
+    <section id="contact" class="bf bf-3">
+      <div class="contact-box">
+        <div class="contact-grid-mask"><canvas id="flicker-contact"></canvas></div>
+        <span class="contact-pill">Contact</span>
+        <div class="contact-inner">
+          <h2>Get in Touch</h2>
+          <p>Want to chat about VLSI physical design, open-source EDA, or AI evaluation? Email <a class="link" href="mailto:ramasketha14093@gmail.com">ramasketha14093@gmail.com</a> or connect on <a class="link" href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" rel="noreferrer">LinkedIn</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="dock-wrap">
+    <nav class="dock" aria-label="Quick dock navigation">
+      <a class="dock-btn" href="#hero" data-tip="Home" aria-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
+      <a class="dock-btn" href="portfolio-brittany-v4.html" data-tip="v4 Edition" aria-label="Switch to v4 Engineering Edition" onclick="window.rkTrack('switch_version',{to:'brittany-v4'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></a>
+      <a class="dock-btn" href="https://medium.com/@ramasketha14093" target="_blank" rel="noreferrer" data-tip="Medium" aria-label="Medium"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></a>
+      <div class="dock-sep"></div>
+      <a class="dock-btn" href="https://github.com/RAMA-L7" target="_blank" rel="noreferrer" data-tip="GitHub" aria-label="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+      <a class="dock-btn" href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" rel="noreferrer" data-tip="LinkedIn" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+      <a class="dock-btn" href="mailto:ramasketha14093@gmail.com" data-tip="Email" aria-label="Email"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+      <div class="dock-sep"></div>
+      <button id="theme-toggle" class="dock-btn" type="button" data-tip="Theme" aria-label="Toggle color theme"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const saved = localStorage.getItem('rk_magic_theme');
+      if (saved === 'dark') { html.classList.remove('light'); html.classList.add('dark'); }
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const isDark = html.classList.contains('dark');
+        html.classList.toggle('dark', !isDark);
+        html.classList.toggle('light', isDark);
+        localStorage.setItem('rk_magic_theme', isDark ? 'light' : 'dark');
+        drawAllGrids();
+      });
+
+      document.querySelectorAll('.work-trigger').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.work-item');
+          const open = item.getAttribute('data-state') === 'open';
+          item.setAttribute('data-state', open ? 'closed' : 'open');
+          btn.setAttribute('aria-expanded', String(!open));
+        });
+      });
+
+      function drawFlicker(id, fixedH) {
+        const c = document.getElementById(id);
+        if (!c || !c.parentElement) return;
+        const ctx = c.getContext('2d');
+        const w = c.parentElement.clientWidth, h = fixedH || c.parentElement.clientHeight || 100;
+        c.width = w; c.height = h;
+        ctx.clearRect(0, 0, w, h);
+        const dark = html.classList.contains('dark');
+        const step = 10;
+        for (let x = 0; x < w; x += step) {
+          for (let y = 0; y < h; y += step) {
+            const a = Math.random() * 0.14;
+            ctx.fillStyle = dark ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a})`;
+            ctx.fillRect(x, y, 2, 2);
+          }
+        }
+      }
+      function drawAllGrids() {
+        drawFlicker('flicker-top', 100);
+        drawFlicker('flicker-contact', 96);
+      }
+      drawAllGrids();
+      setInterval(drawAllGrids, 450);
+      window.addEventListener('resize', drawAllGrids);
+    })();
+  </script>
+</body>
+</html>

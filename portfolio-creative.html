@@ -262,6 +262,16 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:40
   .connect-card{min-width:auto}
 }
 </style>
+<style id="rk-layout-fixes">
+html, body { overflow-x: clip !important; max-width: 100%; }
+img { max-width: 100%; }
+
+@media (max-width: 900px) {
+  .about-grid, .edu-grid, .project-card.featured { grid-template-columns: 1fr !important; gap: 24px !important; }
+  .project-visual { width: 100% !important; max-width: 320px !important; height: 180px !important; }
+  .nav-links { background: #06060b !important; }
+}
+</style>
 </head>
 <body>
 
@@ -543,9 +553,31 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:40
   <div class="section-label">projects</div>
   <h2 class="section-title">Things I've <span class="italic">shipped.</span></h2>
   <div class="projects-grid">
-    <div class="project-card featured">
-      <div class="project-visual">🔬</div>
-      <div>
+<div class="project-card featured">
+<div class="project-visual" style="padding:0;overflow:hidden"><img src="img/soc-viewer-16x9.png" alt="Home-Automation-SoC — 3D Sky130 die viewer" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div>
+<div class="project-num">New · 01 / Featured · Silicon Project</div>
+<div class="project-name">Home-Automation-SoC</div>
+<div class="project-desc">Low-power residential RISC-V RV32IM SoC in SystemVerilog with 16 KiB ROM, 32 KiB TCM, 128 KiB SRAM (80× Sky130 2KiB macros), AXI4-Lite split channels, APB peripherals, and a live 3D WebGL die viewer (31/31 Sim PASS · +1.83 ns Synth WNS).</div>
+<div class="project-stack"><span class="project-tag">SystemVerilog</span><span class="project-tag">RV32IM</span><span class="project-tag">AXI4-Lite</span><span class="project-tag">OpenSTA</span><span class="project-tag">Sky130A</span></div>
+<div class="project-links"><a class="project-link" href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noopener">↗ 3D Viewer</a><a class="project-link" href="https://github.com/RAMA-L7/Home-Automation-SoC" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
+</div>
+<div class="project-card">
+<div class="project-num">New · 02 / Open Source · EDA Framework</div>
+<div class="project-name">vlsi-pd-staff-engineer</div>
+<div class="project-desc">Deterministic 15-stage Sky130 HD RTL-to-GDSII regression runner paired with a 9-specialist advisory discipline, Yosys/EQY formal equivalence, KLayout DRC/LVS, and SHA-256 hash-bound GateController enforcement (324 pytest PASS · 16/16 stages).</div>
+<div class="project-stack"><span class="project-tag">Python</span><span class="project-tag">OpenROAD</span><span class="project-tag">Yosys / EQY</span><span class="project-tag">KLayout</span><span class="project-tag">Sky130 HD</span></div>
+<div class="project-links"><a class="project-link" href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
+<div class="project-card">
+<div class="project-num">New · 03 / Open Source · EDA Agent</div>
+<div class="project-name">SattvaRoute</div>
+<div class="project-desc">Evidence-driven physical-design failure diagnosis and controlled recovery framework for OpenROAD/ORFS—binding narrow diff proposals to artifact hashes, enforcing human approval, rerunning in isolation, and verifying via OpenSTA.</div>
+<div class="project-stack"><span class="project-tag">Python</span><span class="project-tag">OpenROAD</span><span class="project-tag">OpenSTA</span><span class="project-tag">ORFS</span><span class="project-tag">LangGraph</span></div>
+<div class="project-links"><a class="project-link" href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
+    <div class="project-card">
         <div class="project-num">01 / Featured · Open Source EDA Platform</div>
         <div class="project-name">VLSI Hub</div>
         <div class="project-desc">Browser-based EDA intelligence platform replacing manual log reading. Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, Fixes Advisor. All parsing in-browser — no backend, no data leaves your machine.</div>
@@ -559,7 +591,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:40
           <a class="project-link" href="https://vlsi-hub.vercel.app" target="_blank">↗ Live Demo</a>
           <a class="project-link" href="https://github.com/RAMA-L7/vlsi-hub" target="_blank">GitHub →</a>
         </div>
-      </div>
+      
     </div>
     <div class="project-card">
       <div class="project-num">02 / Open Source · Dev Tool</div>
@@ -963,6 +995,25 @@ document.addEventListener('mousemove', e => {
     orb.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
   });
 });
+</script>
+<script id="rk-reveal-fallback">
+(function(){
+  function showVisible(){
+    var vh = window.innerHeight || 900;
+    document.querySelectorAll('.reveal, .rev, .reveal-stagger').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < vh + 180 || el.classList.contains('in') || el.classList.contains('in-view') || el.classList.contains('revealed')) {
+        el.classList.add('in', 'in-view', 'revealed');
+      }
+    });
+  }
+  window.addEventListener('scroll', showVisible, { passive: true });
+  setTimeout(function(){
+    document.querySelectorAll('.reveal, .rev, .reveal-stagger').forEach(function(el){
+      el.classList.add('in', 'in-view', 'revealed');
+    });
+  }, 900);
+})();
 </script>
 </body>
 </html>

@@ -178,12 +178,25 @@ let comets=[new Comet(),new Comet(),new Comet()];
 
 /* ── SMART RANDOM PICKER ── */
 // Uses localStorage to track which versions have been shown
-// Resets the pool once all 5 have been seen
-const ALL = ['portfolio-v1.html','portfolio-v2.html','portfolio-v5.html','portfolio-v6.html','portfolio-v7.html','portfolio-v8.html','portfolio-v10.html','portfolio-v10.1.html','portfolio-v11.html'];
+// Resets the pool once all versions have been seen
+const ALL = [
+  'portfolio-v1.html',
+  'portfolio-v2.html',
+  'portfolio-v5.html',
+  'portfolio-v6.html',
+  'portfolio-v7.html',
+  'portfolio-v8.html',
+  'portfolio-v10.html',
+  'portfolio-v10.1.html',
+  'portfolio-v11.html',
+  'portfolio-magicui.html',
+  'portfolio-brittany-v4.html'
+];
+const POOL_KEY = 'rk_pool_v2';
 
 function getPool(){
   try{
-    const stored = localStorage.getItem('rk_pool');
+    const stored = localStorage.getItem(POOL_KEY);
     if(stored){
       const pool = JSON.parse(stored);
       // Validate it's a non-empty subset of ALL
@@ -205,7 +218,7 @@ function shuffle(arr){
 }
 
 function savePool(pool){
-  try{localStorage.setItem('rk_pool',JSON.stringify(pool))}catch(e){}
+  try{localStorage.setItem(POOL_KEY,JSON.stringify(pool))}catch(e){}
 }
 
 const pool = getPool();

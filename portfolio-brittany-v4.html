@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rama Krishna Ketha — VLSI Physical Design Engineer &amp; Agentic EDA Builder</title>
+  <meta name="description" content="I'm a physical design engineer working across RTL-to-GDSII flows, RISC-V SoC verification, and deterministic AI tooling for OpenROAD, SDC constraints, and IEEE 1801 UPF—where every pass claim is backed by real tool evidence.">
+  <meta property="og:title" content="Rama Krishna Ketha — VLSI Physical Design Engineer &amp; Agentic EDA Builder">
+  <meta property="og:description" content="I'm a physical design engineer working across RTL-to-GDSII flows, RISC-V SoC verification, and deterministic AI tooling for OpenROAD, SDC constraints, and IEEE 1801 UPF—where every pass claim is backed by real tool evidence.">
+  <meta property="og:image" content="img/banner.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <script>
+    window.rkTrack = function(eventName, detail) {
+      try {
+        if (typeof window.gtag === 'function') window.gtag('event', eventName, detail || {});
+        if (typeof window.plausible === 'function') window.plausible(eventName, { props: detail || {} });
+      } catch (_) {}
+    };
+  </script>
+  <style>
+    :root {
+      --navy: #0a192f;
+      --dark-navy: #020c1b;
+      --light-navy: #112240;
+      --lightest-navy: #233554;
+      --slate: #8892b0;
+      --light-slate: #a8b2d1;
+      --lightest-slate: #ccd6f6;
+      --green: #64ffda;
+      --green-tint: rgba(100, 255, 218, 0.1);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--navy);
+      color: var(--slate);
+      font-family: var(--font-sans);
+      font-size: 18px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; transition: var(--transition); }
+    button { font: inherit; background: none; border: none; cursor: pointer; color: inherit; }
+    ul { list-style: none; }
+
+    /* HEADER */
+    .v4-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: 88px;
+      padding: 0 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10, 25, 47, 0.85);
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+    }
+    .v4-header.scrolled { height: 70px; box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7); }
+    .hex-logo {
+      width: 44px;
+      height: 44px;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v4-nav { display: flex; align-items: center; gap: 26px; font-family: var(--font-mono); font-size: 13px; }
+    .v4-nav ol { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .v4-nav a { color: var(--lightest-slate); }
+    .v4-nav a:hover { color: var(--green); }
+    .nav-num { color: var(--green); margin-right: 5px; font-size: 12px; }
+    .btn-outline {
+      color: var(--green);
+      border: 1px solid var(--green);
+      border-radius: 4px;
+      padding: 9px 15px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1;
+      transition: var(--transition);
+    }
+    .btn-outline:hover { background: var(--green-tint); }
+    .mobile-menu-btn { display: none; color: var(--green); font-size: 24px; }
+
+    /* FIXED SIDE RAILS */
+    .side-left, .side-right {
+      position: fixed;
+      bottom: 0;
+      z-index: 20;
+      width: 40px;
+      color: var(--light-slate);
+    }
+    .side-left { left: 40px; }
+    .side-right { right: 40px; }
+    .social-rail { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .social-rail svg { width: 20px; height: 20px; }
+    .social-rail a:hover { color: var(--green); transform: translateY(-3px); }
+    .rail-line { width: 1px; height: 90px; background: var(--light-slate); margin: 18px auto 0; }
+    .email-rail { display: flex; flex-direction: column; align-items: center; }
+    .email-rail a {
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      padding: 10px;
+    }
+    .email-rail a:hover { color: var(--green); transform: translateY(-3px); }
+
+    /* MAIN */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 110px;
+    }
+    section { padding: 96px 0; max-width: 1000px; margin: 0 auto; }
+
+    .numbered-heading {
+      display: flex;
+      align-items: center;
+      margin: 10px 0 40px;
+      font-size: clamp(26px, 4vw, 32px);
+      font-weight: 700;
+      color: var(--lightest-slate);
+      white-space: nowrap;
+    }
+    .numbered-heading::before {
+      content: attr(data-num) ".";
+      font-family: var(--font-mono);
+      font-size: clamp(16px, 3vw, 20px);
+      font-weight: 400;
+      color: var(--green);
+      margin-right: 10px;
+    }
+    .numbered-heading::after {
+      content: "";
+      display: block;
+      width: 280px;
+      max-width: 100%;
+      height: 1px;
+      margin-left: 20px;
+      background: var(--lightest-navy);
+    }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 100px;
+    }
+    .hero-hi {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      color: var(--green);
+      margin-bottom: 22px;
+    }
+    .big-heading {
+      font-size: clamp(40px, 7.5vw, 76px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--lightest-slate);
+    }
+    .big-heading.muted {
+      color: var(--slate);
+      margin-top: 8px;
+      font-size: clamp(32px, 6vw, 62px);
+    }
+    .hero-desc {
+      margin-top: 22px;
+      max-width: 560px;
+      font-size: 17px;
+      color: var(--slate);
+    }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+    .btn-cta { padding: 16px 26px; font-size: 14px; }
+
+    /* ABOUT */
+    #about { max-width: 900px; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-text p { margin-bottom: 15px; font-size: 16.5px; }
+    .skills-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(140px, 220px));
+      gap: 8px 14px;
+      margin-top: 20px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .skills-list li { position: relative; padding-left: 18px; }
+    .skills-list li::before { content: "▹"; position: absolute; left: 0; color: var(--green); }
+    .about-pic { position: relative; max-width: 300px; }
+    .pic-wrapper {
+      position: relative;
+      border-radius: 6px;
+      background: var(--light-navy);
+      border: 1px solid var(--lightest-navy);
+      display: block;
+    }
+    .pic-wrapper img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 6px;
+      transition: var(--transition);
+      display: block;
+    }
+    .pic-wrapper:hover img { transform: translate(-2px, -2px); }
+    .pic-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 14px -14px -14px 14px;
+      border: 2px solid var(--green);
+      border-radius: 6px;
+      z-index: -1;
+      transition: var(--transition);
+    }
+    .pic-wrapper:hover::after { inset: 10px -10px -10px 10px; }
+
+    /* EXPERIENCE TABS */
+    #jobs { max-width: 760px; }
+    .jobs-inner { display: flex; gap: 24px; min-height: 290px; }
+    .job-tablist {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      width: max-content;
+      flex-shrink: 0;
+    }
+    .job-tab {
+      height: 42px;
+      padding: 0 20px;
+      border-left: 2px solid var(--lightest-navy);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--slate);
+      text-align: left;
+      white-space: nowrap;
+      transition: var(--transition);
+    }
+    .job-tab:hover { background: var(--light-navy); color: var(--green); }
+    .job-tab.active { color: var(--green); background: var(--light-navy); }
+    .tab-indicator {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2px;
+      height: 42px;
+      background: var(--green);
+      transition: transform 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+    }
+    .job-panel { flex: 1; padding-top: 4px; }
+    .job-panel h3 { font-size: 20px; font-weight: 600; color: var(--lightest-slate); }
+    .company-accent { color: var(--green); }
+    .job-range { font-family: var(--font-mono); font-size: 13px; color: var(--light-slate); margin: 6px 0 20px; }
+    .job-panel li { position: relative; padding-left: 24px; margin-bottom: 10px; font-size: 15.5px; }
+    .job-panel li::before { content: "▹"; position: absolute; left: 0; color: var(--green); }
+
+    /* FEATURED PROJECTS — clean zero-overlap 2-column showcase */
+    .featured-list { display: flex; flex-direction: column; gap: 72px; }
+    .featured-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+      align-items: center;
+      gap: 36px;
+    }
+    .project-content {
+      text-align: left;
+      min-width: 0;
+    }
+    .project-image {
+      min-width: 0;
+    }
+    .featured-item.alt .project-content {
+      order: 2;
+      text-align: right;
+    }
+    .featured-item.alt .project-image {
+      order: 1;
+    }
+    .project-overline {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .project-title {
+      font-size: clamp(22px, 4vw, 26px);
+      font-weight: 700;
+      color: var(--lightest-slate);
+      margin-bottom: 18px;
+    }
+    .project-title a:hover { color: var(--green); }
+    .project-description {
+      background: var(--light-navy);
+      color: var(--light-slate);
+      padding: 22px;
+      border-radius: 4px;
+      box-shadow: 0 10px 30px -15px rgba(2, 12, 27, 0.7);
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+    .project-tech-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 18px 0 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--light-slate);
+    }
+    .featured-item.alt .project-tech-list { justify-content: flex-end; }
+    .project-links { display: flex; gap: 16px; }
+    .featured-item.alt .project-links { justify-content: flex-end; }
+    .project-links svg { width: 20px; height: 20px; color: var(--lightest-slate); }
+    .project-links a:hover svg { color: var(--green); }
+    .img-frame {
+      border-radius: 6px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--lightest-navy);
+      background: #0b1628;
+      position: relative;
+    }
+    .img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0.96;
+      transition: var(--transition);
+    }
+    .img-frame:hover img { opacity: 1; transform: scale(1.015); }
+
+    /* OTHER NOTEWORTHY PROJECTS */
+    .other-header { text-align: center; margin-bottom: 40px; }
+    .other-header h2 { font-size: clamp(24px, 4vw, 30px); color: var(--lightest-slate); }
+    .other-sub { font-family: var(--font-mono); font-size: 13px; color: var(--green); margin-top: 8px; display: inline-block; }
+    .other-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+    .other-card {
+      background: var(--light-navy);
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+    .other-card:hover { transform: translateY(-6px); }
+    .other-card.hidden-proj { display: none; }
+    .other-inner {
+      padding: 28px 24px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .other-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .folder-icon svg { width: 38px; height: 38px; color: var(--green); }
+    .other-links { display: flex; gap: 12px; color: var(--light-slate); }
+    .other-links svg { width: 19px; height: 19px; }
+    .other-links a:hover { color: var(--green); }
+    .other-title { font-size: 19px; font-weight: 700; color: var(--lightest-slate); margin-bottom: 10px; }
+    .other-title a:hover { color: var(--green); }
+    .other-desc { font-size: 14.5px; color: var(--light-slate); line-height: 1.5; }
+    .other-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--slate);
+    }
+    .show-more-wrap { text-align: center; margin-top: 44px; }
+
+    /* CONTACT & FOOTER */
+    #contact { text-align: center; max-width: 600px; }
+    .overline-center { font-family: var(--font-mono); font-size: 14px; color: var(--green); margin-bottom: 16px; }
+    #contact h2 { font-size: clamp(36px, 5vw, 54px); color: var(--lightest-slate); margin-bottom: 18px; }
+    #contact p { font-size: 17px; margin-bottom: 40px; }
+    footer.v4-footer {
+      text-align: center;
+      padding: 28px 24px 36px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--slate);
+    }
+    footer.v4-footer a:hover { color: var(--green); }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      main { padding: 0 64px; }
+      .side-left { left: 16px; }
+      .side-right { right: 16px; }
+      .other-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .v4-header { padding: 0 24px; }
+      .v4-nav { display: none; }
+      .v4-nav.open {
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 76px;
+        right: 20px;
+        background: var(--light-navy);
+        border: 1px solid var(--lightest-navy);
+        border-radius: 6px;
+        padding: 20px;
+        box-shadow: 0 20px 40px rgba(2,12,27,0.75);
+      }
+      .v4-nav.open ol { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .mobile-menu-btn { display: inline-flex; }
+      .side-left, .side-right { display: none; }
+      main { padding: 0 24px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .jobs-inner { flex-direction: column; }
+      .job-tablist { flex-direction: row; overflow-x: auto; width: 100%; }
+      .job-tab { border-left: none; border-bottom: 2px solid var(--lightest-navy); }
+      .tab-indicator { display: none; }
+      .featured-item, .featured-item.alt {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+      }
+      .project-image, .featured-item.alt .project-image {
+        order: 1;
+        width: 100%;
+      }
+      .project-content, .featured-item.alt .project-content {
+        order: 2;
+        width: 100%;
+        text-align: left;
+      }
+      .featured-item.alt .project-tech-list, .featured-item.alt .project-links { justify-content: flex-start; }
+      .other-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="v4-header" id="v4-header">
+    <a href="#hero" class="hex-logo" aria-label="Home">
+      <svg viewBox="0 0 84 96" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="42 4 6 25 6 71 42 92 78 71 78 25" fill="rgba(100,255,218,0.06)"/>
+        <text x="42" y="56" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="24" font-weight="700">RK</text>
+      </svg>
+    </a>
+
+    <nav id="v4-nav" class="v4-nav" aria-label="Main Navigation">
+      <ol>
+        <li><a href="#about"><span class="nav-num">01.</span>About</a></li>
+        <li><a href="#jobs"><span class="nav-num">02.</span>Experience</a></li>
+        <li><a href="#projects"><span class="nav-num">03.</span>Work</a></li>
+        <li><a href="#contact"><span class="nav-num">04.</span>Contact</a></li>
+      </ol>
+      <a class="btn-outline" href="portfolio-magicui.html" onclick="window.rkTrack('switch_version',{to:'magicui'})">Magic UI Edition</a>
+    </nav>
+
+    <button id="v4-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <!-- Fixed Side Rails -->
+  <div class="side-left">
+    <ul class="social-rail">
+      <li><a href="https://github.com/RAMA-L7" target="_blank" rel="noreferrer" aria-label="GitHub"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></a></li>
+      <li><a href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" rel="noreferrer" aria-label="LinkedIn"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></li>
+      <li><a href="https://medium.com/@ramasketha14093" target="_blank" rel="noreferrer" aria-label="Medium"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg></a></li>
+      <li><a href="mailto:ramasketha14093@gmail.com" aria-label="Email"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a></li>
+    </ul>
+    <div class="rail-line"></div>
+  </div>
+
+  <div class="side-right">
+    <div class="email-rail">
+      <a href="mailto:ramasketha14093@gmail.com">ramasketha14093@gmail.com</a>
+    </div>
+    <div class="rail-line"></div>
+  </div>
+
+  <main>
+    <section id="hero">
+      <p class="hero-hi">Hi, my name is</p>
+      <h1 class="big-heading">Rama Krishna Ketha.</h1>
+      <h2 class="big-heading muted">I build deterministic silicon flows &amp; evidence-grounded EDA systems.</h2>
+      <p class="hero-desc">I'm a physical design engineer working across RTL-to-GDSII flows, RISC-V SoC verification, and deterministic AI tooling for OpenROAD, SDC constraints, and IEEE 1801 UPF—where every pass claim is backed by real tool evidence.</p>
+      <div class="hero-cta-row">
+        <a href="#projects" class="btn-outline btn-cta">Check out my work!</a>
+        <a href="portfolio-magicui.html" class="btn-outline btn-cta" style="border-color: var(--lightest-navy); color: var(--lightest-slate);">View Magic UI Version</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2 class="numbered-heading" data-num="01">About Me</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>I work across the full VLSI ASIC physical design flow—from RTL synthesis, floorplanning, and macro placement to clock tree synthesis, routing, and multi-corner STA using OpenROAD, Yosys, OpenSTA, KLayout, and commercial EDA suites.</p><p>Beyond silicon, I am recognized as a Top 1% AI Evaluator at Deccan AI Experts and serve as an Engineering Design Specialist at Turing, building Dockerized Sky130 RTL-to-GDSII benchmarks and automated evaluation harnesses for frontier LLMs.</p><p>My open-source tooling targets real engineering bottlenecks: Ṛta (119 offline SDC rules on PyPI), UPF Insight (77 IEEE 1801 rules), VLSI Hub (client-side QoR analysis), SattvaRoute (approval-gated PnR recovery), and Home-Automation-SoC (RV32IM Sky130 testbed).</p>
+          <p>Here are a few technologies I've been working with recently:</p>
+          <ul class="skills-list">
+            <li>SystemVerilog</li><li>Verilog</li><li>OpenROAD</li><li>Yosys &amp; EQY</li><li>OpenSTA</li><li>Sky130 PDK</li><li>KLayout</li><li>SDC Constraints</li><li>IEEE 1801 UPF</li><li>Python</li>
+          </ul>
+        </div>
+        <div class="about-pic">
+          <div class="pic-wrapper">
+            <img src="img/avatar-github.jpg" alt="Rama Krishna Ketha">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="jobs">
+      <h2 class="numbered-heading" data-num="02">Where I’ve Worked</h2>
+      <div class="jobs-inner">
+        <div class="job-tablist" role="tablist" aria-label="Job tabs">
+          
+      <button type="button" role="tab" id="tab-0" aria-selected="true" class="job-tab active" data-idx="0">
+        <span>NVIDIA</span>
+      </button>
+      <button type="button" role="tab" id="tab-1" aria-selected="false" class="job-tab" data-idx="1">
+        <span>Turing</span>
+      </button>
+      <button type="button" role="tab" id="tab-2" aria-selected="false" class="job-tab" data-idx="2">
+        <span>Deccan AI</span>
+      </button>
+      <button type="button" role="tab" id="tab-3" aria-selected="false" class="job-tab" data-idx="3">
+        <span>DPIIND</span>
+      </button>
+      <button type="button" role="tab" id="tab-4" aria-selected="false" class="job-tab" data-idx="4">
+        <span>TELUS Digital</span>
+      </button>
+          <div class="tab-indicator" id="tab-indicator"></div>
+        </div>
+        <div>
+          
+      <div id="panel-0" role="tabpanel" class="job-panel active" >
+        <h3><span>Hardware Engineer — Contract</span> <span class="company-accent">@ NVIDIA</span></h3>
+        <p class="job-range">Apr 2026 – Present · Remote</p>
+        <ul>
+          <li>Apply VLSI ASIC physical design and silicon verification expertise on contract hardware programs.</li><li>Collaborate across timing, structural quality, and implementation workflows with deterministic engineering discipline.</li>
+        </ul>
+      </div>
+      <div id="panel-1" role="tabpanel" class="job-panel" hidden>
+        <h3><span>Engineering Design Specialist</span> <span class="company-accent">@ Turing</span></h3>
+        <p class="job-range">Apr 2026 – Present · Remote</p>
+        <ul>
+          <li>Design and validate synthesis-driven RTL optimization tasks covering fanout reduction, timing closure, and area trade-offs.</li><li>Build Dockerized test harnesses and automated evaluation scripts (eval_run_flow.sh, grader.py) using Yosys, OpenSTA, and OpenROAD on Sky130 PDK.</li><li>Author golden-reference solutions and near-miss fixtures for end-to-end RTL-to-GDSII benchmarking.</li>
+        </ul>
+      </div>
+      <div id="panel-2" role="tabpanel" class="job-panel" hidden>
+        <h3><span>AI Evaluator — Top 1% Performer</span> <span class="company-accent">@ Deccan AI Experts</span></h3>
+        <p class="job-range">Jul 2025 – Present · Remote</p>
+        <ul>
+          <li>Evaluated frontier LLM outputs using structured rubrics for instruction following, accuracy, and engineering completeness.</li><li>Performed RLHF preference ranking and wrote detailed diagnostic justifications to improve model reasoning.</li><li>Recognized with Certificate of Excellence as a Top 1% Performer across quality audits.</li>
+        </ul>
+      </div>
+      <div id="panel-3" role="tabpanel" class="job-panel" hidden>
+        <h3><span>Design Engineer Trainee</span> <span class="company-accent">@ DPIIND</span></h3>
+        <p class="job-range">Sep 2023 – Present · Bengaluru, India</p>
+        <ul>
+          <li>Executed full-flow ASIC physical design stages from RTL synthesis through floorplan, placement, CTS, and routing.</li><li>Analyzed timing closure, congestion, and physical rule checks across standard-cell designs.</li>
+        </ul>
+      </div>
+      <div id="panel-4" role="tabpanel" class="job-panel" hidden>
+        <h3><span>Personalized Internet Ads Assessor (Telugu)</span> <span class="company-accent">@ TELUS Digital AI Data Solutions</span></h3>
+        <p class="job-range">May 2025 – Oct 2025 · Remote · Contract</p>
+        <ul>
+          <li>Assessed ad relevance, quality, and intent accuracy across Telugu and English evaluation queues.</li><li>Contributed structured quality feedback to multilingual AI training datasets.</li>
+        </ul>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="numbered-heading" data-num="03">Some Things I’ve Built</h2>
+      <ul class="featured-list">
+      <li class="featured-item">
+        <div class="project-content">
+          <p class="project-overline">Featured Silicon Project</p>
+          <h3 class="project-title"><a href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noreferrer">Home-Automation-SoC</a></h3>
+          <div class="project-description">
+            <p>Low-power residential RISC-V RV32IM SoC in SystemVerilog with 16 KiB ROM, 32 KiB TCM, 128 KiB SRAM (80× Sky130 2KiB macros), AXI4-Lite split channels, APB peripherals, preload-free boot firmware, and a live 3D WebGL die viewer.</p>
+          </div>
+          <ul class="project-tech-list">
+            <li>SystemVerilog</li><li>RV32IM</li><li>AXI4-Lite</li><li>OpenSTA</li><li>Sky130A</li>
+          </ul>
+          <div class="project-links">
+      <a href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noreferrer" aria-label="Website" title="Website" onclick="window.rkTrack('v4_project_click',{project:'home-automation-soc',label:'Website'})">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <a href="https://github.com/RAMA-L7/Home-Automation-SoC" target="_blank" rel="noreferrer" aria-label="Source" title="Source" onclick="window.rkTrack('v4_project_click',{project:'home-automation-soc',label:'Source'})">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+        </div>
+        <div class="project-image">
+          <a href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noreferrer">
+            <div class="img-frame"><img src="img/soc-viewer-16x9.png" alt="Home-Automation-SoC" loading="lazy"></div>
+          </a>
+        </div>
+      </li>
+      <li class="featured-item alt">
+        <div class="project-content">
+          <p class="project-overline">Featured Flow Framework</p>
+          <h3 class="project-title"><a href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noreferrer">vlsi-pd-staff-engineer</a></h3>
+          <div class="project-description">
+            <p>Deterministic 15-stage Sky130 HD RTL-to-GDSII regression runner paired with a 9-specialist advisory agent discipline, Yosys/EQY formal equivalence, KLayout DRC/LVS, and SHA-256 hash-bound GateController enforcement.</p>
+          </div>
+          <ul class="project-tech-list">
+            <li>Python</li><li>OpenROAD</li><li>Yosys / EQY</li><li>KLayout</li><li>Sky130 HD</li>
+          </ul>
+          <div class="project-links">
+      <a href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noreferrer" aria-label="Source" title="Source" onclick="window.rkTrack('v4_project_click',{project:'vlsi-pd-staff-engineer',label:'Source'})">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+        </div>
+        <div class="project-image">
+          <a href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noreferrer">
+            <div class="img-frame"><svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:#0d213d">
+      <rect x="32" y="28" width="576" height="304" rx="10" fill="none" stroke="#64ffda" stroke-opacity="0.3"/>
+      <text x="52" y="56" fill="#64ffda" font-family="monospace" font-size="12" font-weight="600">VLSI-PD-STAFF-ENGINEER · 15-STAGE GATE CONTROLLER</text>
+      <rect x="52" y="80" width="154" height="72" rx="8" fill="#112240" stroke="#64ffda"/>
+      <text x="68" y="108" fill="#ccd6f6" font-family="monospace" font-size="13" font-weight="700">01–04 SYNTH/FP</text>
+      <text x="68" y="130" fill="#8892b0" font-family="monospace" font-size="11">Yosys + Generic LEC</text>
+      <rect x="242" y="80" width="154" height="72" rx="8" fill="#112240" stroke="#64ffda"/>
+      <text x="258" y="108" fill="#ccd6f6" font-family="monospace" font-size="13" font-weight="700">05–10 PLACE/CTS</text>
+      <text x="258" y="130" fill="#8892b0" font-family="monospace" font-size="11">OpenROAD + EQY Map</text>
+      <rect x="432" y="80" width="156" height="72" rx="8" fill="#112240" stroke="#64ffda"/>
+      <text x="448" y="108" fill="#ccd6f6" font-family="monospace" font-size="13" font-weight="700">11–15 GDS/SIGN</text>
+      <text x="448" y="130" fill="#8892b0" font-family="monospace" font-size="11">SPEF · STA · KLayout</text>
+      <path d="M206 116 H242 M396 116 H432" stroke="#64ffda" stroke-width="2"/>
+      <rect x="52" y="182" width="536" height="122" rx="8" fill="#112240" stroke="#8892b0" stroke-opacity="0.6"/>
+      <text x="72" y="212" fill="#ccd6f6" font-family="sans-serif" font-size="15" font-weight="700">Deterministic GateController + 9 Advisory Specialist Skills</text>
+      <text x="72" y="238" fill="#8892b0" font-family="monospace" font-size="12">assistant/pins.json (SHA-256) · Three-Fix ECO Heuristic</text>
+      <text x="72" y="262" fill="#10b981" font-family="monospace" font-size="12">✓ 324 pytest PASS · test_counter 16/16 stages (95/95 checks)</text>
+      <text x="72" y="284" fill="#64ffda" font-family="monospace" font-size="12">✓ Byte-identical GDSII · soc_ctrl honest SS failure preserved</text>
+    </svg></div>
+          </a>
+        </div>
+      </li>
+      <li class="featured-item">
+        <div class="project-content">
+          <p class="project-overline">Featured Agentic Recovery</p>
+          <h3 class="project-title"><a href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noreferrer">SattvaRoute</a></h3>
+          <div class="project-description">
+            <p>Evidence-driven physical-design failure diagnosis and controlled recovery framework for OpenROAD/ORFS—binding narrow diff proposals to artifact hashes, enforcing human approval, rerunning in isolation, and verifying via OpenSTA.</p>
+          </div>
+          <ul class="project-tech-list">
+            <li>Python</li><li>OpenROAD</li><li>OpenSTA</li><li>ORFS</li><li>LangGraph</li>
+          </ul>
+          <div class="project-links">
+      <a href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noreferrer" aria-label="Source" title="Source" onclick="window.rkTrack('v4_project_click',{project:'sattvaroute',label:'Source'})">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+        </div>
+        <div class="project-image">
+          <a href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noreferrer">
+            <div class="img-frame"><svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;background:#0d213d">
+    <rect x="32" y="28" width="576" height="304" rx="10" fill="none" stroke="#64ffda" stroke-opacity="0.3"/>
+    <text x="52" y="56" fill="#64ffda" font-family="monospace" font-size="12" font-weight="600">SATTVAROUTE · EVIDENCE-DRIVEN PNR RECOVERY</text>
+    <rect x="52" y="84" width="160" height="84" rx="8" fill="#112240" stroke="#8892b0"/>
+    <text x="68" y="114" fill="#ccd6f6" font-family="monospace" font-size="13" font-weight="700">1. DIAGNOSE</text>
+    <text x="68" y="136" fill="#8892b0" font-family="monospace" font-size="11">ORFS Logs + ODB</text>
+    <text x="68" y="154" fill="#8892b0" font-family="monospace" font-size="11">Hash Manifest v2</text>
+    <rect x="240" y="84" width="160" height="84" rx="8" fill="#112240" stroke="#64ffda" stroke-width="1.8"/>
+    <text x="256" y="114" fill="#64ffda" font-family="monospace" font-size="13" font-weight="700">2. HUMAN GATE</text>
+    <text x="256" y="136" fill="#ccd6f6" font-family="monospace" font-size="11">Exact Diff Approval</text>
+    <text x="256" y="154" fill="#8892b0" font-family="monospace" font-size="11">Atomic Rollback</text>
+    <rect x="428" y="84" width="160" height="84" rx="8" fill="#112240" stroke="#10b981"/>
+    <text x="444" y="114" fill="#10b981" font-family="monospace" font-size="13" font-weight="700">3. VERIFY</text>
+    <text x="444" y="136" fill="#ccd6f6" font-family="monospace" font-size="11">Isolated Rerun</text>
+    <text x="444" y="154" fill="#8892b0" font-family="monospace" font-size="11">OpenSTA Qual v1</text>
+    <path d="M212 126 H240 M400 126 H428" stroke="#64ffda" stroke-width="2"/>
+    <rect x="52" y="196" width="536" height="108" rx="8" fill="#112240" stroke="#8892b0" stroke-opacity="0.45"/>
+    <text x="72" y="226" fill="#ccd6f6" font-family="sans-serif" font-size="15" font-weight="700">Verifier Integrity Policy</text>
+    <text x="72" y="252" fill="#8892b0" font-family="monospace" font-size="12">AI never drives PnR directly · Nangate45 Control Benchmark</text>
+    <text x="72" y="276" fill="#10b981" font-family="monospace" font-size="12">✓ 100/100 targeted PASS · Missing checks stay UNKNOWN, never PASS</text>
+  </svg></div>
+          </a>
+        </div>
+      </li>
+      <li class="featured-item alt">
+        <div class="project-content">
+          <p class="project-overline">Featured EDA Tool · PyPI</p>
+          <h3 class="project-title"><a href="https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/" target="_blank" rel="noreferrer">Ṛta — Constraint Intelligence</a></h3>
+          <div class="project-description">
+            <p>Deterministic SDC constraint intelligence for block-level VLSI design: validate, generate, lint, convert, and diff timing constraints before STA with clock intelligence, CDC/DFT checks, and CI readiness gates—100% offline, zero LLM.</p>
+          </div>
+          <ul class="project-tech-list">
+            <li>Python</li><li>PyPI</li><li>SDC / STA</li><li>CI Gates</li><li>Streamlit</li>
+          </ul>
+          <div class="project-links">
+      <a href="https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/" target="_blank" rel="noreferrer" aria-label="Website" title="Website" onclick="window.rkTrack('v4_project_click',{project:'rta-constraint-intelligence',label:'Website'})">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <a href="https://pypi.org/project/rta-constraint-intelligence/" target="_blank" rel="noreferrer" aria-label="PyPI" title="PyPI" onclick="window.rkTrack('v4_project_click',{project:'rta-constraint-intelligence',label:'PyPI'})">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <a href="https://github.com/RAMA-L7/rta-constraint-intelligence" target="_blank" rel="noreferrer" aria-label="Source" title="Source" onclick="window.rkTrack('v4_project_click',{project:'rta-constraint-intelligence',label:'Source'})">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+        </div>
+        <div class="project-image">
+          <a href="https://rta-constraint-intelligence-294wudzqxdnhluyqk6eskp.streamlit.app/" target="_blank" rel="noreferrer">
+            <div class="img-frame"><img src="img/rta.jpg" alt="Ṛta — Constraint Intelligence" loading="lazy"></div>
+          </a>
+        </div>
+      </li></ul>
+    </section>
+
+    <section id="other-projects">
+      <div class="other-header">
+        <h2>Other Noteworthy Projects</h2>
+        <a class="other-sub" href="https://github.com/RAMA-L7?tab=repositories" target="_blank" rel="noreferrer">view all 38 repositories on GitHub</a>
+      </div>
+      <ul class="other-grid" id="other-grid">
+      <li class="other-card">
+        <div class="other-inner">
+          <header>
+            <div class="other-top">
+              <div class="folder-icon"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="other-links">
+      <a href="https://github.com/RAMA-L7/upf-insight" target="_blank" rel="noreferrer" aria-label="Source" title="Source">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+            </div>
+            <h3 class="other-title"><a href="https://github.com/RAMA-L7/upf-insight" target="_blank" rel="noreferrer">UPF Insight</a></h3>
+            <p class="other-desc">Deterministic IEEE 1801 (UPF) power-intent analyzer with 77 rules, cross-file scope modeling, CI quality gate, local web UI, and an MCP server—no EDA tool or LLM required.</p>
+          </header>
+          <footer>
+            <ul class="other-tech">
+              <li>Python</li><li>IEEE 1801 UPF</li><li>MCP Server</li><li>CI Gate</li>
+            </ul>
+          </footer>
+        </div>
+      </li>
+      <li class="other-card">
+        <div class="other-inner">
+          <header>
+            <div class="other-top">
+              <div class="folder-icon"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="other-links">
+      <a href="https://vlsi-hub.vercel.app" target="_blank" rel="noreferrer" aria-label="Website" title="Website">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <a href="https://github.com/RAMA-L7/vlsi-hub" target="_blank" rel="noreferrer" aria-label="Source" title="Source">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+            </div>
+            <h3 class="other-title"><a href="https://vlsi-hub.vercel.app" target="_blank" rel="noreferrer">VLSI Hub</a></h3>
+            <p class="other-desc">Browser-based EDA intelligence platform replacing manual log reading and spreadsheet QoR tracking with Log Analyzer, Timing Viewer, Run Comparison, and Fixes Advisor running 100% client-side.</p>
+          </header>
+          <footer>
+            <ul class="other-tech">
+              <li>React 18</li><li>Vite</li><li>Recharts</li><li>Vercel</li>
+            </ul>
+          </footer>
+        </div>
+      </li>
+      <li class="other-card">
+        <div class="other-inner">
+          <header>
+            <div class="other-top">
+              <div class="folder-icon"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="other-links">
+      <a href="https://sdc-tools-8mxtuhwy5myvejdcmpuwbp.streamlit.app" target="_blank" rel="noreferrer" aria-label="Website" title="Website">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <a href="https://github.com/RAMA-L7/sdc-tools" target="_blank" rel="noreferrer" aria-label="Source" title="Source">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+            </div>
+            <h3 class="other-title"><a href="https://sdc-tools-8mxtuhwy5myvejdcmpuwbp.streamlit.app" target="_blank" rel="noreferrer">SDC Tools</a></h3>
+            <p class="other-desc">Web-based SDC validator and constraint generator with 50+ rules across errors, warnings, and best practices—the predecessor to Ṛta Constraint Intelligence.</p>
+          </header>
+          <footer>
+            <ul class="other-tech">
+              <li>Python</li><li>Streamlit</li><li>SDC</li>
+            </ul>
+          </footer>
+        </div>
+      </li>
+      <li class="other-card">
+        <div class="other-inner">
+          <header>
+            <div class="other-top">
+              <div class="folder-icon"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="other-links">
+      <a href="https://github.com/RAMA-L7/DEF_LEF_Viewer" target="_blank" rel="noreferrer" aria-label="DEF/LEF" title="DEF/LEF">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a>
+      <a href="https://github.com/RAMA-L7/mcmm-timing-analyzer" target="_blank" rel="noreferrer" aria-label="MCMM" title="MCMM">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+            </div>
+            <h3 class="other-title"><a href="https://github.com/RAMA-L7/DEF_LEF_Viewer" target="_blank" rel="noreferrer">DEF/LEF Viewer &amp; MCMM Analyzer</a></h3>
+            <p class="other-desc">Python desktop tooling for visualizing DEF/LEF macro placements and I/O pins alongside an MCMM timing report analyzer with violation filtering and CSV export.</p>
+          </header>
+          <footer>
+            <ul class="other-tech">
+              <li>Python</li><li>Matplotlib</li><li>DEF / LEF</li><li>MCMM</li>
+            </ul>
+          </footer>
+        </div>
+      </li>
+      <li class="other-card">
+        <div class="other-inner">
+          <header>
+            <div class="other-top">
+              <div class="folder-icon"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="other-links">
+      <a href="https://github.com/RAMA-L7/evidence-grounded-engineering-reasoning" target="_blank" rel="noreferrer" aria-label="Source" title="Source">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+            </div>
+            <h3 class="other-title"><a href="https://github.com/RAMA-L7/evidence-grounded-engineering-reasoning" target="_blank" rel="noreferrer">Evidence-Grounded Engineering Reasoning</a></h3>
+            <p class="other-desc">Research framework (EGER) combining epistemic engineering memory with deterministic oracle integration so autonomous engineering agents verify before claiming.</p>
+          </header>
+          <footer>
+            <ul class="other-tech">
+              <li>Python</li><li>Epistemic AI</li><li>Oracles</li>
+            </ul>
+          </footer>
+        </div>
+      </li>
+      <li class="other-card">
+        <div class="other-inner">
+          <header>
+            <div class="other-top">
+              <div class="folder-icon"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="other-links">
+      <a href="https://github.com/RAMA-L7/vlsi-rag-chatbot" target="_blank" rel="noreferrer" aria-label="Source" title="Source">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+            </div>
+            <h3 class="other-title"><a href="https://github.com/RAMA-L7/vlsi-rag-chatbot" target="_blank" rel="noreferrer">Local VLSI RAG Chatbot</a></h3>
+            <p class="other-desc">Fully offline RAG assistant for querying VLSI Physical Design PDFs locally using llama-cpp-python (Mistral-7B), ChromaDB vector search, and sentence-transformers.</p>
+          </header>
+          <footer>
+            <ul class="other-tech">
+              <li>Python</li><li>Mistral-7B</li><li>ChromaDB</li><li>Streamlit</li>
+            </ul>
+          </footer>
+        </div>
+      </li>
+      <li class="other-card extra-project hidden-proj">
+        <div class="other-inner">
+          <header>
+            <div class="other-top">
+              <div class="folder-icon"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="other-links">
+      <a href="https://github.com/RAMA-L7/recruiting-agent-benchmark-v1" target="_blank" rel="noreferrer" aria-label="Source" title="Source">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+            </div>
+            <h3 class="other-title"><a href="https://github.com/RAMA-L7/recruiting-agent-benchmark-v1" target="_blank" rel="noreferrer">Recruiting Agent Benchmark v1</a></h3>
+            <p class="other-desc">Open-source evaluation benchmark for recruiting AI agents spanning 100 examples, 12 cognitive skills, and a standardized scoring protocol.</p>
+          </header>
+          <footer>
+            <ul class="other-tech">
+              <li>Python</li><li>AI Eval</li><li>Benchmarking</li>
+            </ul>
+          </footer>
+        </div>
+      </li>
+      <li class="other-card extra-project hidden-proj">
+        <div class="other-inner">
+          <header>
+            <div class="other-top">
+              <div class="folder-icon"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="other-links">
+      <a href="https://talentscout-ai-logucneci4dfrxsxq3ypu4.streamlit.app" target="_blank" rel="noreferrer" aria-label="Website" title="Website">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>
+      <a href="https://github.com/RAMA-L7/talentscout-ai" target="_blank" rel="noreferrer" aria-label="Source" title="Source">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+      </a></div>
+            </div>
+            <h3 class="other-title"><a href="https://talentscout-ai-logucneci4dfrxsxq3ypu4.streamlit.app" target="_blank" rel="noreferrer">TalentScout AI</a></h3>
+            <p class="other-desc">AI candidate scouting &amp; engagement agent built for the Deccan AI Catalyst Hackathon with explainable Match and Interest ranking scores.</p>
+          </header>
+          <footer>
+            <ul class="other-tech">
+              <li>Python</li><li>Streamlit</li><li>NLP</li><li>Scikit-learn</li>
+            </ul>
+          </footer>
+        </div>
+      </li>
+      <li class="other-card extra-project hidden-proj">
+        <div class="other-inner">
+          <header>
+            <div class="other-top">
+              <div class="folder-icon"><svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+              <div class="other-links">
+      <a href="https://medium.com/@ramasketha14093" target="_blank" rel="noreferrer" aria-label="Articles" title="Articles">
+        <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a></div>
+            </div>
+            <h3 class="other-title"><a href="https://medium.com/@ramasketha14093" target="_blank" rel="noreferrer">From RTL to Reality — Medium Series</a></h3>
+            <p class="other-desc">Engineering essays translating VLSI concepts—clock gating, ECO pivots, and static timing closure—into disciplined engineering and life frameworks.</p>
+          </header>
+          <footer>
+            <ul class="other-tech">
+              <li>Medium</li><li>Technical Writing</li>
+            </ul>
+          </footer>
+        </div>
+      </li></ul>
+      <div class="show-more-wrap">
+        <button id="show-more-btn" type="button" class="btn-outline btn-cta">Show More</button>
+      </div>
+    </section>
+
+    <section id="contact">
+      <p class="overline-center">04. What’s Next?</p>
+      <h2>Get In Touch</h2>
+      <p>I’m open to VLSI Physical Design, ASIC verification, and AI-for-EDA engineering opportunities. Whether you have a question or a system to build, my inbox is open.</p>
+      <a class="btn-outline btn-cta" href="mailto:ramasketha14093@gmail.com">Say Hello</a>
+    </section>
+  </main>
+
+  <footer class="v4-footer">
+    <p>Built for Rama Krishna Ketha · <a href="https://github.com/RAMA-L7" target="_blank" rel="noreferrer">GitHub (@RAMA-L7)</a> · <a href="portfolio-magicui.html">Switch to Magic UI Version</a></p>
+  </footer>
+
+  <script>
+    (function () {
+      // Sticky header shadow
+      const hdr = document.getElementById('v4-header');
+      window.addEventListener('scroll', () => {
+        hdr.classList.toggle('scrolled', window.scrollY > 30);
+      });
+
+      // Mobile nav
+      const mBtn = document.getElementById('v4-menu-btn');
+      const nav = document.getElementById('v4-nav');
+      if (mBtn && nav) {
+        mBtn.addEventListener('click', () => nav.classList.toggle('open'));
+        nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+      }
+
+      // Experience Vertical Tabs
+      const tabs = document.querySelectorAll('.job-tab');
+      const panels = document.querySelectorAll('.job-panel');
+      const indicator = document.getElementById('tab-indicator');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.idx);
+          tabs.forEach((t, i) => {
+            t.classList.toggle('active', i === idx);
+            t.setAttribute('aria-selected', String(i === idx));
+          });
+          panels.forEach((p, i) => {
+            p.classList.toggle('active', i === idx);
+            if (i === idx) p.removeAttribute('hidden');
+            else p.setAttribute('hidden', '');
+          });
+          if (indicator) indicator.style.transform = `translateY(${idx * 42}px)`;
+        });
+      });
+
+      // Show More toggle
+      const moreBtn = document.getElementById('show-more-btn');
+      let expanded = false;
+      if (moreBtn) {
+        moreBtn.addEventListener('click', () => {
+          expanded = !expanded;
+          document.querySelectorAll('.extra-project').forEach(el => {
+            el.classList.toggle('hidden-proj', !expanded);
+          });
+          moreBtn.textContent = expanded ? 'Show Less' : 'Show More';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

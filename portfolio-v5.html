@@ -637,6 +637,14 @@ footer{
 :focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<style id="rk-layout-fixes">
+html, body { overflow-x: clip !important; max-width: 100%; }
+img { max-width: 100%; }
+
+@media (max-width: 860px) {
+  .proj-layout { grid-template-columns: 1fr !important; }
+}
+</style>
 </head>
 <body>
 <a href="#about" class="skip-link">Skip to content</a>
@@ -885,7 +893,7 @@ footer{
         <div class="tl-pulse"></div>
         <div class="tl-top">
           <div>
-            <div class="tl-co"><img class="role-logo" src="img/turing.jpg" alt="" loading="lazy">Turing</div>
+            <div class="tl-co"><img class="role-logo" src="img/turing.jpg" alt="">Turing</div>
             <div class="tl-role">Engineering Design Specialist</div>
           </div>
           <div class="tl-date">Apr 2026 – Present · 4 mos · Remote</div>
@@ -903,7 +911,7 @@ footer{
         <div class="tl-pulse p"></div>
         <div class="tl-top">
           <div>
-            <div class="tl-co p"><img class="role-logo" src="img/deccan.jpg" alt="" loading="lazy">Deccan AI Experts</div>
+            <div class="tl-co p"><img class="role-logo" src="img/deccan.jpg" alt="">Deccan AI Experts</div>
             <div class="tl-role">AI Evaluator — Freelance</div>
           </div>
           <div class="tl-date">Jul 2025 – Present · 1 yr 1 mo · Remote</div>
@@ -919,7 +927,7 @@ footer{
         <div class="tl-pulse t"></div>
         <div class="tl-top">
           <div>
-            <div class="tl-co t"><img class="role-logo" src="img/telus.jpg" alt="" loading="lazy">TELUS Digital AI Data Solutions</div>
+            <div class="tl-co t"><img class="role-logo" src="img/telus.jpg" alt="">TELUS Digital AI Data Solutions</div>
             <div class="tl-role">Personalized Internet Ads Assessor</div>
           </div>
           <div class="tl-date">May 2025 – Oct 2025</div>
@@ -934,7 +942,7 @@ footer{
         <div class="tl-pulse"></div>
         <div class="tl-top">
           <div>
-            <div class="tl-co"><img class="role-logo" src="img/dpi.jpg" alt="" loading="lazy">DPIIND</div>
+            <div class="tl-co"><img class="role-logo" src="img/dpi.jpg" alt="">DPIIND</div>
             <div class="tl-role">Design Engineer Trainee</div>
           </div>
           <div class="tl-date">Sep 2023 – Present · 2 yrs 11 mos · Bengaluru</div>
@@ -948,7 +956,7 @@ footer{
         <div class="tl-pulse"></div>
         <div class="tl-top">
           <div>
-            <div class="tl-co"><img class="role-logo" src="img/nvidia.jpg" alt="" loading="lazy">NVIDIA</div>
+            <div class="tl-co"><img class="role-logo" src="img/nvidia.jpg" alt="">NVIDIA</div>
             <div class="tl-role">Hardware Engineer — Contract</div>
           </div>
           <div class="tl-date">Contractor · Present</div>
@@ -996,9 +1004,30 @@ footer{
 
     <!-- Cards -->
     <div class="proj-list">
-      <div class="p-card on" onclick="setProj(this,'VLSI Hub','\U0001F9CA','linear-gradient(135deg,#3b0764,#4c1d95)')">
+<div class="p-card" onclick="setProj(this,'Home-Automation-SoC','🔌','linear-gradient(135deg,#0f172a,#1e3a8a)')">
+<div class="p-tag">Open Source · RISC-V SoC Silicon</div>
+<div class="p-name">Home-Automation-SoC</div><img class="proj-thumb" src="img/soc-viewer-16x9.png" alt="Home-Automation-SoC — 3D Sky130 die viewer" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+<div class="p-desc">Low-power residential RISC-V RV32IM SoC in SystemVerilog with 16 KiB ROM, 32 KiB TCM, 128 KiB SRAM (80× Sky130 2KiB macros), AXI4-Lite split channels, APB peripherals, and a live 3D WebGL die viewer (31/31 Sim PASS · +1.83 ns Synth WNS).</div>
+<div class="p-stack"><span class="p-stag">SystemVerilog</span><span class="p-stag">RV32IM</span><span class="p-stag">AXI4-Lite</span><span class="p-stag">OpenSTA</span><span class="p-stag">Sky130A</span></div>
+<div class="p-links"><a class="p-link" href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noopener">↗ 3D Viewer</a><a class="p-link" href="https://github.com/RAMA-L7/Home-Automation-SoC" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
+<div class="p-card" onclick="setProj(this,'vlsi-pd-staff-engineer','⚙️','linear-gradient(135deg,#064e3b,#0f766e)')">
+<div class="p-tag">Open Source · RTL-to-GDSII Flow</div>
+<div class="p-name">vlsi-pd-staff-engineer</div>
+<div class="p-desc">Deterministic 15-stage Sky130 HD RTL-to-GDSII regression runner paired with a 9-specialist advisory discipline, Yosys/EQY formal equivalence, KLayout DRC/LVS, and SHA-256 hash-bound GateController enforcement (324 pytest PASS · 16/16 stages).</div>
+<div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">OpenROAD</span><span class="p-stag">Yosys / EQY</span><span class="p-stag">KLayout</span><span class="p-stag">Sky130 HD</span></div>
+<div class="p-links"><a class="p-link" href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
+<div class="p-card" onclick="setProj(this,'SattvaRoute','🛡️','linear-gradient(135deg,#312e81,#4f46e5)')">
+<div class="p-tag">Open Source · Agentic PD Recovery</div>
+<div class="p-name">SattvaRoute</div>
+<div class="p-desc">Evidence-driven physical-design failure diagnosis and controlled recovery framework for OpenROAD/ORFS—binding narrow diff proposals to artifact hashes, enforcing human approval, rerunning in isolation, and verifying via OpenSTA.</div>
+<div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">OpenROAD</span><span class="p-stag">OpenSTA</span><span class="p-stag">ORFS</span><span class="p-stag">LangGraph</span></div>
+<div class="p-links"><a class="p-link" href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
+      <div class="p-card on" onclick="setProj(this,'VLSI Hub','🧊','linear-gradient(135deg,#3b0764,#4c1d95)')">
         <div class="p-tag">Open Source · EDA Platform</div>
-        <div class="p-name">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-name">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub project thumbnail" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="p-desc">Browser-based EDA intelligence platform — Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, Fixes Advisor. All parsing in-browser, no backend.</div>
         <div class="p-stack"><span class="p-stag">React 18</span><span class="p-stag">Vite</span><span class="p-stag">Recharts</span><span class="p-stag">Vercel</span></div>
         <div class="p-links">
@@ -1008,7 +1037,7 @@ footer{
       </div>
       <div class="p-card" onclick="setProj(this,'SDC Tools','⚙️','linear-gradient(135deg,#064e3b,#065f46)')">
         <div class="p-tag">Open Source · Dev Tool</div>
-        <div class="p-name">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-name">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools project thumbnail" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="p-desc">Python/Streamlit app for validating and generating SDC constraint files. 49 checks — errors, warnings, best-practice tips. Native .sdc file download.</div>
         <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Streamlit</span><span class="p-stag">SDC</span></div>
         <div class="p-links">
@@ -1018,7 +1047,7 @@ footer{
       </div>
       <div class="p-card" onclick="setProj(this,'Ṛta — Constraint Intelligence','🧭','linear-gradient(135deg,#0f172a,#1e3a8a)')">
         <div class="p-tag">Open Source · EDA Tool · Published on PyPI</div>
-        <div class="p-name">Ṛta — Constraint Intelligence for Digital Design</div><img class="proj-thumb" src="img/rta.jpg" alt="Ṛta — SDC constraint intelligence platform" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-name">Ṛta — Constraint Intelligence for Digital Design</div><img class="proj-thumb" src="img/rta.jpg" alt="Ṛta — SDC constraint intelligence platform" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="p-desc">Deterministic SDC validation, generation, and pre-STA readiness review — 119 rules, netlist-aware checking (SDC + RTL), semantic diff, reset/CDC &amp; DFT/scan analysis, AOCV/POCV derate methodology, readiness scoring. 826 tests. No EDA tool required. Evolved from SDC Tools.</div>
         <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">PyPI</span><span class="p-stag">SDC/STA</span><span class="p-stag">Netlist</span><span class="p-stag">GitHub Actions</span></div>
         <div class="p-links">
@@ -1028,16 +1057,16 @@ footer{
           <a class="p-link" href="https://github.com/RAMA-L7/rta-constraint-intelligence" target="_blank">GitHub →</a>
         </div>
       </div>
-      <div class="p-card tl-c" onclick="setProj(this,'Private AI Doc Assistant','\U0001F916','linear-gradient(135deg,#1e3a5f,#1d4ed8)')">
+      <div class="p-card tl-c" onclick="setProj(this,'Private AI Doc Assistant','🤖','linear-gradient(135deg,#1e3a5f,#1d4ed8)')">
         <div class="p-tag">AI · Local LLM</div>
-        <div class="p-name">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-name">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant project thumbnail" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="p-desc">Offline RAG chatbot for VLSI PDFs. Mistral-7B via llama-cpp-python, ChromaDB vector search. Zero cloud, zero API, fully private.</div>
         <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Mistral-7B</span><span class="p-stag">ChromaDB</span><span class="p-stag">Streamlit</span></div>
         <div class="p-links">
           <a class="p-link" href="https://github.com/rama-l7/local-vlsi-rag-chatbot" target="_blank">GitHub →</a>
         </div>
       </div>
-      <div class="p-card" onclick="setProj(this,'Bilingual Dataset','\U0001F4DD','linear-gradient(135deg,#4a1d96,#7c3aed)')">
+      <div class="p-card" onclick="setProj(this,'Bilingual Dataset','📝','linear-gradient(135deg,#4a1d96,#7c3aed)')">
         <div class="p-tag">AI · Dataset</div>
         <div class="p-name">Bilingual Chatbot Dataset (Telugu–English)</div>
         <div class="p-desc">120+ realistic conversations for AI training in low-resource Indian languages. Covers education, health, weather, agriculture. Open source.</div>
@@ -1046,9 +1075,9 @@ footer{
           <a class="p-link" href="https://github.com/RAMA-L7" target="_blank">GitHub →</a>
         </div>
       </div>
-      <div class="p-card" onclick="setProj(this,'TalentScout AI','\U0001F3AF','linear-gradient(135deg,#7c2d12,#92400e)')">
+      <div class="p-card" onclick="setProj(this,'TalentScout AI','🎯','linear-gradient(135deg,#7c2d12,#92400e)')">
         <div class="p-tag">AI · Talent Matching</div>
-        <div class="p-name">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-name">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI project thumbnail" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="p-desc">AI-powered Talent Scouting &amp; Engagement agent built for the Deccan AI Catalyst Hackathon. Parses job descriptions, scores candidate profiles, and produces explainable ranked shortlists with Match and Interest scores.</div>
         <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Streamlit</span><span class="p-stag">NLP</span><span class="p-stag">Sentence Transformers</span><span class="p-stag">Scikit-learn</span></div>
         <div class="p-links">
@@ -1056,25 +1085,25 @@ footer{
           <a class="p-link" href="https://github.com/RAMA-L7/talentscout-ai" target="_blank">GitHub →</a>
         </div>
       </div>
-      <div class="p-card" onclick="setProj(this,'AI Research Agent','\U0001F50D','linear-gradient(135deg,#1e3a8a,#1d4ed8)')">
+      <div class="p-card" onclick="setProj(this,'AI Research Agent','🔍','linear-gradient(135deg,#1e3a8a,#1d4ed8)')">
         <div class="p-tag">AI · Automation</div>
-        <div class="p-name">AI Research Agent</div><img class="proj-thumb" src="img/airesearch.png" alt="AI Research Agent project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-name">AI Research Agent</div><img class="proj-thumb" src="img/airesearch.png" alt="AI Research Agent project thumbnail" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="p-desc">Autonomous research agent built with Google Apps Script, Gemini API, and Custom Search. Auto-generates AI topics, fetches real articles, analyzes with Gemini, and emails a weekly digest — zero servers, 100% free.</div>
         <div class="p-stack"><span class="p-stag">Google Apps Script</span><span class="p-stag">Gemini API</span><span class="p-stag">JavaScript</span><span class="p-stag">Automation</span></div>
         <div class="p-links">
           <a class="p-link" href="https://github.com/RAMA-L7/ai-research-agent" target="_blank">GitHub →</a>
         </div>
       </div>
-      <div class="p-card" onclick="setProj(this,'TAAFT Automation','\U0001F4E7','linear-gradient(135deg,#064e3b,#065f46)')">
+      <div class="p-card" onclick="setProj(this,'TAAFT Automation','📧','linear-gradient(135deg,#064e3b,#065f46)')">
         <div class="p-tag">Automation · Google Apps Script</div>
-        <div class="p-name">TAAFT Automation</div><img class="proj-thumb" src="img/taaft.png" alt="TAAFT Automation project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-name">TAAFT Automation</div><img class="proj-thumb" src="img/taaft.png" alt="TAAFT Automation project thumbnail" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="p-desc">Google Apps Script pipeline that turns the TAAFT newsletter into a structured Google Sheets database — tracking AI Prompts, Products, and Research with dedupe, weekly email reports, and a 100+ email backfill.</div>
         <div class="p-stack"><span class="p-stag">Google Apps Script</span><span class="p-stag">Google Sheets</span><span class="p-stag">Automation</span></div>
         <div class="p-links"></div>
       </div>
-      <div class="p-card" onclick="setProj(this,'Local RAG Chatbot','\U0001F4DA','linear-gradient(135deg,#1e3a5f,#1d4ed8)')">
+      <div class="p-card" onclick="setProj(this,'Local RAG Chatbot','📚','linear-gradient(135deg,#1e3a5f,#1d4ed8)')">
         <div class="p-tag">AI · Local LLM</div>
-        <div class="p-name">Local RAG Chatbot</div><img class="proj-thumb" src="img/localrag.png" alt="Local RAG Chatbot project thumbnail" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-name">Local RAG Chatbot</div><img class="proj-thumb" src="img/localrag.png" alt="Local RAG Chatbot project thumbnail" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="p-desc">Fully offline RAG chatbot for VLSI Physical Design PDFs using llama-cpp-python, ChromaDB, and sentence-transformers. Custom pipeline for chunking, embedding, retrieval, and generation — no cloud, no API.</div>
         <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">llama-cpp-python</span><span class="p-stag">ChromaDB</span><span class="p-stag">Sentence-Transformers</span></div>
         <div class="p-links">
@@ -1128,7 +1157,7 @@ footer{
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-copy">© 2026 Rama Krishna Ketha — Palacole, AP, India \U0001F1EE\U0001F1E7</span>
+      <span class="footer-copy">© 2026 Rama Krishna Ketha — Palacole, AP, India 🇮🇧</span>
     </div>
   </footer>
 
@@ -1190,5 +1219,24 @@ footer{
   window.addEventListener('scroll',()=>{const sy=window.scrollY+140;let cur='hero';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.offsetTop<=sy)cur=id;});navBtns.forEach(b=>b.classList.toggle('on',b.dataset.sec===cur));},{passive:true});
   navBtns.forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.sec);if(t)t.scrollIntoView({behavior:'smooth'});}));
   </script>
+<script id="rk-reveal-fallback">
+(function(){
+  function showVisible(){
+    var vh = window.innerHeight || 900;
+    document.querySelectorAll('.reveal, .rev, .reveal-stagger').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < vh + 180 || el.classList.contains('in') || el.classList.contains('in-view') || el.classList.contains('revealed')) {
+        el.classList.add('in', 'in-view', 'revealed');
+      }
+    });
+  }
+  window.addEventListener('scroll', showVisible, { passive: true });
+  setTimeout(function(){
+    document.querySelectorAll('.reveal, .rev, .reveal-stagger').forEach(function(el){
+      el.classList.add('in', 'in-view', 'revealed');
+    });
+  }, 900);
+})();
+</script>
 </body>
 </html>

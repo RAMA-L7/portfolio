@@ -508,6 +508,18 @@ footer{
 }
 </style>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<style id="rk-layout-fixes">
+html, body { overflow-x: clip !important; max-width: 100%; }
+img { max-width: 100%; }
+
+nav { background: rgba(8, 8, 21, 0.92) !important; backdrop-filter: blur(18px) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.hero-r { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; height: auto !important; align-items: stretch !important; }
+.f-card { position: relative !important; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important; width: 100% !important; animation: none !important; }
+@media (max-width: 960px) {
+  .nav-pill { border-radius: 14px !important; background: #080815 !important; }
+  .hero-r { grid-template-columns: 1fr !important; }
+}
+</style>
 </head>
 <body>
 <a href="#about" class="skip-link">Skip to content</a>
@@ -712,7 +724,7 @@ footer{
       <div style="display:flex;flex-direction:column;gap:12px">
         <div style="display:flex;align-items:center;gap:10px">
           <div style="width:8px;height:8px;border-radius:50%;background:var(--violet-l);box-shadow:0 0 10px var(--violet-l)"></div>
-          <span style="font-size:.88rem;color:var(--muted)">4 companies &amp; roles</span>
+          <span style="font-size:.88rem;color:var(--muted)">5 companies &amp; roles</span>
         </div>
         <div style="display:flex;align-items:center;gap:10px">
           <div style="width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)"></div>
@@ -727,7 +739,7 @@ footer{
 
     <div class="timeline-r reveal">
       <div class="tl-card">
-        <div class="tl-co"><img class="role-logo" src="img/turing.jpg" alt="" loading="lazy">Turing</div>
+        <div class="tl-co"><img class="role-logo" src="img/turing.jpg" alt="">Turing</div>
         <div class="tl-role">Engineering Design Specialist</div>
         <div class="tl-date">Apr 2026 – Present · 4 mos · Remote</div>
         <ul class="tl-pts">
@@ -737,7 +749,7 @@ footer{
         </ul>
       </div>
       <div class="tl-card">
-        <div class="tl-co pink"><img class="role-logo" src="img/deccan.jpg" alt="" loading="lazy">Deccan AI Experts</div>
+        <div class="tl-co pink"><img class="role-logo" src="img/deccan.jpg" alt="">Deccan AI Experts</div>
         <div class="tl-role">AI Evaluator — Freelance</div>
         <div class="tl-date">Jul 2025 – Present · 1 yr 1 mo · Remote</div>
         <ul class="tl-pts">
@@ -746,7 +758,7 @@ footer{
         </ul>
       </div>
       <div class="tl-card">
-        <div class="tl-co teal"><img class="role-logo" src="img/telus.jpg" alt="" loading="lazy">TELUS Digital AI Data Solutions</div>
+        <div class="tl-co teal"><img class="role-logo" src="img/telus.jpg" alt="">TELUS Digital AI Data Solutions</div>
         <div class="tl-role">Personalized Internet Ads Assessor</div>
         <div class="tl-date">May 2025 – Oct 2025</div>
         <ul class="tl-pts">
@@ -754,7 +766,7 @@ footer{
         </ul>
       </div>
       <div class="tl-card">
-        <div class="tl-co"><img class="role-logo" src="img/dpi.jpg" alt="" loading="lazy">DPIIND</div>
+        <div class="tl-co"><img class="role-logo" src="img/dpi.jpg" alt="">DPIIND</div>
         <div class="tl-role">Design Engineer Trainee</div>
         <div class="tl-date">Sep 2023 – Present · 2 yrs 11 mos · Bengaluru, On-site</div>
         <ul class="tl-pts">
@@ -763,7 +775,7 @@ footer{
       </div>
 
       <div class="tl-card">
-        <div class="tl-co"><img class="role-logo" src="img/nvidia.jpg" alt="" loading="lazy">NVIDIA</div>
+        <div class="tl-co"><img class="role-logo" src="img/nvidia.jpg" alt="">NVIDIA</div>
         <div class="tl-role">Hardware Engineer — Contract</div>
         <div class="tl-date">Contractor · Present</div>
         <ul class="tl-pts">
@@ -802,24 +814,46 @@ footer{
   <div class="sec-pill">projects</div>
   <h2 class="sec-h2">Things I've <em>shipped.</em></h2>
   <div class="proj-masonry">
+<div class="p-card feat">
+<div class="p-feat-visual" style="padding:0;overflow:hidden"><img src="img/soc-viewer-16x9.png" alt="Home-Automation-SoC — 3D Sky130 die viewer" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+<div>
+<div class="p-num">New · 01 / Featured · Silicon Project</div>
+<div class="p-name">Home-Automation-SoC</div>
+<div class="p-desc">Low-power residential RISC-V RV32IM SoC in SystemVerilog with 16 KiB ROM, 32 KiB TCM, 128 KiB SRAM (80× Sky130 2KiB macros), AXI4-Lite split channels, APB peripherals, and a live 3D WebGL die viewer (31/31 Sim PASS · +1.83 ns Synth WNS).</div>
+<div class="p-stack"><span class="p-stag">SystemVerilog</span><span class="p-stag">RV32IM</span><span class="p-stag">AXI4-Lite</span><span class="p-stag">OpenSTA</span><span class="p-stag">Sky130A</span></div>
+<div class="p-links"><a class="p-link" href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noopener">↗ 3D Viewer</a><a class="p-link" href="https://github.com/RAMA-L7/Home-Automation-SoC" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
+</div>
+<div class="p-card">
+<div class="p-num">New · 02 / Open Source · EDA Framework</div>
+<div class="p-name">vlsi-pd-staff-engineer</div>
+<div class="p-desc">Deterministic 15-stage Sky130 HD RTL-to-GDSII regression runner paired with a 9-specialist advisory discipline, Yosys/EQY formal equivalence, KLayout DRC/LVS, and SHA-256 hash-bound GateController enforcement (324 pytest PASS · 16/16 stages).</div>
+<div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">OpenROAD</span><span class="p-stag">Yosys / EQY</span><span class="p-stag">KLayout</span><span class="p-stag">Sky130 HD</span></div>
+<div class="p-links"><a class="p-link" href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
+<div class="p-card">
+<div class="p-num">New · 03 / Open Source · EDA Agent</div>
+<div class="p-name">SattvaRoute</div>
+<div class="p-desc">Evidence-driven physical-design failure diagnosis and controlled recovery framework for OpenROAD/ORFS—binding narrow diff proposals to artifact hashes, enforcing human approval, rerunning in isolation, and verifying via OpenSTA.</div>
+<div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">OpenROAD</span><span class="p-stag">OpenSTA</span><span class="p-stag">ORFS</span><span class="p-stag">LangGraph</span></div>
+<div class="p-links"><a class="p-link" href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
 
-    <div class="p-card feat">
-      <div class="p-feat-visual">🔬</div>
-      <div>
+    <div class="p-card">
         <div class="p-num">01 / Featured · Open Source EDA Platform</div>
-        <div class="p-name">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="p-name">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="p-desc">Browser-based EDA intelligence platform replacing manual log reading. Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, Fixes Advisor. All parsing in-browser — no backend, no data leaves your machine.</div>
         <div class="p-stack"><span class="p-stag">React 18</span><span class="p-stag">Vite</span><span class="p-stag">Recharts</span><span class="p-stag">Vercel</span></div>
         <div class="p-links">
           <a class="p-link" href="https://vlsi-hub.vercel.app" target="_blank">↗ Live Demo</a>
           <a class="p-link" href="https://github.com/RAMA-L7/vlsi-hub" target="_blank">GitHub →</a>
         </div>
-      </div>
+      
     </div>
 
     <div class="p-card">
       <div class="p-num">02 / Open Source · Dev Tool</div>
-      <div class="p-name">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="p-name">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="p-desc">Python/Streamlit app for validating and generating SDC constraint files. 49 checks — 11 errors, 15 warnings, 26 best-practice tips. Native .sdc file download.</div>
       <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Streamlit</span><span class="p-stag">SDC</span></div>
       <div class="p-links">
@@ -830,7 +864,7 @@ footer{
 
     <div class="p-card">
       <div class="p-num">02a / Open Source · EDA Tool · Published on PyPI</div>
-      <div class="p-name">Ṛta — Constraint Intelligence for Digital Design</div><img class="proj-thumb" src="img/rta.jpg" alt="Ṛta — SDC constraint intelligence platform" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="p-name">Ṛta — Constraint Intelligence for Digital Design</div><img class="proj-thumb" src="img/rta.jpg" alt="Ṛta — SDC constraint intelligence platform" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="p-desc">Deterministic SDC validation, generation, and pre-STA readiness review — 119 rules, netlist-aware checking (SDC + RTL), semantic diff, reset/CDC &amp; DFT/scan analysis, AOCV/POCV derate methodology, readiness scoring. 826 tests. No EDA tool required. Evolved from SDC Tools.</div>
       <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">PyPI</span><span class="p-stag">SDC/STA</span><span class="p-stag">Netlist</span><span class="p-stag">GitHub Actions</span></div>
       <div class="p-links">
@@ -843,7 +877,7 @@ footer{
 
     <div class="p-card">
       <div class="p-num">03 / AI · Local LLM</div>
-      <div class="p-name">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="p-name">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="p-desc">Offline RAG chatbot for VLSI Physical Design PDFs. Mistral-7B via llama-cpp-python, ChromaDB vector search, sentence-transformers. Zero cloud, zero API.</div>
       <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Mistral-7B</span><span class="p-stag">ChromaDB</span><span class="p-stag">Streamlit</span></div>
       <div class="p-links">
@@ -862,7 +896,7 @@ footer{
     </div>
     <div class="p-card">
       <div class="p-num">05 / AI · Talent Matching</div>
-      <div class="p-name">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="p-name">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="p-desc">AI-powered Talent Scouting & Engagement agent built for the Deccan AI Catalyst Hackathon. Parses job descriptions, scores candidate profiles, and produces explainable ranked shortlists with Match and Interest scores.</div>
       <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">Streamlit</span><span class="p-stag">NLP</span><span class="p-stag">Sentence Transformers</span><span class="p-stag">Scikit-learn</span></div>
       <div class="p-links">
@@ -872,7 +906,7 @@ footer{
     </div>
     <div class="p-card">
       <div class="p-num">06 / AI · Automation</div>
-      <div class="p-name">AI Research Agent</div><img class="proj-thumb" src="img/airesearch.png" alt="AI Research Agent screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="p-name">AI Research Agent</div><img class="proj-thumb" src="img/airesearch.png" alt="AI Research Agent screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="p-desc">Autonomous research agent built with Google Apps Script, Gemini API, and Custom Search. Auto-generates AI topics, fetches real articles, analyzes with Gemini, and emails a weekly digest — zero servers, 100% free.</div>
       <div class="p-stack"><span class="p-stag">Google Apps Script</span><span class="p-stag">Gemini API</span><span class="p-stag">JavaScript</span><span class="p-stag">Automation</span></div>
       <div class="p-links">
@@ -881,14 +915,14 @@ footer{
     </div>
     <div class="p-card">
       <div class="p-num">07 / Automation · Google Apps Script</div>
-      <div class="p-name">TAAFT Automation</div><img class="proj-thumb" src="img/taaft.png" alt="TAAFT Automation screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="p-name">TAAFT Automation</div><img class="proj-thumb" src="img/taaft.png" alt="TAAFT Automation screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="p-desc">Google Apps Script pipeline that turns the TAAFT newsletter into a structured Google Sheets database — tracking AI Prompts, Products, and Research with dedupe, weekly email reports, and a 100+ email backfill.</div>
       <div class="p-stack"><span class="p-stag">Google Apps Script</span><span class="p-stag">Google Sheets</span><span class="p-stag">Automation</span></div>
       <div class="p-links"></div>
     </div>
     <div class="p-card">
       <div class="p-num">08 / AI · Local LLM</div>
-      <div class="p-name">Local RAG Chatbot</div><img class="proj-thumb" src="img/localrag.png" alt="Local RAG Chatbot screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="p-name">Local RAG Chatbot</div><img class="proj-thumb" src="img/localrag.png" alt="Local RAG Chatbot screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="p-desc">Fully offline RAG chatbot for VLSI Physical Design PDFs using llama-cpp-python, ChromaDB, and sentence-transformers. Custom pipeline for chunking, embedding, retrieval, and generation — no cloud, no API.</div>
       <div class="p-stack"><span class="p-stag">Python</span><span class="p-stag">llama-cpp-python</span><span class="p-stag">ChromaDB</span><span class="p-stag">Sentence-Transformers</span></div>
       <div class="p-links">
@@ -905,17 +939,17 @@ footer{
     <div class="sec-pill" style="margin-bottom:20px">credentials</div>
     <h2 class="sec-h2" style="margin-bottom:48px">Certifications &amp; <em>recognition.</em></h2>
     <div class="certs-flow">
-      <div class="c-card"><div class="c-ico"></div><div><img class="cert-logo" src="img/deccan.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Deccan AI Experts</div><div class="c-name">Certificate of Excellence + Top 1% Performer</div><div class="c-yr">Mar 2026</div></div></div>
-      <div class="c-card"><div class="c-ico">🤖</div><div><img class="cert-logo" src="img/anthropic.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Anthropic</div><div class="c-name">AI Fluency Framework &amp; Foundations</div><div class="c-yr">Mar 2026</div></div></div>
-      <div class="c-card"><div class="c-ico"></div><div><img class="cert-logo" src="img/anthropic.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Anthropic</div><div class="c-name">Claude 101</div><div class="c-yr">Mar 2026</div></div></div>
-      <div class="c-card"><div class="c-ico">☁️</div><div><img class="cert-logo" src="img/gcloud.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Google Cloud</div><div class="c-name">Introduction to Responsible AI</div><div class="c-yr">Jan 2026</div></div></div>
-      <div class="c-card"><div class="c-ico"></div><div><img class="cert-logo" src="img/gcloud.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Google Cloud</div><div class="c-name">Introduction to Vertex AI Studio</div><div class="c-yr">Jan 2026</div></div></div>
-      <div class="c-card"><div class="c-ico">⚡</div><div><img class="cert-logo" src="img/soulai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Soul AI</div><div class="c-name">AI Evaluation — LLM Prompt &amp; Response Analysis</div><div class="c-yr">Jul 2025</div></div></div>
-      <div class="c-card"><div class="c-ico"></div><div><img class="cert-logo" src="img/soulai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Soul AI</div><div class="c-name">Prompting 101</div><div class="c-yr">Jul 2025</div></div></div>
+      <div class="c-card"><div class="c-ico"></div><div><img class="cert-logo" src="img/deccan.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Deccan AI Experts</div><div class="c-name">Certificate of Excellence + Top 1% Performer</div><div class="c-yr">Mar 2026</div></div></div>
+      <div class="c-card"><div class="c-ico">🤖</div><div><img class="cert-logo" src="img/anthropic.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Anthropic</div><div class="c-name">AI Fluency Framework &amp; Foundations</div><div class="c-yr">Mar 2026</div></div></div>
+      <div class="c-card"><div class="c-ico"></div><div><img class="cert-logo" src="img/anthropic.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Anthropic</div><div class="c-name">Claude 101</div><div class="c-yr">Mar 2026</div></div></div>
+      <div class="c-card"><div class="c-ico">☁️</div><div><img class="cert-logo" src="img/gcloud.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Google Cloud</div><div class="c-name">Introduction to Responsible AI</div><div class="c-yr">Jan 2026</div></div></div>
+      <div class="c-card"><div class="c-ico"></div><div><img class="cert-logo" src="img/gcloud.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Google Cloud</div><div class="c-name">Introduction to Vertex AI Studio</div><div class="c-yr">Jan 2026</div></div></div>
+      <div class="c-card"><div class="c-ico">⚡</div><div><img class="cert-logo" src="img/soulai.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Soul AI</div><div class="c-name">AI Evaluation — LLM Prompt &amp; Response Analysis</div><div class="c-yr">Jul 2025</div></div></div>
+      <div class="c-card"><div class="c-ico"></div><div><img class="cert-logo" src="img/soulai.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">Soul AI</div><div class="c-name">Prompting 101</div><div class="c-yr">Jul 2025</div></div></div>
       <div class="c-card"><div class="c-ico">📊</div><div><div class="c-org">Efforts Consulting</div><div class="c-name">Lean Six Sigma Yellow Belt</div><div class="c-yr">Oct 2022</div></div></div>
       <div class="c-card"><div class="c-ico">🐍</div><div><div class="c-org">HCL GUVI</div><div class="c-name">Python</div><div class="c-yr">Mar 2022</div></div></div>
       <div class="c-card"><div class="c-ico">🐍</div><div><div class="c-org">Simplilearn</div><div class="c-name">Programming with Python 3.X</div><div class="c-yr">Mar 2022</div></div></div>
-      <div class="c-card"><div class="c-ico">🤖</div><div><img class="cert-logo" src="img/openai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">OpenAI</div><div class="c-name">AI Foundations</div><div class="c-yr">Jun 2026</div></div></div>
+      <div class="c-card"><div class="c-ico">🤖</div><div><img class="cert-logo" src="img/openai.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="c-org">OpenAI</div><div class="c-name">AI Foundations</div><div class="c-yr">Jun 2026</div></div></div>
       <div class="c-card"><div class="c-ico">🌐</div><div><div class="c-org">BitDegree</div><div class="c-name">WordPress</div><div class="c-yr">May 2022</div></div></div>
       <div class="c-card"><div class="c-ico">📊</div><div><div class="c-org">learnmall.in</div><div class="c-name">Microsoft Excel Masterclass</div><div class="c-yr">Mar 2022</div></div></div>
       <div class="c-card"><div class="c-ico">🌐</div><div><div class="c-org">HCL GUVI</div><div class="c-name">Basics of Internet</div><div class="c-yr">Mar 2022</div></div></div>
@@ -1105,6 +1139,25 @@ if(burger){
     burger.setAttribute('aria-label','Open menu');
   }));
 }
+</script>
+<script id="rk-reveal-fallback">
+(function(){
+  function showVisible(){
+    var vh = window.innerHeight || 900;
+    document.querySelectorAll('.reveal, .rev, .reveal-stagger').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < vh + 180 || el.classList.contains('in') || el.classList.contains('in-view') || el.classList.contains('revealed')) {
+        el.classList.add('in', 'in-view', 'revealed');
+      }
+    });
+  }
+  window.addEventListener('scroll', showVisible, { passive: true });
+  setTimeout(function(){
+    document.querySelectorAll('.reveal, .rev, .reveal-stagger').forEach(function(el){
+      el.classList.add('in', 'in-view', 'revealed');
+    });
+  }, 900);
+})();
 </script>
 </body>
 </html>

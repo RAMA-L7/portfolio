@@ -140,6 +140,15 @@
     footer{flex-direction:column;gap:12px;text-align:center}
   }
 </style>
+<style id="rk-layout-fixes">
+html, body { overflow-x: clip !important; max-width: 100%; }
+img { max-width: 100%; }
+
+@media (max-width: 768px) {
+  h1 { font-size: clamp(32px, 9.5vw, 56px) !important; letter-spacing: -1.5px !important; overflow-wrap: break-word; }
+  .hero-banner { object-fit: contain !important; height: auto !important; }
+}
+</style>
 </head>
 <body>
 <a href="#about" class="skip-link">Skip to content</a>
@@ -292,7 +301,7 @@
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="tl-top">
-        <span class="tl-company"><img class="role-logo" src="img/turing.jpg" alt="" loading="lazy">Turing</span>
+        <span class="tl-company"><img class="role-logo" src="img/turing.jpg" alt="">Turing</span>
         <span class="tl-date">Apr 2026 – Present · 4 mos</span>
       </div>
       <div class="tl-role">Engineering Design Specialist</div>
@@ -309,7 +318,7 @@
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="tl-top">
-        <span class="tl-company"><img class="role-logo" src="img/deccan.jpg" alt="" loading="lazy">Deccan AI Experts</span>
+        <span class="tl-company"><img class="role-logo" src="img/deccan.jpg" alt="">Deccan AI Experts</span>
         <span class="tl-date">Jul 2025 – Present · 1 yr 1 mo</span>
       </div>
       <div class="tl-role">AI Evaluator — Freelance</div>
@@ -324,7 +333,7 @@
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="tl-top">
-        <span class="tl-company"><img class="role-logo" src="img/telus.jpg" alt="" loading="lazy">TELUS Digital AI Data Solutions</span>
+        <span class="tl-company"><img class="role-logo" src="img/telus.jpg" alt="">TELUS Digital AI Data Solutions</span>
         <span class="tl-date">May 2025 – Oct 2025 · 6 mos</span>
       </div>
       <div class="tl-role">Personalized Internet Ads Assessor — Telugu (IN)</div>
@@ -337,7 +346,7 @@
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="tl-top">
-        <span class="tl-company"><img class="role-logo" src="img/dpi.jpg" alt="" loading="lazy">DPIIND</span>
+        <span class="tl-company"><img class="role-logo" src="img/dpi.jpg" alt="">DPIIND</span>
         <span class="tl-date">Sep 2023 – Present · 2 yrs 11 mos</span>
       </div>
       <div class="tl-role">Design Engineer Trainee</div>
@@ -350,7 +359,7 @@
     <div class="timeline-item">
       <div class="timeline-dot"></div>
       <div class="tl-top">
-        <span class="tl-company"><img class="role-logo" src="img/nvidia.jpg" alt="" loading="lazy">NVIDIA</span>
+        <span class="tl-company"><img class="role-logo" src="img/nvidia.jpg" alt="">NVIDIA</span>
         <span class="tl-date">Contractor · Present</span>
       </div>
       <div class="tl-role">Hardware Engineer — Contract</div>
@@ -370,10 +379,56 @@
     <div class="section-line"></div>
   </div>
   <div class="projects-grid">
+<div class="project-card">
+<div class="project-tag">Open Source · RISC-V SoC Silicon</div>
+<div class="project-title">Home-Automation-SoC</div><img class="proj-thumb" src="img/soc-viewer-16x9.png" alt="Home-Automation-SoC — 3D Sky130 die viewer" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+<div class="project-desc">Low-power residential RISC-V RV32IM SoC in SystemVerilog with 16 KiB ROM, 32 KiB TCM, 128 KiB SRAM (80× Sky130 2KiB macros), AXI4-Lite split channels, APB peripherals, and a live 3D WebGL die viewer (31/31 Sim PASS · +1.83 ns Synth WNS).</div>
+<div class="project-stack">
+<span class="stack-tag">SystemVerilog</span>
+<span class="stack-tag">RV32IM</span>
+<span class="stack-tag">AXI4-Lite</span>
+<span class="stack-tag">OpenSTA</span>
+<span class="stack-tag">Sky130A</span>
+</div>
+<div class="project-links">
+<a class="project-link" href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noopener">3D Viewer</a>
+<a class="project-link" href="https://github.com/RAMA-L7/Home-Automation-SoC" target="_blank" rel="noopener">⌥ GitHub</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-tag">Open Source · RTL-to-GDSII Flow</div>
+<div class="project-title">vlsi-pd-staff-engineer</div>
+<div class="project-desc">Deterministic 15-stage Sky130 HD RTL-to-GDSII regression runner paired with a 9-specialist advisory discipline, Yosys/EQY formal equivalence, KLayout DRC/LVS, and SHA-256 hash-bound GateController enforcement (324 pytest PASS · 16/16 stages).</div>
+<div class="project-stack">
+<span class="stack-tag">Python</span>
+<span class="stack-tag">OpenROAD</span>
+<span class="stack-tag">Yosys / EQY</span>
+<span class="stack-tag">KLayout</span>
+<span class="stack-tag">Sky130 HD</span>
+</div>
+<div class="project-links">
+<a class="project-link" href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noopener">⌥ GitHub</a>
+</div>
+</div>
+<div class="project-card">
+<div class="project-tag">Open Source · Agentic PD Recovery</div>
+<div class="project-title">SattvaRoute</div>
+<div class="project-desc">Evidence-driven physical-design failure diagnosis and controlled recovery framework for OpenROAD/ORFS—binding narrow diff proposals to artifact hashes, enforcing human approval, rerunning in isolation, and verifying via OpenSTA.</div>
+<div class="project-stack">
+<span class="stack-tag">Python</span>
+<span class="stack-tag">OpenROAD</span>
+<span class="stack-tag">OpenSTA</span>
+<span class="stack-tag">ORFS</span>
+<span class="stack-tag">LangGraph</span>
+</div>
+<div class="project-links">
+<a class="project-link" href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noopener">⌥ GitHub</a>
+</div>
+</div>
 
     <div class="project-card">
       <div class="project-tag">Open Source · EDA Platform</div>
-      <div class="project-title">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub — browser-based EDA platform screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-title">VLSI Hub</div><img class="proj-thumb" src="img/vlsihub.jpg" alt="VLSI Hub — browser-based EDA platform screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="project-desc">Browser-based EDA intelligence platform replacing manual log reading and spreadsheet QoR tracking. Log Analyzer, Timing Viewer, Run Comparison, QoR Trends, SDC Tools, Fixes Advisor. All parsing runs in-browser — no backend.</div>
       <div class="project-stack">
         <span class="stack-tag">React 18</span>
@@ -389,7 +444,7 @@
 
     <div class="project-card">
       <div class="project-tag">Open Source · Developer Tool</div>
-      <div class="project-title">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools — SDC constraint validation web app screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-title">SDC Tools</div><img class="proj-thumb" src="img/sdctools.jpg" alt="SDC Tools — SDC constraint validation web app screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="project-desc">Python/Streamlit web app for validating and generating SDC constraint files. 49 checks (11 errors, 15 warnings, 26 best-practice tips). Full SDC Generator covering all constraint categories with native .sdc file download.</div>
       <div class="project-stack">
         <span class="stack-tag">Python</span>
@@ -404,7 +459,7 @@
 
     <div class="project-card">
       <div class="project-tag">Open Source · EDA Tool · Published on PyPI</div>
-      <div class="project-title">Ṛta — Constraint Intelligence for Digital Design</div><img class="proj-thumb" src="img/rta.jpg" alt="Ṛta — SDC constraint intelligence platform" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-title">Ṛta — Constraint Intelligence for Digital Design</div><img class="proj-thumb" src="img/rta.jpg" alt="Ṛta — SDC constraint intelligence platform" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="project-desc">Deterministic SDC validation, generation, and pre-STA readiness review — 119 rules, netlist-aware checking (SDC + RTL), semantic diff, reset/CDC &amp; DFT/scan analysis, AOCV/POCV derate methodology, readiness scoring. 826 tests. No EDA tool required. Evolved from SDC Tools.</div>
       <div class="project-stack">
         <span class="stack-tag">Python</span>
@@ -423,7 +478,7 @@
 
     <div class="project-card">
       <div class="project-tag">AI / Local LLM</div>
-      <div class="project-title">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant — offline RAG chatbot interface screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-title">Private AI Document Assistant</div><img class="proj-thumb" src="img/privateai.jpg" alt="Private AI Document Assistant — offline RAG chatbot interface screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="project-desc">Offline RAG-based chatbot for querying VLSI Physical Design PDFs locally. Uses llama-cpp-python (Mistral-7B), ChromaDB vector search, and sentence-transformers. No API, no cloud, no internet required.</div>
       <div class="project-stack">
         <span class="stack-tag">Python</span>
@@ -452,7 +507,7 @@
 
     <div class="project-card">
       <div class="project-tag">Writing / Engineering Philosophy</div>
-      <div class="project-title">From RTL to Reality — VLSI Life Series</div><img class="proj-thumb" src="img/medium.jpg" alt="From RTL to Reality — VLSI life series on Medium screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+      <div class="project-title">From RTL to Reality — VLSI Life Series</div><img class="proj-thumb" src="img/medium.jpg" alt="From RTL to Reality — VLSI life series on Medium screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
       <div class="project-desc">Articles translating VLSI engineering concepts into life strategies. Topics: clock gating and boundaries, ECOs and personal pivots, timing analysis and goal review. Engineering meets self-reflection.</div>
       <div class="project-stack">
         <span class="stack-tag">Medium</span>
@@ -465,7 +520,7 @@
 
       <div class="project-card">
         <div class="project-tag">AI · Talent Matching</div>
-        <div class="project-title">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI — talent matching agent interface screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="project-title">TalentScout AI</div><img class="proj-thumb" src="img/talentscout.jpg" alt="TalentScout AI — talent matching agent interface screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="project-desc">AI-powered Talent Scouting & Engagement agent built for the Deccan AI Catalyst Hackathon. Parses job descriptions, scores candidate profiles, and produces explainable ranked shortlists with Match and Interest scores.</div>
         <div class="project-stack">
           <span class="stack-tag">Python</span>
@@ -481,7 +536,7 @@
       </div>
       <div class="project-card">
         <div class="project-tag">AI · Automation</div>
-        <div class="project-title">AI Research Agent</div><img class="proj-thumb" src="img/airesearch.png" alt="AI Research Agent — Google Apps Script automation workflow screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="project-title">AI Research Agent</div><img class="proj-thumb" src="img/airesearch.png" alt="AI Research Agent — Google Apps Script automation workflow screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="project-desc">Autonomous research agent built with Google Apps Script, Gemini API, and Custom Search. Auto-generates AI topics, fetches real articles, analyzes with Gemini, and emails a weekly digest — zero servers, 100% free.</div>
         <div class="project-stack">
           <span class="stack-tag">Google Apps Script</span>
@@ -495,7 +550,7 @@
       </div>
       <div class="project-card">
         <div class="project-tag">Automation · Google Apps Script</div>
-        <div class="project-title">TAAFT Automation</div><img class="proj-thumb" src="img/taaft.png" alt="TAAFT Automation — Google Sheets pipeline screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="project-title">TAAFT Automation</div><img class="proj-thumb" src="img/taaft.png" alt="TAAFT Automation — Google Sheets pipeline screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="project-desc">Google Apps Script pipeline that turns the TAAFT newsletter into a structured Google Sheets database — tracking AI Prompts, Products, and Research with dedupe, weekly email reports, and a 100+ email backfill.</div>
         <div class="project-stack">
           <span class="stack-tag">Google Apps Script</span>
@@ -505,7 +560,7 @@
       </div>
       <div class="project-card">
         <div class="project-tag">AI · Local LLM</div>
-        <div class="project-title">Local RAG Chatbot</div><img class="proj-thumb" src="img/localrag.png" alt="Local RAG Chatbot — offline VLSI PDF chatbot screenshot" loading="lazy" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
+        <div class="project-title">Local RAG Chatbot</div><img class="proj-thumb" src="img/localrag.png" alt="Local RAG Chatbot — offline VLSI PDF chatbot screenshot" style="display:block;width:100%;max-width:240px;height:auto;border-radius:10px;margin:10px 0 2px;opacity:.95">
         <div class="project-desc">Fully offline RAG chatbot for VLSI Physical Design PDFs using llama-cpp-python, ChromaDB, and sentence-transformers. Custom pipeline for chunking, embedding, retrieval, and generation — no cloud, no API.</div>
         <div class="project-stack">
           <span class="stack-tag">Python</span>
@@ -532,7 +587,7 @@
     <div class="cert-card">
       <div class="cert-icon"></div>
       <div>
-        <img class="cert-logo" src="img/deccan.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Deccan AI Experts</div>
+        <img class="cert-logo" src="img/deccan.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Deccan AI Experts</div>
         <div class="cert-name">Certificate of Excellence + Top 1% Performer</div>
         <div class="cert-date">Issued Mar 2026</div>
       </div>
@@ -541,7 +596,7 @@
     <div class="cert-card">
       <div class="cert-icon">🤖</div>
       <div>
-        <img class="cert-logo" src="img/anthropic.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Anthropic</div>
+        <img class="cert-logo" src="img/anthropic.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Anthropic</div>
         <div class="cert-name">AI Fluency Framework & Foundations</div>
         <div class="cert-date">Issued Mar 2026 · ID pywi5y4krqmr</div>
       </div>
@@ -550,7 +605,7 @@
     <div class="cert-card">
       <div class="cert-icon"></div>
       <div>
-        <img class="cert-logo" src="img/anthropic.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Anthropic</div>
+        <img class="cert-logo" src="img/anthropic.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Anthropic</div>
         <div class="cert-name">Claude 101</div>
         <div class="cert-date">Issued Mar 2026 · ID x5bxeytpt33j</div>
       </div>
@@ -559,7 +614,7 @@
     <div class="cert-card">
       <div class="cert-icon">☁️</div>
       <div>
-        <img class="cert-logo" src="img/gcloud.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Google Cloud Skills Boost</div>
+        <img class="cert-logo" src="img/gcloud.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Google Cloud Skills Boost</div>
         <div class="cert-name">Introduction to Responsible AI</div>
         <div class="cert-date">Issued Jan 2026</div>
       </div>
@@ -568,7 +623,7 @@
     <div class="cert-card">
       <div class="cert-icon"></div>
       <div>
-        <img class="cert-logo" src="img/gcloud.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Google Cloud Skills Boost</div>
+        <img class="cert-logo" src="img/gcloud.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Google Cloud Skills Boost</div>
         <div class="cert-name">Introduction to Vertex AI Studio</div>
         <div class="cert-date">Issued Jan 2026</div>
       </div>
@@ -577,7 +632,7 @@
     <div class="cert-card">
       <div class="cert-icon">⚡</div>
       <div>
-        <img class="cert-logo" src="img/soulai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Soul AI</div>
+        <img class="cert-logo" src="img/soulai.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Soul AI</div>
         <div class="cert-name">AI Evaluation — LLM Prompt & Response Analysis</div>
         <div class="cert-date">Issued Jul 2025</div>
       </div>
@@ -586,7 +641,7 @@
     <div class="cert-card">
       <div class="cert-icon"></div>
       <div>
-        <img class="cert-logo" src="img/soulai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Soul AI</div>
+        <img class="cert-logo" src="img/soulai.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">Soul AI</div>
         <div class="cert-name">Prompting 101</div>
         <div class="cert-date">Issued Jul 2025</div>
       </div>
@@ -622,7 +677,7 @@
       <div class="cert-card">
         <div class="cert-icon">🤖</div>
         <div>
-          <img class="cert-logo" src="img/openai.jpg" alt="" loading="lazy" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">OpenAI</div>
+          <img class="cert-logo" src="img/openai.jpg" alt="" style="height:34px;width:34px;object-fit:contain;border-radius:9px;flex:0 0 auto;background:rgba(255,255,255,.07);padding:4px"><div class="cert-issuer">OpenAI</div>
           <div class="cert-name">AI Foundations</div>
           <div class="cert-date">Issued Jun 2026</div>
         </div>
@@ -750,6 +805,25 @@
       });
     }
   })();
+</script>
+<script id="rk-reveal-fallback">
+(function(){
+  function showVisible(){
+    var vh = window.innerHeight || 900;
+    document.querySelectorAll('.reveal, .rev, .reveal-stagger').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < vh + 180 || el.classList.contains('in') || el.classList.contains('in-view') || el.classList.contains('revealed')) {
+        el.classList.add('in', 'in-view', 'revealed');
+      }
+    });
+  }
+  window.addEventListener('scroll', showVisible, { passive: true });
+  setTimeout(function(){
+    document.querySelectorAll('.reveal, .rev, .reveal-stagger').forEach(function(el){
+      el.classList.add('in', 'in-view', 'revealed');
+    });
+  }, 900);
+})();
 </script>
 </body>
 </html>
