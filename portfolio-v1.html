@@ -783,6 +783,8 @@ img { max-width: 100%; }
   h1 { font-size: clamp(32px, 9.5vw, 56px) !important; letter-spacing: -1.5px !important; overflow-wrap: break-word; }
   .hero-banner { object-fit: contain !important; height: auto !important; }
 }
+#about p a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; opacity: 0.95; }
+#about p a:hover { opacity: 1; }
 </style>
 </head>
 <body>
@@ -870,18 +872,10 @@ img { max-width: 100%; }
   </div>
   <div class="about-grid">
     <div class="about-text">
-      <p>
-        I'm a <strong>Physical Design Engineer</strong> in VLSI ASIC design, focused on delivering high-quality chip design solutions — from synthesis and floorplan through placement, CTS, and routing using OpenROAD and commercial EDA tools.
-      </p>
-      <p>
-        Beyond silicon, I'm recognized as a <strong>Top 1% AI Evaluator</strong> at Deccan AI Experts — with hands-on experience in LLM response evaluation, RLHF preference ranking, tool-based validation, and quality assessment of AI-generated outputs.
-      </p>
-      <p>
-        I build open source EDA tools to solve real frustrations in synthesis workflows. My flagship project, <strong>VLSI Hub</strong>, replaces manual log reading and spreadsheet-based QoR tracking with an in-browser intelligence platform. No backend, no data leaves your machine. I also built <strong>Ṛta</strong>, a deterministic SDC validation engine with 119 rules and 826 tests, published on PyPI with a live web app.
-      </p>
-      <p>
-        I also write on <strong>Medium</strong>, exploring how VLSI engineering concepts — clock trees, congestion, timing analysis — mirror how we live and grow.
-      </p>
+      <p>I am a <strong>Physical Design Engineer</strong> working across the complete VLSI ASIC RTL-to-GDSII implementation flow—spanning synthesis, floorplanning, macro placement, clock tree synthesis, routing, and multi-corner STA using OpenROAD, Yosys, OpenSTA, KLayout, and commercial signoff suites.</p>
+      <p>In industry, I contribute as a <strong>Hardware Engineer (Contract) at NVIDIA</strong>, an <strong>Engineering Design Specialist at Turing</strong> designing Dockerized Sky130 RTL-to-GDSII verification harnesses for frontier LLMs, and a <strong>Top 1% AI Evaluator at Deccan AI Experts</strong> (<a href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/RAMA-L7" target="_blank" rel="noopener">GitHub</a>).</p>
+      <p>My open-source silicon and EDA engineering focuses on deterministic verification: <a href="https://github.com/RAMA-L7/Home-Automation-SoC" target="_blank" rel="noopener">Home-Automation-SoC</a> (<a href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noopener">live 3D die viewer</a>), <a href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noopener">vlsi-pd-staff-engineer</a> (15-stage Sky130 gated regression), <a href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noopener">SattvaRoute</a> (evidence-grounded PnR recovery), <a href="https://pypi.org/project/rta-constraint-intelligence/" target="_blank" rel="noopener">Ṛta</a> (119 SDC rules on PyPI), <a href="https://github.com/RAMA-L7/upf-insight" target="_blank" rel="noopener">UPF Insight</a>, and <a href="https://vlsi-hub.vercel.app" target="_blank" rel="noopener">VLSI Hub</a>.</p>
+      <p>I also publish <em>From RTL to Reality</em> on <a href="https://medium.com/@ramasketha14093" target="_blank" rel="noopener">Medium</a>, translating physical design concepts—clock trees, ECOs, congestion, and timing closure—into structured engineering writing.</p>
     </div>
     <div class="about-skills">
       <div class="skill-group">

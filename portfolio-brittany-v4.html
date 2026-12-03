@@ -197,6 +197,8 @@
       align-items: start;
     }
     .about-text p { margin-bottom: 15px; font-size: 16.5px; }
+    .about-text p a { color: var(--green); text-decoration: underline; text-decoration-color: rgba(100, 255, 218, 0.4); text-underline-offset: 3px; }
+    .about-text p a:hover { text-decoration-color: var(--green); }
     .skills-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(140px, 220px));
@@ -514,7 +516,9 @@
       <h2 class="numbered-heading" data-num="01">About Me</h2>
       <div class="about-grid">
         <div class="about-text">
-          <p>I work across the full VLSI ASIC physical design flow—from RTL synthesis, floorplanning, and macro placement to clock tree synthesis, routing, and multi-corner STA using OpenROAD, Yosys, OpenSTA, KLayout, and commercial EDA suites.</p><p>Beyond silicon, I am recognized as a Top 1% AI Evaluator at Deccan AI Experts and serve as an Engineering Design Specialist at Turing, building Dockerized Sky130 RTL-to-GDSII benchmarks and automated evaluation harnesses for frontier LLMs.</p><p>My open-source tooling targets real engineering bottlenecks: Ṛta (119 offline SDC rules on PyPI), UPF Insight (77 IEEE 1801 rules), VLSI Hub (client-side QoR analysis), SattvaRoute (approval-gated PnR recovery), and Home-Automation-SoC (RV32IM Sky130 testbed).</p>
+          <p>I work across the full VLSI ASIC physical design flow—from RTL synthesis, floorplanning, and macro placement to clock tree synthesis, routing, and multi-corner STA using OpenROAD, Yosys, OpenSTA, KLayout, and commercial EDA suites.</p>
+          <p>Beyond silicon, I am a Hardware Engineer contractor with NVIDIA, an Engineering Design Specialist at Turing building Dockerized Sky130 RTL-to-GDSII LLM benchmarks, and a Top 1% AI Evaluator at Deccan AI Experts (<a href="https://www.linkedin.com/in/rama-krishna-ketha-aa17751b9" target="_blank" rel="noreferrer">LinkedIn</a> · <a href="https://github.com/RAMA-L7" target="_blank" rel="noreferrer">GitHub</a>).</p>
+          <p>My open-source silicon and EDA tools focus on deterministic verification: <a href="https://github.com/RAMA-L7/Home-Automation-SoC" target="_blank" rel="noreferrer">Home-Automation-SoC</a> (<a href="https://rama-l7.github.io/Home-Automation-SoC/docs/figures/chip-3d-viewer/" target="_blank" rel="noreferrer">3D die viewer</a>), <a href="https://github.com/RAMA-L7/vlsi-pd-staff-engineer" target="_blank" rel="noreferrer">vlsi-pd-staff-engineer</a>, <a href="https://github.com/RAMA-L7/SattvaRoute" target="_blank" rel="noreferrer">SattvaRoute</a>, <a href="https://pypi.org/project/rta-constraint-intelligence/" target="_blank" rel="noreferrer">Ṛta</a>, <a href="https://github.com/RAMA-L7/upf-insight" target="_blank" rel="noreferrer">UPF Insight</a>, and <a href="https://vlsi-hub.vercel.app" target="_blank" rel="noreferrer">VLSI Hub</a>. I also write technical essays on <a href="https://medium.com/@ramasketha14093" target="_blank" rel="noreferrer">Medium</a>.</p>
           <p>Here are a few technologies I've been working with recently:</p>
           <ul class="skills-list">
             <li>SystemVerilog</li><li>Verilog</li><li>OpenROAD</li><li>Yosys &amp; EQY</li><li>OpenSTA</li><li>Sky130 PDK</li><li>KLayout</li><li>SDC Constraints</li><li>IEEE 1801 UPF</li><li>Python</li>
